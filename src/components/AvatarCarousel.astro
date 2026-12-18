@@ -133,7 +133,7 @@ import { presenters } from '../data/avatars';
           <button
             type="button"
             role="tab"
-            class="dot-btn relative h-7 w-4 rounded-full transition-all duration-500 before:absolute before:inset-x-[5px] before:top-1/2 before:h-1.5 before:-translate-y-1/2 before:rounded-full before:bg-white/25 before:transition-colors before:duration-500 aria-selected:w-8 aria-selected:before:bg-sail-violet"
+            class="dot-btn relative h-11 w-6 rounded-full transition-all duration-500 before:absolute before:inset-x-[9px] before:top-1/2 before:h-1.5 before:-translate-y-1/2 before:rounded-full before:bg-white/25 before:transition-colors before:duration-500 aria-selected:w-10 aria-selected:before:bg-sail-violet"
             aria-label={`${a.title}, ${a.topic}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             data-dot
@@ -143,6 +143,10 @@ import { presenters } from '../data/avatars';
     </div>
     <button type="button" class="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-white/35 hover:text-white" aria-label="Next presenter" data-next>
       <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+    </button>
+    <button type="button" class="pause-btn grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-white/35 hover:text-white" aria-label="Pause presenters" aria-pressed="false" data-pause>
+      <svg class="icon-pause size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
+      <svg class="icon-play size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.2v9.6l7.6-4.8z" /></svg>
     </button>
   </div>
 </div>
@@ -163,6 +167,7 @@ import { presenters } from '../data/avatars';
     let typeTimer = 0;
     let visible = true;
     let hovering = false;
+    let paused = false;
 
     const wrap = (i: number) => ((i % n) + n) % n;
 
@@ -175,7 +180,7 @@ import { presenters } from '../data/avatars';
       cards.forEach((card) => {
         const v = videoOf(card);
         const pos = card.dataset.pos;
-        const shouldPlay = visible && !reduceMotion && (pos === '0' || pos === '1' || pos === '-1');
+        const shouldPlay = visible && !paused && !reduceMotion && (pos === '0' || pos === '1' || pos === '-1');
         if (shouldPlay) {
           if (v.preload !== 'auto') v.preload = 'auto';
           if (v.paused) v.play().catch(() => {});
@@ -227,7 +232,7 @@ import { presenters } from '../data/avatars';
 
     function restart() {
       window.clearTimeout(timer);
-      if (reduceMotion || !visible || hovering) return;
+      if (reduceMotion || paused || !visible || hovering) return;
       timer = window.setTimeout(() => go(active + 1), AUTO_MS);
     }
 
@@ -270,6 +275,17 @@ import { presenters } from '../data/avatars';
     });
     root.addEventListener('pointerleave', () => {
       hovering = false;
+      restart();
+    });
+
+    // Pause stops the slideshow, the videos and the little sound bars
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    if (reduceMotion) pauseBtn.hidden = true;
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      root.classList.toggle('is-paused', paused);
+      syncPlayback();
       restart();
     });
 

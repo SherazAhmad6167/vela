@@ -194,16 +194,18 @@ import AvatarCarousel from './AvatarCarousel.astro';
     fit();
     document.fonts?.ready.then(fit);
     addEventListener('resize', fit);
+    // One pass through the list, then it rests on the last word ("every team")
     if (!reduceMotion) {
-      window.setInterval(() => {
+      const timer = window.setInterval(() => {
         if (document.hidden) return;
         const prev = items[i];
         prev.classList.replace('is-current', 'is-leaving');
         window.setTimeout(() => prev.classList.remove('is-leaving'), 650);
-        i = (i + 1) % items.length;
+        i += 1;
         items[i].classList.remove('is-leaving');
         items[i].classList.add('is-current');
         fit();
+        if (i === items.length - 1) window.clearInterval(timer);
       }, 2600);
     }
   }

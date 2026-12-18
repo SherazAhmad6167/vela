@@ -29,3 +29,8 @@ firebase-debug.log
 
 # local tool settings
 .claude/
+
+# Impeccable local state (config.json is shared)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/live/
