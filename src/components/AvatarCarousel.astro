@@ -13,7 +13,6 @@ import { presenters } from '../data/avatars';
     <div class="stage-pillars"></div>
     <div class="stage-rim-glow"></div>
     <div class="stage-rim"></div>
-    <div class="stage-sweep"></div>
     <div class="stage-planet"><div class="stage-floor"></div></div>
   </div>
 
@@ -95,14 +94,14 @@ import { presenters } from '../data/avatars';
               aria-hidden="true"
               src={`/avatars/${a.id}.mp4`}
             />
-            <div class="absolute top-3 left-3 z-10 flex h-[22px] items-center gap-1.5 rounded-full bg-black/40 px-2 text-[11px] text-white/90 backdrop-blur-md sm:px-2.5">
+            <div class="absolute top-3 left-3 z-10 flex h-[22px] items-center gap-1.5 rounded-full bg-black/60 px-2 text-[11px] text-white/90 sm:px-2.5">
               <span class="relative flex size-1.5">
                 <span class="absolute inset-0 animate-ping rounded-full bg-rose-400 opacity-70" />
                 <span class="relative size-1.5 rounded-full bg-rose-400" />
               </span>
               <span class="hidden sm:inline">Lesson preview</span>
             </div>
-            <div class="absolute top-3 right-3 z-10 rounded-full bg-black/40 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md">
+            <div class="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white/80">
               {a.topic}
             </div>
             <div class="absolute inset-x-4 bottom-9 z-10">
