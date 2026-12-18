@@ -3,7 +3,7 @@ import { presenters } from '../data/avatars';
 ---
 
 <div
-  class="relative mx-auto mt-14 w-full [--card-h:330px] [--card-w:248px] sm:mt-16 sm:[--card-h:400px] sm:[--card-w:300px] lg:[--card-h:450px] lg:[--card-w:338px]"
+  class="relative mx-auto mt-14 w-full [--card-h:330px] [--card-w:248px] sm:mt-16 sm:[--card-h:400px] sm:[--card-w:300px] lg:[--card-h:28.125rem] lg:[--card-w:21.125rem]"
   data-carousel
 >
   <!-- Stage lighting: a glowing horizon the presenters stand in front of -->
@@ -19,7 +19,7 @@ import { presenters } from '../data/avatars';
   <!-- Floating context, as in the template (desktop only) -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 hidden lg:block">
     <div
-      class="glass float-a absolute top-[54%] left-[calc(50%-var(--card-w)/2-270px)] w-[250px] rounded-2xl p-3.5"
+      class="glass float-a absolute top-[54%] left-[calc(50%-var(--card-w)/2-16.875rem)] w-[15.625rem] rounded-2xl p-3.5"
       data-reveal
       style="--d:500ms"
     >
@@ -34,10 +34,10 @@ import { presenters } from '../data/avatars';
       </div>
     </div>
 
-    <svg class="absolute top-[47%] left-[calc(50%-var(--card-w)/2-46px)] size-6 -rotate-12 text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 8.5-7 1.8-3.3 6.7z" /></svg>
+    <svg class="absolute top-[47%] left-[calc(50%-var(--card-w)/2-2.875rem)] size-6 -rotate-12 text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 8.5-7 1.8-3.3 6.7z" /></svg>
 
     <div
-      class="glass float-b absolute top-[9%] left-[calc(50%+var(--card-w)/2+18px)] w-[270px] rounded-2xl p-4"
+      class="glass float-b absolute top-[9%] left-[calc(50%+var(--card-w)/2+1.125rem)] w-[16.875rem] rounded-2xl p-4"
       data-reveal
       style="--d:650ms"
     >
@@ -52,12 +52,12 @@ import { presenters } from '../data/avatars';
       </p>
     </div>
 
-    <span class="glass float-b absolute top-[2%] left-[calc(50%-var(--card-w)/2-74px)] grid size-12 place-items-center rounded-full">
+    <span class="glass float-b absolute top-[2%] left-[calc(50%-var(--card-w)/2-4.625rem)] grid size-12 place-items-center rounded-full">
       <span class="grid size-8 place-items-center rounded-full bg-sail-violet text-white">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
       </span>
     </span>
-    <span class="glass float-a absolute top-[76%] left-[calc(50%+var(--card-w)/2+56px)] grid size-12 place-items-center rounded-full">
+    <span class="glass float-a absolute top-[76%] left-[calc(50%+var(--card-w)/2+3.5rem)] grid size-12 place-items-center rounded-full">
       <span class="grid size-8 place-items-center rounded-full bg-sail-violet text-white">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
       </span>

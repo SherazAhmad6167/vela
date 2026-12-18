@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Laptops and desktops: the layout scales with the screen (width and height), so a 13-inch laptop
+   sees the same composition as a large monitor instead of everything feeling oversized.
+   Spacing, headings and cards are in rem and follow this; body text is in px and stays as it is.
+   16px from about 1600x900 up, down to 13px on small or short laptop screens. */
+@media (min-width: 1024px) {
+  html { font-size: clamp(13px, min(1vw, 1.8vh), 16px); }
+}
+
 @theme {
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
