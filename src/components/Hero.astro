@@ -1,0 +1,193 @@
+---
+import AvatarCarousel from './AvatarCarousel.astro';
+---
+
+<section class="relative isolate overflow-hidden bg-ink-950 text-white" data-hero>
+  <!-- Backdrop -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="hero-sky absolute inset-0"></div>
+    <div class="spotlight absolute inset-0" data-spot></div>
+    <div class="hero-vignette absolute inset-0"></div>
+  </div>
+  <!-- Film grain over everything in the hero keeps the gradients free of banding -->
+  <div aria-hidden="true" class="grain pointer-events-none absolute inset-0 z-[1] opacity-[0.06] mix-blend-overlay"></div>
+
+  <div class="relative mx-auto max-w-[1280px] px-5 pt-32 pb-20 sm:px-8 lg:pt-40 lg:pb-24">
+    <div class="mx-auto max-w-[940px] text-center">
+      <a href="#use-cases" class="hero-chip animate-fade-in">
+        <span class="hero-chip-badge">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5c.3 2.9 1.6 4.2 4.5 4.5-2.9.3-4.2 1.6-4.5 4.5-.3-2.9-1.6-4.2-4.5-4.5C6.4 5.7 7.7 4.4 8 1.5Z" /><path d="M12.6 10c.15 1.3.7 1.85 2 2-1.3.15-1.85.7-2 2-.15-1.3-.7-1.85-2-2 1.3-.15 1.85-.7 2-2Z" opacity=".7" /></svg>
+          AI-powered
+        </span>
+        <span class="sr-only">Training for onboarding, compliance, product knowledge, customer education and every team. See use cases.</span>
+        <span class="hero-chip-text" aria-hidden="true">Training for</span>
+        <span class="hero-chip-words" aria-hidden="true" data-words>
+          <span>onboarding</span>
+          <span>compliance</span>
+          <span>product knowledge</span>
+          <span>customer education</span>
+          <span>every team</span>
+        </span>
+        <svg class="hero-chip-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </a>
+      <h1 class="display mt-7 animate-fade-up text-[2.55rem] sm:text-6xl lg:text-[4.5rem]">
+        Your knowledge. <span class="select-box">Your brand.</span>
+        <br class="hidden sm:block" />
+        Training built to perform.
+      </h1>
+      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 max-w-[620px] animate-fade-up text-[16px] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[17px]">
+        Turn the knowledge already inside your business into engaging, avatar-led training that helps people learn, perform
+        and grow.
+      </p>
+    </div>
+
+    <AvatarCarousel />
+  </div>
+</section>
+
+<style>
+  .hero-chip {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 4px 14px 4px 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.045);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 0.72);
+    box-shadow: 0 10px 30px -16px rgb(124 97 255 / 0.6);
+    transition: background-color 0.3s;
+  }
+  .hero-chip:hover { background: rgb(255 255 255 / 0.08); }
+  /* A thin border with a slow comet of light running round it */
+  .hero-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--chip-a), rgb(255 255 255 / 0.1) 0deg 220deg, #9b85ff 280deg, #2ee6f0 320deg, rgb(255 255 255 / 0.1) 350deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: chip-spin 5s linear infinite;
+  }
+  .hero-chip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8a6cff, #4a33d6);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 18px -4px rgb(124 97 255 / 0.9);
+  }
+  .hero-chip-badge svg { width: 12px; height: 12px; animation: chip-twinkle 2.6s ease-in-out infinite; }
+  .hero-chip-text { flex-shrink: 0; }
+  .hero-chip-words {
+    display: inline-grid;
+    height: 1.4em;
+    overflow: hidden;
+    text-align: left;
+    transition: width 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .hero-chip-words > span {
+    grid-area: 1 / 1;
+    justify-self: start;
+    white-space: nowrap;
+    font-weight: 500;
+    background: linear-gradient(90deg, #cfc6ff, #7fe9f5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    translate: 0 110%;
+    transition: translate 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.45s;
+  }
+  .hero-chip-words > .is-current { opacity: 1; translate: 0 0; }
+  .hero-chip-words > .is-leaving { opacity: 0; translate: 0 -110%; }
+  .hero-chip-arrow { width: 14px; height: 14px; flex-shrink: 0; color: rgb(255 255 255 / 0.45); transition: translate 0.3s, color 0.3s; }
+  .hero-chip:hover .hero-chip-arrow { translate: 3px 0; color: #fff; }
+
+  @property --chip-a {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes chip-spin { to { --chip-a: 360deg; } }
+  @keyframes chip-twinkle {
+    0%, 100% { scale: 1; rotate: 0deg; }
+    50% { scale: 1.2; rotate: 15deg; }
+  }
+  @media (max-width: 400px) {
+    .hero-chip { gap: 7px; padding-right: 12px; font-size: 12.5px; }
+    .hero-chip-badge { padding: 3px 8px 3px 7px; font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-chip::before, .hero-chip-badge svg { animation: none; }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const spot = hero.querySelector<HTMLElement>('[data-spot]')!;
+
+  // Rotating words in the badge; the box eases to each word's width
+  const words = hero.querySelector<HTMLElement>('[data-words]');
+  if (words) {
+    const items = Array.from(words.children) as HTMLElement[];
+    let i = reduceMotion ? items.length - 1 : 0;
+    items[i].classList.add('is-current');
+    const fit = () => (words.style.width = `${items[i].offsetWidth}px`);
+    fit();
+    document.fonts?.ready.then(fit);
+    addEventListener('resize', fit);
+    if (!reduceMotion) {
+      window.setInterval(() => {
+        if (document.hidden) return;
+        const prev = items[i];
+        prev.classList.replace('is-current', 'is-leaving');
+        window.setTimeout(() => prev.classList.remove('is-leaving'), 650);
+        i = (i + 1) % items.length;
+        items[i].classList.remove('is-leaving');
+        items[i].classList.add('is-current');
+        fit();
+      }, 2600);
+    }
+  }
+
+  if (!reduceMotion) {
+    let mx = 50, my = 30, cmx = 50, cmy = 30, visible = true;
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = hero.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width) * 100;
+        my = ((e.clientY - r.top) / r.height) * 100;
+      },
+      { passive: true },
+    );
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(hero);
+    const frame = () => {
+      if (visible) {
+        cmx += (mx - cmx) * 0.1;
+        cmy += (my - cmy) * 0.1;
+        spot.style.setProperty('--mx', `${cmx.toFixed(1)}%`);
+        spot.style.setProperty('--my', `${cmy.toFixed(1)}%`);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>

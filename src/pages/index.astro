@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import UseCaseBand from '../components/UseCaseBand.astro';
+import Knowledge from '../components/Knowledge.astro';
+import Features from '../components/Features.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import YourBrand from '../components/YourBrand.astro';
+import Impact from '../components/Impact.astro';
+import UseCases from '../components/UseCases.astro';
+import Deployment from '../components/Deployment.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Vee from '../components/Vee.astro';
+import BackToTop from '../components/BackToTop.astro';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+    <UseCaseBand />
+    <Knowledge />
+    <Features />
+    <HowItWorks />
+    <YourBrand />
+    <Impact />
+    <UseCases />
+    <Deployment />
+    <FinalCta />
+  </main>
+  <Vee />
+  <BackToTop />
+</Layout>
+
+<script>
+  // Reveal sections as they scroll into view
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+  );
+  items.forEach((el) => io.observe(el));
+
+  // Presenter clips outside the carousel play only while on screen
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-inview]');
+  const vio = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !reduceMotion) v.play().catch(() => {});
+        else if (!v.paused) v.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+  videos.forEach((v) => vio.observe(v));
+</script>

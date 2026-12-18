@@ -1,0 +1,28 @@
+---
+const items = [
+  'Employee onboarding',
+  'Policies & compliance',
+  'Operational training',
+  'Product knowledge',
+  'Customer education',
+  'Continuous development',
+];
+---
+
+<div class="border-y border-white/[0.07] bg-ink-950 py-6 text-white">
+  <div class="mx-auto flex max-w-[1280px] items-center gap-8 px-5 sm:px-8">
+    <p class="hidden shrink-0 text-[13px] text-white/45 md:block">Built for</p>
+    <div class="marquee relative flex-1 overflow-hidden">
+      <div class="marquee-track flex w-max items-center gap-10">
+        {
+          [...items, ...items].map((item, i) => (
+            <span class="flex items-center gap-3 text-[15px] whitespace-nowrap text-white/70" aria-hidden={i >= items.length ? 'true' : undefined}>
+              <svg class="size-4 text-sail-violet" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" /></svg>
+              {item}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

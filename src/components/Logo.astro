@@ -1,0 +1,66 @@
+---
+/**
+ * Vela logo: two sails form the "V". The second sail is split into three
+ * sections (the AI at work) and lifts from blue to cyan.
+ * Hand-traced approximation of the brand artwork; swap for the official SVG when available.
+ */
+interface Props {
+  wordmark?: boolean;
+  tone?: 'dark' | 'light';
+  class?: string;
+  title?: string;
+}
+
+const { wordmark = true, tone = 'dark', class: className, title = 'Vela' } = Astro.props;
+const uid = `vela-${Math.random().toString(36).slice(2, 8)}`;
+const dark = tone === 'dark';
+const textColour = dark ? '#ffffff' : '#3b4fd8';
+---
+
+<svg
+  class={className}
+  viewBox={wordmark ? '0 0 640 292' : '0 0 304 292'}
+  role="img"
+  aria-label={title}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={`${uid}-a`} x1="0" y1="0" x2="0.45" y2="1">
+      <stop offset="0" stop-color={dark ? '#9a8cff' : '#6b4cf0'} />
+      <stop offset="1" stop-color={dark ? '#6a52f5' : '#4a33d6'} />
+    </linearGradient>
+    <linearGradient id={`${uid}-b`} x1="0.85" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color={dark ? '#2ee6f0' : '#0fb8d8'} />
+      <stop offset="1" stop-color={dark ? '#4a8dff' : '#3a62e8'} />
+    </linearGradient>
+    <mask id={`${uid}-m`} maskUnits="userSpaceOnUse">
+      <rect width="640" height="292" fill="#fff" />
+      <path d="M138 134 Q214 110 304 126" stroke="#000" stroke-width="9" fill="none" stroke-linecap="round" />
+      <path d="M126 198 Q204 174 296 190" stroke="#000" stroke-width="9" fill="none" stroke-linecap="round" />
+    </mask>
+  </defs>
+  <path
+    fill={`url(#${uid}-a)`}
+    d="M6 80 C2 72 8 66 16 68 C70 82 120 140 140 220 C146 245 148 266 146 282 C145 290 138 292 134 285 C100 230 50 150 6 80 Z"
+  />
+  <path
+    fill={`url(#${uid}-b)`}
+    mask={`url(#${uid}-m)`}
+    d="M156 280 C158 200 190 90 286 6 C293 0 300 3 299 12 C292 110 250 220 166 288 C160 293 155 288 156 280 Z"
+  />
+  {
+    wordmark && (
+      <text
+        x="262"
+        y="286"
+        fill={textColour}
+        font-family="Poppins, ui-sans-serif, system-ui, sans-serif"
+        font-weight="500"
+        font-size="232"
+        letter-spacing="-4"
+      >
+        ela
+      </text>
+    )
+  }
+</svg>

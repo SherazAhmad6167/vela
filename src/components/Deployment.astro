@@ -1,0 +1,93 @@
+---
+const options = [
+  {
+    name: 'Vela Online',
+    tag: 'Hosted',
+    text: 'A hosted platform that gives you a straightforward, accessible and cost-effective way to deliver AI-powered training.',
+    points: ['Fast to get started', 'Managed and kept up to date', 'Access on desktop, tablet and mobile'],
+    icon: 'M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z',
+    featured: true,
+  },
+  {
+    name: 'Vela Enterprise',
+    tag: 'On-premise',
+    text: 'For specific infrastructure, security or deployment requirements, an enterprise option scoped around your environment.',
+    points: ['Deployed in your environment', 'Integrations with existing systems', 'Scoped with you during discovery'],
+    icon: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+    featured: false,
+  },
+];
+---
+
+<section id="deployment" class="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32">
+  <div aria-hidden="true" class="aurora-top absolute inset-x-0 top-0 h-[380px]"></div>
+  <div aria-hidden="true" class="absolute inset-x-0 top-0 mx-auto h-px max-w-[900px] bg-linear-to-r from-transparent via-[#cfc7ff] to-transparent opacity-70"></div>
+  <div aria-hidden="true" class="absolute -bottom-40 left-1/2 h-[420px] w-[1000px] -translate-x-1/2 rounded-full bg-sail-indigo/15 blur-[130px]"></div>
+  <div class="relative mx-auto max-w-[1280px] px-5 sm:px-8">
+    <div class="mx-auto max-w-[760px] text-center" data-reveal>
+      <p class="eyebrow text-sail-violet">Deployment</p>
+      <h2 class="title mt-5 text-[2.1rem] sm:text-5xl lg:text-[3.4rem]">
+        Your environment. <span class="select-box">Your choice.</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-[580px] text-[16px] leading-relaxed text-white/60 sm:text-[17px]">
+        Every organisation has different technology, security and operational requirements. Vela is built with flexible
+        deployment in mind.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-16 grid max-w-[980px] gap-5 md:grid-cols-2">
+      {
+        options.map((o, i) => (
+          <article
+            class:list={[
+              'relative flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-8',
+              o.featured ? 'bg-linear-to-b from-sail-violet/25 to-white/[0.03] ring-1 ring-sail-violet/40' : 'glass',
+            ]}
+            data-reveal
+            style={`--d:${i * 120}ms`}
+            data-perch={i === 1 ? 'deploy' : undefined}
+            data-perch-at={i === 1 ? '0.86 0 0 4' : undefined}
+          >
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-white/10 text-sail-violet">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={o.icon} /></svg>
+              </span>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-[12px] text-white/70">{o.tag}</span>
+            </div>
+            <h3 class="title mt-8 text-[26px]">{o.name}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/60">{o.text}</p>
+            <ul class="mt-7 space-y-3 border-t border-white/10 pt-7">
+              {o.points.map((p) => (
+                <li class="flex items-center gap-3 text-[15px] text-white/85">
+                  <svg class="size-4 shrink-0 text-sail-cyan" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7" /></svg>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-center text-[13.5px] text-white/45" data-reveal>
+      Deployment options, integrations and technical requirements are confirmed during discovery.
+    </p>
+
+    <!-- Why Vela -->
+    <div data-perch="why" data-perch-at="0.9 0 0 4" class="glass mx-auto mt-24 grid max-w-[1100px] gap-10 rounded-[32px] p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center" data-reveal>
+      <div>
+        <p class="eyebrow text-sail-violet">Why Vela?</p>
+        <h3 class="title mt-4 text-[28px] sm:text-[34px]">Technology should make things simpler, not more complicated.</h3>
+      </div>
+      <div class="space-y-4 text-[15.5px] leading-relaxed text-white/65">
+        <p>
+          Vela brings together practical software development, AI capabilities and a clear understanding of how businesses
+          operate, helping you get more value from the knowledge you already have.
+        </p>
+        <p>
+          Because we build Vela ourselves, it can evolve alongside your organisation: tailored to you, integrated with
+          your existing systems and supporting your wider digital ambitions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

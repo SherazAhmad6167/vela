@@ -1,0 +1,151 @@
+---
+import Logo from './Logo.astro';
+
+const links = [
+  { label: 'Platform', href: '#platform' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Use cases', href: '#use-cases' },
+  { label: 'Deployment', href: '#deployment' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4" data-header>
+  <div class="nav-shell relative mx-auto flex animate-fade-in items-center justify-between gap-4 rounded-full py-2 pr-2 pl-5 sm:pl-6" data-shell>
+    <a href="/" class="shrink-0" aria-label="Vela, home">
+      <Logo class="h-7 w-auto" />
+    </a>
+
+    <!-- Desktop links with a highlight that glides between them -->
+    <nav aria-label="Main" class="relative hidden items-center rounded-full border border-white/[0.07] bg-white/[0.03] p-1 lg:flex" data-nav>
+      <span aria-hidden="true" class="nav-pill pointer-events-none absolute top-1 bottom-1 left-0 rounded-full opacity-0" data-pill></span>
+      {
+        links.map((link) => (
+          <a href={link.href} class="relative z-10 rounded-full px-4 py-2 text-[14px] text-white/60 transition-colors duration-300 hover:text-white aria-[current=true]:text-white" data-link>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#contact" class="btn-sail group hidden items-center gap-2.5 rounded-full py-1.5 pr-1.5 pl-5 text-[14px] font-medium text-white sm:inline-flex">
+        Book a demo
+        <span class="grid size-7 place-items-center rounded-full bg-white text-sail-indigo transition-transform duration-500 group-hover:-rotate-45">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </span>
+      </a>
+      <button
+        type="button"
+        class="menu-btn grid size-10 place-items-center rounded-full border border-white/12 bg-white/[0.04] text-white transition hover:bg-white/10 lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span class="menu-line top-0"></span>
+          <span class="menu-line bottom-0"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Reading progress -->
+    <span aria-hidden="true" class="pointer-events-none absolute right-8 bottom-0 left-8 h-px origin-left scale-x-0 bg-linear-to-r from-sail-violet via-sail-blue to-sail-cyan opacity-0 transition-opacity duration-500" data-progress></span>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu mx-auto mt-2 max-w-[1120px] lg:hidden" data-menu>
+    <nav aria-label="Mobile" class="nav-shell flex flex-col gap-1 rounded-[28px] p-2">
+      {
+        links.map((link, i) => (
+          <a href={link.href} class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[16px] text-white/85 transition hover:bg-white/[0.06] hover:text-white" style={`--i:${i}`}>
+            {link.label}
+            <svg class="size-4 text-white/35" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+          </a>
+        ))
+      }
+      <a href="#contact" class="btn-sail mt-1 rounded-2xl px-4 py-3.5 text-center text-[15px] font-medium text-white sm:hidden">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const shell = header.querySelector<HTMLElement>('[data-shell]')!;
+  const progress = header.querySelector<HTMLElement>('[data-progress]')!;
+
+  // Compact, more solid bar once the page scrolls; progress line tracks reading position
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      shell.classList.toggle('is-scrolled', y > 24);
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      progress.style.opacity = y > 24 ? '1' : '0';
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Gliding highlight: follows the hovered link, rests on the current section's link
+  const nav = header.querySelector<HTMLElement>('[data-nav]')!;
+  const pill = header.querySelector<HTMLElement>('[data-pill]')!;
+  const links = Array.from(header.querySelectorAll<HTMLAnchorElement>('[data-link]'));
+  let current: HTMLAnchorElement | null = null;
+
+  const moveTo = (el: HTMLElement | null) => {
+    if (!el) {
+      pill.style.opacity = '0';
+      return;
+    }
+    pill.style.width = `${el.offsetWidth}px`;
+    pill.style.transform = `translateX(${el.offsetLeft}px)`;
+    pill.style.opacity = '1';
+  };
+  links.forEach((a) => a.addEventListener('pointerenter', () => moveTo(a)));
+  nav.addEventListener('pointerleave', () => moveTo(current));
+
+  // Scroll spy
+  const sections = links
+    .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
+    .filter((s): s is HTMLElement => !!s);
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        current = links.find((a) => a.getAttribute('href') === `#${e.target.id}`) ?? null;
+        links.forEach((a) => a.setAttribute('aria-current', String(a === current)));
+        if (!nav.matches(':hover')) moveTo(current);
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sections.forEach((s) => spy.observe(s));
+  // Back at the hero: no section is current
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      current = null;
+      links.forEach((a) => a.setAttribute('aria-current', 'false'));
+      if (!nav.matches(':hover')) moveTo(null);
+    }
+  }, { rootMargin: '0px 0px -60% 0px' }).observe(document.querySelector('[data-hero]')!);
+
+  // Mobile menu
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('is-open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>

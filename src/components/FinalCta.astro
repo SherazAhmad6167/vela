@@ -1,0 +1,122 @@
+---
+import Logo from './Logo.astro';
+
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Platform', href: '#platform' },
+      { label: 'How it works', href: '#how-it-works' },
+      { label: 'Use cases', href: '#use-cases' },
+      { label: 'Deployment', href: '#deployment' },
+    ],
+  },
+  {
+    title: 'Use cases',
+    wide: true, // every link here goes to the same section, so phones skip this column
+    links: [
+      { label: 'Employee onboarding', href: '#use-cases' },
+      { label: 'Policies and compliance', href: '#use-cases' },
+      { label: 'Operational training', href: '#use-cases' },
+      { label: 'Product knowledge', href: '#use-cases' },
+      { label: 'Customer education', href: '#use-cases' },
+    ],
+  },
+  {
+    title: 'Get started',
+    links: [
+      { label: 'Book a demo', href: '#contact' },
+      { label: 'Talk to the team', href: '#contact' },
+      { label: 'Deployment options', href: '#deployment' },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="relative overflow-hidden bg-ink-950 px-5 pt-8 pb-16 text-white sm:px-8 sm:pb-20">
+  <div class="relative mx-auto max-w-[1280px] overflow-hidden rounded-[36px] bg-linear-to-br from-sail-indigo via-[#4a3fd6] to-sail-blue px-6 py-16 text-center sm:px-12 sm:py-24" data-reveal>
+    <div aria-hidden="true" class="absolute -top-32 -right-24 size-[420px] rounded-full bg-sail-cyan/30 blur-[100px]"></div>
+    <div aria-hidden="true" class="absolute -bottom-40 -left-24 size-[420px] rounded-full bg-sail-violet/40 blur-[100px]"></div>
+    <Logo wordmark={false} class="relative mx-auto w-14 opacity-95 drop-shadow-[0_10px_30px_rgb(0_0_0/0.3)]" title="" />
+    <h2 class="title relative mx-auto mt-8 max-w-[860px] text-[2.2rem] sm:text-5xl lg:text-[3.6rem]">
+      Ready to transform the way your organisation trains?
+    </h2>
+    <p class="relative mx-auto mt-6 max-w-[600px] text-[16px] leading-relaxed text-white/80 sm:text-[17px]">
+      Discover how Vela can turn your existing business knowledge into a more engaging, scalable and intelligent training
+      experience. Let's put your knowledge to work.
+    </p>
+    <div class="relative mt-10 flex flex-wrap items-center justify-center gap-3">
+      <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-ink-950 shadow-[0_14px_40px_-12px_rgb(0_0_0/0.5)] transition hover:-translate-y-0.5">
+        Book a demo
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </a>
+      <a href="#contact" data-perch="cta" data-perch-at="1 1 70 2" class="inline-flex items-center rounded-full border border-white/40 px-7 py-3.5 text-[15px] text-white transition hover:bg-white/10">
+        Talk to TechnoVerse
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="relative overflow-hidden bg-ink-950 text-white">
+  <!-- Lamp line and glow, like the other dark sections -->
+  <div aria-hidden="true" class="absolute inset-x-0 top-0 mx-auto h-px max-w-[1100px] bg-linear-to-r from-transparent via-[#cfc7ff]/70 to-transparent"></div>
+  <div aria-hidden="true" class="aurora-top absolute inset-x-0 top-0 h-[200px] opacity-60 sm:h-[300px]"></div>
+  <!-- Faint sail mark, drifting gently -->
+  <div aria-hidden="true" class="footer-mark pointer-events-none absolute -right-12 -bottom-10 w-[170px] opacity-[0.06] sm:right-[2%] sm:-bottom-12 sm:w-[340px]">
+    <Logo wordmark={false} title="" class="w-full" />
+  </div>
+
+  <div class="relative mx-auto max-w-[1280px] px-5 pt-11 pb-9 sm:px-8 sm:pt-20 sm:pb-14">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-y-12 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr] lg:gap-x-10">
+      <div class="col-span-2 sm:col-span-3 lg:col-span-1">
+        <a href="#" class="inline-block" aria-label="Vela, back to top"><Logo class="h-7 w-auto sm:h-9" /></a>
+        <p class="title mt-5 text-[1.55rem] leading-[1.1] sm:mt-8 sm:text-[2.6rem] sm:leading-[1.08]">
+          Your knowledge,<br />
+          <span class="bg-linear-to-r from-[#a08bff] via-sail-violet to-sail-cyan bg-clip-text text-transparent">in full sail.</span>
+        </p>
+        <p class="mt-3 max-w-[360px] text-[13.5px] leading-relaxed text-white/50 sm:mt-5 sm:text-[14.5px]">
+          AI-powered training built from the knowledge you already have: avatar-led lessons, quizzes and an AI assistant, in your brand.
+        </p>
+      </div>
+      {
+        columns.map((col) => (
+          <nav aria-label={col.title} class={col.wide ? 'hidden sm:block' : undefined}>
+            <p class="text-[11px] font-medium tracking-[0.16em] text-white/40 uppercase sm:text-[12px]">{col.title}</p>
+            <ul class="mt-3 space-y-2 sm:mt-5 sm:space-y-3.5">
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href} class="group inline-flex items-center gap-1.5 py-0.5 text-[14px] text-white/65 transition-colors hover:text-white sm:py-0 sm:text-[14.5px]">
+                    {l.label}
+                    <svg class="size-3 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="relative mx-auto max-w-[1280px] px-5 sm:px-8">
+    <div class="flex flex-col gap-3 border-t border-white/[0.08] pt-5 pb-7 text-center text-[12.5px] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:pt-7 sm:pb-28 sm:text-left sm:text-[13px] lg:pb-7">
+      <p>© {year} TechnoVerse. All rights reserved.</p>
+      <p class="hidden items-center gap-2 sm:flex sm:pr-16">
+        <span class="size-1.5 rounded-full bg-sail-cyan shadow-[0_0_10px_#2ee6f0]"></span>
+        AI-powered training platform
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-mark { animation: footer-mark 12s ease-in-out infinite; }
+  @keyframes footer-mark {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: 0 -14px; rotate: -3deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-mark { animation: none; }
+  }
+</style>

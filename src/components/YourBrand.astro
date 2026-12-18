@@ -1,0 +1,121 @@
+---
+import LoopVideo from './LoopVideo.astro';
+
+const pillars = [
+  { title: 'Your content', text: 'Your documents, policies and procedures are the foundation.', icon: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4' },
+  { title: 'Your brand', text: "Your logo, colours and visual identity, throughout.", icon: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8z' },
+  { title: 'Your people', text: 'Learning designed for employees, customers and partners.', icon: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8' },
+  { title: 'Your platform', text: 'Desktop, tablet and mobile, with deployment to suit you.', icon: 'M3 5h13v10H3zM7 19h5M9.5 15v4M18 9h3v10h-3z' },
+];
+const themes = [
+  { name: 'Violet', c: '#6a54f2' },
+  { name: 'Teal', c: '#0f9f95' },
+  { name: 'Coral', c: '#e5533d' },
+  { name: 'Amber', c: '#d98a04' },
+  { name: 'Navy', c: '#1d3f8f' },
+];
+---
+
+<section class="relative isolate overflow-hidden bg-white py-24 text-ink-900 sm:py-32">
+  <div aria-hidden="true" class="wash-light pointer-events-none absolute -z-10 inset-x-0 top-0 h-[720px]"></div>
+  <div class="mx-auto grid max-w-[1280px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+    <div data-reveal>
+      <p class="eyebrow text-sail-indigo">Not a generic library</p>
+      <h2 class="title mt-5 text-[2.1rem] sm:text-5xl">
+        Training that looks and feels like <span class="text-sail-deep">your organisation</span>
+      </h2>
+      <p class="mt-6 max-w-[520px] text-[16px] leading-relaxed text-slate-ink sm:text-[17px]">
+        Create a learning experience that reflects your brand, your language and your way of working.
+      </p>
+      <ul class="mt-10 grid gap-x-6 gap-y-7 sm:grid-cols-2">
+        {
+          pillars.map((p) => (
+            <li class="flex gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-sail-indigo shadow-[0_6px_20px_-8px_rgb(91_63_224/0.5)] ring-1 ring-mist-200">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={p.icon} /></svg>
+              </span>
+              <span>
+                <span class="block text-[16px] font-medium">{p.title}</span>
+                <span class="mt-1 block text-[14.5px] leading-relaxed text-slate-ink">{p.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Live brand preview -->
+    <div class="relative" data-reveal style="--d:120ms" data-brand-demo>
+      <div aria-hidden="true" class="absolute inset-6 -z-0 rounded-[40px] bg-[var(--brand)] opacity-25 blur-[70px] transition-colors duration-700" style="--brand:#6a54f2" data-brand-glow></div>
+      <div class="card-light relative overflow-hidden rounded-[32px]" style="--brand:#6a54f2" data-brand-app data-perch="brand" data-perch-at="0.86 0 0 4">
+        <div class="flex items-center justify-between bg-[var(--brand)] px-5 py-4 text-white transition-colors duration-700">
+          <span class="flex items-center gap-2.5 text-[15px] font-semibold">
+            <span class="grid size-7 place-items-center rounded-lg bg-white/20 text-[12px]">A</span>
+            Acme Academy
+          </span>
+          <span class="grid size-8 place-items-center rounded-full bg-white/20 text-[12px] font-semibold">SK</span>
+        </div>
+        <div class="p-5">
+          <p class="text-[13px] text-slate-ink">Good morning, Sana</p>
+          <p class="title mt-1 text-[22px]">Continue learning</p>
+          <div class="mt-4 flex gap-4 rounded-2xl border border-mist-200 p-3">
+            <LoopVideo id="compliance" class="h-24 w-20 shrink-0 rounded-xl bg-ink-800 object-cover" />
+            <div class="min-w-0 flex-1">
+              <p class="text-[12px] text-[var(--brand)] transition-colors duration-700">Policies and compliance</p>
+              <p class="mt-0.5 text-[15px] font-medium">Data protection basics</p>
+              <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-mist-100">
+                <div class="h-full w-[45%] rounded-full bg-[var(--brand)] transition-colors duration-700"></div>
+              </div>
+              <p class="mt-2 text-[12px] text-slate-ink">3 of 7 lessons</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-mist-200 p-3">
+              <p class="text-[12px] text-slate-ink">Next quiz</p>
+              <p class="mt-0.5 text-[14px] font-medium">Handling customer data</p>
+            </div>
+            <div class="rounded-2xl border border-mist-200 p-3">
+              <p class="text-[12px] text-slate-ink">Ask the assistant</p>
+              <p class="mt-0.5 text-[14px] font-medium">Any question, any time</p>
+            </div>
+          </div>
+          <button type="button" class="mt-4 w-full rounded-xl bg-[var(--brand)] py-3 text-[14px] font-medium text-white transition-colors duration-700" tabindex="-1">
+            Resume lesson
+          </button>
+        </div>
+      </div>
+
+      <div class="relative mt-5 flex flex-wrap items-center justify-center gap-3">
+        <span class="text-[13px] text-slate-ink">Try a brand colour:</span>
+        {
+          themes.map((t, i) => (
+            <button
+              type="button"
+              class="size-8 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-white transition hover:scale-110 aria-pressed:ring-ink-900"
+              style={`background:${t.c}`}
+              aria-label={`${t.name} brand colour`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-colour={t.c}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-brand-demo]');
+  if (demo) {
+    const app = demo.querySelector<HTMLElement>('[data-brand-app]')!;
+    const glow = demo.querySelector<HTMLElement>('[data-brand-glow]')!;
+    const swatches = Array.from(demo.querySelectorAll<HTMLButtonElement>('[data-colour]'));
+    swatches.forEach((b) =>
+      b.addEventListener('click', () => {
+        app.style.setProperty('--brand', b.dataset.colour!);
+        glow.style.setProperty('--brand', b.dataset.colour!);
+        swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === b)));
+      }),
+    );
+  }
+</script>

@@ -1,0 +1,286 @@
+---
+import { presenters } from '../data/avatars';
+---
+
+<div
+  class="relative mx-auto mt-14 w-full [--card-h:330px] [--card-w:248px] sm:mt-16 sm:[--card-h:400px] sm:[--card-w:300px] lg:[--card-h:450px] lg:[--card-w:338px]"
+  data-carousel
+>
+  <!-- Stage lighting: a glowing horizon the presenters stand in front of -->
+  <div aria-hidden="true" class="stage">
+    <div class="stage-bloom"></div>
+    <div class="stage-halo"></div>
+    <div class="stage-pillars"></div>
+    <div class="stage-rim-glow"></div>
+    <div class="stage-rim"></div>
+    <div class="stage-sweep"></div>
+    <div class="stage-planet"><div class="stage-floor"></div></div>
+  </div>
+
+  <!-- Floating context, as in the template (desktop only) -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 hidden lg:block">
+    <div
+      class="glass float-a absolute top-[54%] left-[calc(50%-var(--card-w)/2-270px)] w-[250px] rounded-2xl p-3.5"
+      data-reveal
+      style="--d:500ms"
+    >
+      <div class="flex items-center gap-2 text-[13px] font-medium text-white/90">
+        <span class="grid size-6 place-items-center rounded-full bg-sail-violet/90">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+        </span>
+        Lesson narration
+      </div>
+      <div class="wave mt-3 h-7 text-sail-violet/80">
+        {Array.from({ length: 38 }, (_, i) => <span style={`height:${25 + ((i * 37) % 70)}%`} />)}
+      </div>
+    </div>
+
+    <svg class="absolute top-[47%] left-[calc(50%-var(--card-w)/2-46px)] size-6 -rotate-12 text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 8.5-7 1.8-3.3 6.7z" /></svg>
+
+    <div
+      class="glass float-b absolute top-[9%] left-[calc(50%+var(--card-w)/2+18px)] w-[270px] rounded-2xl p-4"
+      data-reveal
+      style="--d:650ms"
+    >
+      <div class="flex items-center gap-2 text-[13px] font-medium text-white/90">
+        <span class="grid size-6 place-items-center rounded-full bg-sail-violet/90">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" /></svg>
+        </span>
+        AI learning assistant
+      </div>
+      <p class="mt-2 text-[12.5px] leading-relaxed text-white/55">
+        Learners ask questions and get answers drawn from your own training content.
+      </p>
+    </div>
+
+    <span class="glass float-b absolute top-[2%] left-[calc(50%-var(--card-w)/2-74px)] grid size-12 place-items-center rounded-full">
+      <span class="grid size-8 place-items-center rounded-full bg-sail-violet text-white">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+      </span>
+    </span>
+    <span class="glass float-a absolute top-[76%] left-[calc(50%+var(--card-w)/2+56px)] grid size-12 place-items-center rounded-full">
+      <span class="grid size-8 place-items-center rounded-full bg-sail-violet text-white">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+      </span>
+    </span>
+  </div>
+
+  <!-- Cards -->
+  <div
+    class="relative h-[var(--card-h)] touch-pan-y select-none"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Training video previews"
+    tabindex="0"
+    data-track
+  >
+    {
+      presenters.map((a, i) => (
+        <article
+          class="avatar-card"
+          data-card
+          data-pos={i === 0 ? '0' : 'hidden'}
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${presenters.length}: ${a.title}, ${a.topic}`}
+        >
+          <div class="avatar-media">
+            <video
+              muted
+              playsinline
+              loop
+              preload={i === 0 ? 'auto' : 'metadata'}
+              poster={`/avatars/${a.id}.webp`}
+              width="600"
+              height="800"
+              aria-hidden="true"
+              src={`/avatars/${a.id}.mp4`}
+            />
+            <div class="absolute top-3 left-3 z-10 flex h-[22px] items-center gap-1.5 rounded-full bg-black/40 px-2 text-[11px] text-white/90 backdrop-blur-md sm:px-2.5">
+              <span class="relative flex size-1.5">
+                <span class="absolute inset-0 animate-ping rounded-full bg-rose-400 opacity-70" />
+                <span class="relative size-1.5 rounded-full bg-rose-400" />
+              </span>
+              <span class="hidden sm:inline">Lesson preview</span>
+            </div>
+            <div class="absolute top-3 right-3 z-10 rounded-full bg-black/40 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md">
+              {a.topic}
+            </div>
+            <div class="absolute inset-x-4 bottom-9 z-10">
+              <p class="title text-[15px] text-white">{a.title}</p>
+              <p class="mt-1 min-h-[2.7em] text-[12.5px] leading-snug text-white/75" data-caption data-line={a.line} />
+            </div>
+          </div>
+        </article>
+      ))
+    }
+
+    <a
+      href="#contact"
+      class="btn-sail absolute bottom-0 left-1/2 z-30 inline-flex translate-y-1/2 -translate-x-1/2 items-center gap-2 rounded-full px-6 py-3 text-[14px] font-medium whitespace-nowrap text-white"
+    >
+      Book a demo
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+    </a>
+  </div>
+
+  <!-- Controls -->
+  <div class="mt-14 flex items-center justify-center gap-5">
+    <button type="button" class="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-white/35 hover:text-white" aria-label="Previous presenter" data-prev data-perch="hero-stage" data-perch-at="0 1 -62 0">
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5" /></svg>
+    </button>
+    <div class="flex items-center" role="tablist" aria-label="Choose a lesson">
+      {
+        presenters.map((a, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="dot-btn relative h-7 w-4 rounded-full transition-all duration-500 before:absolute before:inset-x-[5px] before:top-1/2 before:h-1.5 before:-translate-y-1/2 before:rounded-full before:bg-white/25 before:transition-colors before:duration-500 aria-selected:w-8 aria-selected:before:bg-sail-violet"
+            aria-label={`${a.title}, ${a.topic}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-dot
+          />
+        ))
+      }
+    </div>
+    <button type="button" class="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-white/35 hover:text-white" aria-label="Next presenter" data-next>
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carousel]');
+  if (root) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const n = cards.length;
+    const AUTO_MS = 7000;
+    const TYPE_MS = 32;
+
+    let active = 0;
+    let timer = 0;
+    let typeTimer = 0;
+    let visible = true;
+    let hovering = false;
+
+    const wrap = (i: number) => ((i % n) + n) % n;
+
+    function videoOf(card: HTMLElement) {
+      return card.querySelector<HTMLVideoElement>('video')!;
+    }
+
+    // Centre card and its neighbours play; cards further out rest on their first frame
+    function syncPlayback() {
+      cards.forEach((card) => {
+        const v = videoOf(card);
+        const pos = card.dataset.pos;
+        const shouldPlay = visible && !reduceMotion && (pos === '0' || pos === '1' || pos === '-1');
+        if (shouldPlay) {
+          if (v.preload !== 'auto') v.preload = 'auto';
+          if (v.paused) v.play().catch(() => {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }
+
+    function type(card: HTMLElement) {
+      window.clearInterval(typeTimer);
+      const el = card.querySelector<HTMLElement>('[data-caption]')!;
+      const text = el.dataset.line ?? '';
+      if (reduceMotion) {
+        el.textContent = text;
+        return;
+      }
+      let i = 0;
+      el.textContent = '';
+      typeTimer = window.setInterval(() => {
+        i += 1;
+        el.textContent = text.slice(0, i);
+        if (i >= text.length) window.clearInterval(typeTimer);
+      }, TYPE_MS);
+    }
+
+    function render() {
+      cards.forEach((card, i) => {
+        let pos = i - active;
+        if (pos > n / 2) pos -= n;
+        if (pos < -n / 2) pos += n;
+        card.dataset.pos = Math.abs(pos) <= 2 ? String(pos) : 'hidden';
+        card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+        if (pos !== 0) card.querySelector<HTMLElement>('[data-caption]')!.textContent = '';
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === active)));
+      // Each lesson starts from the top when it comes to the centre
+      const centre = videoOf(cards[active]);
+      if (centre.readyState > 0) centre.currentTime = 0;
+      syncPlayback();
+      type(cards[active]);
+    }
+
+    function go(i: number) {
+      active = wrap(i);
+      render();
+      restart();
+    }
+
+    function restart() {
+      window.clearTimeout(timer);
+      if (reduceMotion || !visible || hovering) return;
+      timer = window.setTimeout(() => go(active + 1), AUTO_MS);
+    }
+
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(active - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(active + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    cards.forEach((card, i) =>
+      card.addEventListener('click', (e) => {
+        if (i !== active) {
+          e.preventDefault();
+          go(i);
+        }
+      }),
+    );
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(active + 1);
+      if (e.key === 'ArrowLeft') go(active - 1);
+    });
+
+    // Swipe
+    let startX = 0;
+    let dragging = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      startX = e.clientX;
+      dragging = true;
+    });
+    track.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    });
+
+    root.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        hovering = true;
+        window.clearTimeout(timer);
+      }
+    });
+    root.addEventListener('pointerleave', () => {
+      hovering = false;
+      restart();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+      restart();
+    }).observe(root);
+
+    render();
+    restart();
+  }
+</script>

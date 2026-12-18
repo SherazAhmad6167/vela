@@ -1,0 +1,879 @@
+---
+// Vee, Vela's guide: an original little sailboat whose two sails are the Vela logo.
+// On desktop it sails between the [data-perch] spots on the page as you scroll
+// (data-perch-at = "fx fy dx dy": a point on that element, as fractions of its box plus pixel offsets).
+// Below 1024px it docks in the bottom-left corner. Tap it for tips about the section you are reading.
+---
+
+<div class="vee-layer" data-vee-layer>
+  <div class="vee" data-vee>
+    <div class="vee-bubble" data-bubble>
+      <button type="button" class="vee-close" aria-label="Close tip" data-close>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>
+      </button>
+      <p class="vee-name">Vee · your Vela guide</p>
+      <p class="vee-text" aria-hidden="true"><span data-typed></span><span class="vee-rest" data-rest></span></p>
+      <div class="vee-actions">
+        <button type="button" class="vee-more" data-more>Another tip</button>
+        <a href="#contact" class="vee-cta" data-cta>Book a demo</a>
+        <button type="button" class="vee-hide" data-hide>Hide Vee</button>
+      </div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-live></p>
+
+    <span class="vee-hint" aria-hidden="true"><i></i><i></i><i></i></span>
+
+    <button type="button" class="vee-btn" aria-label="Vee, your Vela guide. Press for a tip" aria-expanded="false" data-vee-btn>
+      <span class="vee-flip">
+        <span class="vee-tilt" data-tilt>
+          <span class="vee-body">
+            <svg class="vee-svg" viewBox="0 0 100 110" aria-hidden="true" focusable="false" data-svg>
+              <defs>
+                <linearGradient id="vee-gl" x1="0" y1="0" x2="0.55" y2="1">
+                  <stop offset="0" class="vee-c-l1" /><stop offset="1" class="vee-c-l2" />
+                </linearGradient>
+                <linearGradient id="vee-gr" x1="1" y1="0" x2="0.2" y2="1">
+                  <stop offset="0" class="vee-c-r1" /><stop offset="1" class="vee-c-r2" />
+                </linearGradient>
+                <radialGradient id="vee-gh" cx="0.36" cy="0.18" r="0.95">
+                  <stop offset="0" stop-color="#ffffff" /><stop offset="0.5" stop-color="#f2efff" /><stop offset="1" stop-color="#c6bbff" />
+                </radialGradient>
+                <linearGradient id="vee-gw" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5fe3f2" stop-opacity="0.5" /><stop offset="1" stop-color="#7c61ff" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="vee-gfade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="0.22" stop-color="#fff" />
+                  <stop offset="0.78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="vee-mfade" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110">
+                  <rect x="0" y="86" width="100" height="24" fill="url(#vee-gfade)" />
+                </mask>
+                <mask id="vee-mstripes" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110">
+                  <rect width="100" height="110" fill="#fff" />
+                  <path d="M60 31 Q74 24 98 27" stroke="#000" stroke-width="2.4" fill="none" />
+                  <path d="M53 47 Q66 40 92 43" stroke="#000" stroke-width="2.4" fill="none" />
+                </mask>
+              </defs>
+
+              <!-- water behind the hull -->
+              <g mask="url(#vee-mfade)">
+                <path class="vee-wave vee-wave-back" d="M-20 97.5 q5 -2.4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#9a88ff" stroke-opacity="0.55" stroke-width="1.5" />
+              </g>
+              <!-- wake while sailing -->
+              <g class="vee-wake" fill="none" stroke="#9fe9f5" stroke-width="2" stroke-linecap="round">
+                <path d="M15 90 H1" /><path d="M13 95 H-3" />
+              </g>
+
+              <!-- sails: the Vela logo -->
+              <g class="vee-sail vee-sail-l">
+                <path fill="url(#vee-gl)" d="M47 67 C34 54 20 36 10 16 C8 11 12 8 16 11 C38 22 54 40 55 62 C55 68 50 70 47 67 Z" />
+              </g>
+              <g class="vee-sail vee-sail-r">
+                <path fill="url(#vee-gr)" mask="url(#vee-mstripes)" d="M53 67 C54 44 66 22 86 6 C90 3 94 6 92 10 C86 32 74 54 59 68 C56 71 52 71 53 67 Z" />
+              </g>
+
+              <!-- hull -->
+              <path d="M3 52.5 C2.5 51 4 50 5.5 50.8 C22 59.5 78 59.5 94.5 50.8 C96 50 97.5 51 97 52.5 C94 80 75 99 50 99 C25 99 6 80 3 52.5 Z" fill="url(#vee-gh)" stroke="#6a54f2" stroke-opacity="0.2" />
+              <path d="M8 55.5 C24 62.5 76 62.5 92 55.5" fill="none" stroke="#b3a6ff" stroke-width="1.7" stroke-linecap="round" opacity="0.9" />
+              <path d="M11 66 C15 80 25 89 36 93" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.75" />
+
+              <!-- face -->
+              <ellipse class="vee-cheek" cx="28.5" cy="83" rx="4.8" ry="2.7" />
+              <ellipse class="vee-cheek" cx="71.5" cy="83" rx="4.8" ry="2.7" />
+              <g class="vee-eyes">
+                <g class="vee-eye">
+                  <ellipse cx="38" cy="76" rx="4.6" ry="5.6" fill="#1c1446" />
+                  <circle cx="36.3" cy="73.6" r="1.7" fill="#fff" /><circle cx="39.6" cy="78.4" r="0.8" fill="#fff" opacity="0.8" />
+                </g>
+                <g class="vee-eye">
+                  <ellipse cx="62" cy="76" rx="4.6" ry="5.6" fill="#1c1446" />
+                  <circle cx="60.3" cy="73.6" r="1.7" fill="#fff" /><circle cx="63.6" cy="78.4" r="0.8" fill="#fff" opacity="0.8" />
+                </g>
+              </g>
+              <g class="vee-eyes-happy" fill="none" stroke="#1c1446" stroke-width="2.6" stroke-linecap="round">
+                <path d="M33.4 77.5 Q38 71.5 42.6 77.5" /><path d="M57.4 77.5 Q62 71.5 66.6 77.5" />
+              </g>
+              <path class="vee-mouth" d="M45.8 84.6 Q50 88.8 54.2 84.6" fill="none" stroke="#1c1446" stroke-width="2.2" stroke-linecap="round" />
+              <g class="vee-mouth-open">
+                <path d="M45.4 84 Q50 85 54.6 84 Q54 91.4 50 91.4 Q46 91.4 45.4 84 Z" fill="#1c1446" />
+                <path d="M47.4 89.4 Q50 87.6 52.6 89.4 Q51.5 90.9 50 90.9 Q48.5 90.9 47.4 89.4 Z" fill="#ff7aa8" />
+              </g>
+
+              <!-- water in front of the hull -->
+              <g mask="url(#vee-mfade)">
+                <path class="vee-wave" d="M-20 100.5 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 V110 H-20 Z" fill="url(#vee-gw)" />
+                <path class="vee-wave" d="M-20 100.5 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#3fd8ee" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </span>
+        </span>
+      </span>
+    </button>
+  </div>
+</div>
+
+<style is:global>
+  body { position: relative; }
+
+  .vee-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .vee {
+    --vee-l1: #9178ff;
+    --vee-l2: #4a33d6;
+    --vee-r1: #1fd3ea;
+    --vee-r2: #3a62e8;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 96px;
+    height: 106px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    will-change: transform;
+  }
+  .vee.is-shown { opacity: 1; }
+  .vee.is-waiting { position: fixed; top: auto; left: 14px; bottom: 14px; }
+  .vee.is-docked { position: fixed; top: auto; left: 10px; bottom: 12px; width: 70px; height: 77px; }
+  @media (max-width: 639px) {
+    .vee.is-docked { left: 6px; bottom: 10px; width: 58px; height: 64px; }
+  }
+  .vee.is-leaving { opacity: 0; scale: 0.6; transition: opacity 0.35s, scale 0.35s; }
+
+  .vee-btn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    border-radius: 40%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vee-flip, .vee-tilt, .vee-body { display: block; width: 100%; height: 100%; }
+  .vee-flip { transition: scale 0.4s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  .vee.face-left .vee-flip { scale: -1 1; }
+  .vee-tilt { transform-origin: 50% 88%; transition: rotate 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  .vee.is-sailing .vee-tilt { rotate: 7deg; }
+  .vee.is-gliding .vee-tilt { rotate: 3deg; }
+  .vee-body { transform-origin: 50% 90%; animation: vee-bob 3.6s ease-in-out infinite; }
+  .vee.is-sailing .vee-body { animation-duration: 1.2s; }
+  .vee-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgb(46 26 150 / 0.3)); }
+
+  .vee-c-l1 { stop-color: var(--vee-l1); transition: stop-color 0.6s; }
+  .vee-c-l2 { stop-color: var(--vee-l2); transition: stop-color 0.6s; }
+  .vee-c-r1 { stop-color: var(--vee-r1); transition: stop-color 0.6s; }
+  .vee-c-r2 { stop-color: var(--vee-r2); transition: stop-color 0.6s; }
+  .vee.is-branded {
+    --vee-l1: color-mix(in oklab, var(--vee-brand) 80%, #fff);
+    --vee-l2: color-mix(in oklab, var(--vee-brand) 75%, #000);
+    --vee-r1: color-mix(in oklab, var(--vee-brand) 40%, #fff);
+    --vee-r2: var(--vee-brand);
+  }
+
+  .vee-sail { transform-box: view-box; animation: vee-flap 2.8s ease-in-out infinite; transition: transform 0.5s; }
+  .vee-sail-l { transform-origin: 50px 68px; }
+  .vee-sail-r { transform-origin: 55px 68px; animation-delay: -1.4s; }
+  .vee-btn:hover .vee-sail, .vee.is-excited .vee-sail { animation-duration: 0.55s; }
+  .vee.is-sailing .vee-sail-l { transform: rotate(-9deg); }
+  .vee.is-sailing .vee-sail-r { transform: rotate(-6deg); }
+
+  .vee-wave { animation: vee-wave 1.8s linear infinite; }
+  .vee-wave-back { animation-duration: 2.8s; animation-direction: reverse; }
+  .vee.is-sailing .vee-wave { animation-duration: 0.55s; }
+  .vee-wake { opacity: 0; transition: opacity 0.3s; }
+  .vee.is-sailing .vee-wake { opacity: 1; }
+  .vee-wake path { stroke-dasharray: 4 5; animation: vee-wake 0.45s linear infinite; }
+
+  .vee-cheek { fill: #ff8fb8; opacity: 0.55; transition: opacity 0.3s; }
+  .vee-eyes { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform 0.2s ease-out, opacity 0.15s; }
+  .vee-eye { transform-box: fill-box; transform-origin: center; transition: scale 0.09s; }
+  .vee.is-blink .vee-eye { scale: 1 0.12; }
+  .vee-eyes-happy, .vee-mouth-open { opacity: 0; transition: opacity 0.15s; }
+  .vee-btn:hover .vee-eyes, .vee.is-happy .vee-eyes, .vee.is-excited .vee-eyes { opacity: 0; }
+  .vee-btn:hover .vee-eyes-happy, .vee.is-happy .vee-eyes-happy, .vee.is-excited .vee-eyes-happy { opacity: 1; }
+  .vee-btn:hover .vee-cheek, .vee.is-excited .vee-cheek { opacity: 0.9; }
+  .vee.is-talking .vee-mouth-open { animation: vee-talk 0.3s steps(1) infinite; }
+  .vee-btn:hover .vee-mouth-open, .vee.is-excited .vee-mouth-open { opacity: 1; }
+  .vee-btn:focus-visible { outline: 2px solid #9178ff; outline-offset: 2px; }
+
+  /* "I have a tip" dots */
+  .vee-hint {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    display: flex;
+    gap: 3px;
+    padding: 6px 7px;
+    border-radius: 999px 999px 999px 4px;
+    background: #fff;
+    box-shadow: 0 8px 18px -8px rgb(20 12 70 / 0.5);
+    opacity: 0;
+    scale: 0.5;
+    transition: opacity 0.3s, scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+    pointer-events: none;
+  }
+  .vee-hint i { width: 4px; height: 4px; border-radius: 50%; background: #6a54f2; animation: vee-dot 1.2s ease-in-out infinite; }
+  .vee-hint i:nth-child(2) { animation-delay: 0.15s; }
+  .vee-hint i:nth-child(3) { animation-delay: 0.3s; }
+  .vee.has-tip:not(.is-open):not(.is-sailing) .vee-hint { opacity: 1; scale: 1; }
+
+  /* Speech bubble */
+  .vee-bubble {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    width: min(280px, calc(100vw - 24px));
+    padding: 14px 16px 12px;
+    border-radius: 18px;
+    background: #fff;
+    color: #15132b;
+    text-align: left;
+    box-shadow: 0 28px 50px -20px rgb(20 12 70 / 0.55), 0 0 0 1px rgb(20 12 70 / 0.07);
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    translate: calc(-50% + var(--shift, 0px)) 8px;
+    transition: opacity 0.22s, translate 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2), visibility 0s linear 0.22s;
+  }
+  .vee.is-open .vee-bubble { opacity: 1; visibility: visible; translate: calc(-50% + var(--shift, 0px)) 0; transition-delay: 0s; }
+  .vee.bubble-below .vee-bubble { bottom: auto; top: calc(100% + 12px); translate: calc(-50% + var(--shift, 0px)) -8px; }
+  .vee.bubble-below.is-open .vee-bubble { translate: calc(-50% + var(--shift, 0px)) 0; }
+  .vee-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% - var(--shift, 0px));
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 0 0 4px 0;
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+  .vee.bubble-below .vee-bubble::after { top: 0; }
+  .vee.bubble-right .vee-bubble, .vee.bubble-left .vee-bubble { bottom: 14px; translate: 0 6px; }
+  .vee.bubble-right .vee-bubble { left: calc(100% + 12px); }
+  .vee.bubble-left .vee-bubble { left: auto; right: calc(100% + 12px); }
+  .vee.bubble-right.is-open .vee-bubble, .vee.bubble-left.is-open .vee-bubble { translate: 0 0; }
+  .vee.bubble-right .vee-bubble::after, .vee.bubble-left .vee-bubble::after { top: auto; bottom: 22px; translate: 0 0; }
+  .vee.bubble-right .vee-bubble::after { left: -6px; border-radius: 0 0 0 4px; }
+  .vee.bubble-left .vee-bubble::after { left: auto; right: -6px; border-radius: 0 4px 0 0; }
+  .vee-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-right: 24px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6a54f2;
+  }
+  .vee-name::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2ee6c0; box-shadow: 0 0 0 3px rgb(46 230 192 / 0.2); }
+  .vee-text { margin-top: 7px; font-size: 14px; line-height: 1.5; color: #2a2845; }
+  .vee-rest { color: transparent; }
+  .vee-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  .vee-more, .vee-cta { border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 500; line-height: 1; transition: background-color 0.2s, translate 0.2s; }
+  .vee-more { background: #efeaff; color: #4a33d6; cursor: pointer; }
+  .vee-more:hover { background: #e2daff; }
+  .vee-cta { background: linear-gradient(135deg, #7b5cf5, #4a33d6); color: #fff; }
+  .vee-cta:hover { translate: 0 -1px; }
+  .vee-hide { margin-left: auto; font-size: 11.5px; color: #8a88a3; cursor: pointer; }
+  .vee-hide:hover { color: #15132b; text-decoration: underline; }
+  .vee-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #8a88a3;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .vee-close svg { width: 12px; height: 12px; }
+  .vee-close:hover { background: #f1f0f7; color: #15132b; }
+
+  @keyframes vee-bob {
+    0%, 100% { translate: 0 0; rotate: -2.5deg; }
+    50% { translate: 0 -3px; rotate: 2.5deg; }
+  }
+  @keyframes vee-flap {
+    0%, 100% { rotate: -3deg; }
+    50% { rotate: 3deg; }
+  }
+  @keyframes vee-wave { to { translate: -20px 0; } }
+  @keyframes vee-wake { to { stroke-dashoffset: -9; } }
+  @keyframes vee-talk { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes vee-dot {
+    0%, 60%, 100% { translate: 0 0; opacity: 0.45; }
+    30% { translate: 0 -3px; opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vee-body, .vee-sail, .vee-wave, .vee-wake path, .vee-hint i { animation: none !important; }
+    .vee-bubble { transition: opacity 0.2s, visibility 0s linear 0.2s; }
+  }
+</style>
+
+<script>
+  type Perch = { key: string; el: HTMLElement; x: number; y: number };
+
+  const TIPS: Record<string, string[]> = {
+    hero: [
+      'Vela turns the knowledge already inside your business into avatar-led training.',
+      'Scroll down and I’ll sail along with you, section by section.',
+    ],
+    'hero-stage': [
+      'Every card here is a lesson preview. Try the arrows to meet the other presenters.',
+      'Lessons come with narration, and learners can ask the AI learning assistant questions.',
+    ],
+    platform: [
+      'Before: knowledge locked away in folders. After: training your people can use anywhere.',
+      'Vela starts from the documents you already have, so nobody starts from a blank page.',
+    ],
+    features: [
+      'Quizzes, assessments and challenges help the knowledge stick.',
+      'Learners can ask the AI learning assistant about your own training content.',
+      'Dashboards show participation, completion and assessment results.',
+    ],
+    how: [
+      'Five steps: bring your knowledge, transform it with AI, make it yours, deliver it, then track it.',
+      'Step one is easy: upload the Word documents, policies and presentations you already have.',
+    ],
+    brand: [
+      'Tap a brand colour under this preview. I’ll match it!',
+      'Your logo, colours and visual identity can be used throughout.',
+    ],
+    impact: [
+      'Less time creating training. More time developing people.',
+      'Vela helps standardise training across teams and locations.',
+    ],
+    usecases: [
+      'Onboarding, compliance, operations, product knowledge, customer education: one platform for all of it.',
+      'If one of these sounds like you, each card has a “Book a demo” link.',
+    ],
+    deploy: [
+      'Start fast on the hosted platform, or choose an enterprise option scoped around your environment.',
+      'Integrations and technical requirements are confirmed with you during discovery.',
+    ],
+    why: ['Technology should make things simpler, not more complicated. I couldn’t agree more!'],
+    cta: [
+      'Best spot on the ship! Book a demo and see your own content come to life.',
+      'Prefer a chat first? The button next to me works too.',
+    ],
+  };
+  const EXTRA = [
+    'The round arrow in the bottom-right corner takes you back to the top.',
+    'Psst: tap me four times quickly.',
+  ];
+  const GREETING = 'Ahoy! I’m Vee, your Vela guide. Tap me whenever you’d like a tip.';
+
+  const layer = document.querySelector<HTMLElement>('[data-vee-layer]');
+  let hiddenForSession = false;
+  try { hiddenForSession = sessionStorage.getItem('vee-hidden') === '1'; } catch {}
+  if (layer && hiddenForSession) layer.remove();
+  else if (layer) initVee(layer);
+
+  function initVee(layer: HTMLElement) {
+    const vee = layer.querySelector<HTMLElement>('[data-vee]')!;
+    const btn = vee.querySelector<HTMLButtonElement>('[data-vee-btn]')!;
+    const tilt = vee.querySelector<HTMLElement>('[data-tilt]')!;
+    const svg = vee.querySelector<SVGSVGElement>('[data-svg]')!;
+    const bubble = vee.querySelector<HTMLElement>('[data-bubble]')!;
+    const typed = vee.querySelector<HTMLElement>('[data-typed]')!;
+    const rest = vee.querySelector<HTMLElement>('[data-rest]')!;
+    const live = vee.querySelector<HTMLElement>('[data-live]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = matchMedia('(min-width: 1024px)');
+    const perchEls = Array.from(document.querySelectorAll<HTMLElement>('[data-perch]'));
+
+    let mode: 'perch' | 'dock' = wide.matches ? 'perch' : 'dock';
+    let current: Perch | null = null;
+    let pos = { x: 0, y: 0 };
+    let shown = false;
+    let moving: Animation | null = null;
+    let facing = 1;
+    let kind: 'greet' | 'tip' | 'react' | null = null;
+    let greeted = false;
+    let typeTimer = 0;
+    let autoTimer = 0;
+    let bubbleHover = false;
+    let clicks: number[] = [];
+    let lastPointer = 0;
+    const seen = new Set<string>();
+    const told = new Set<string>(); // sections whose tips Vee has already shared
+    const tipAt: Record<string, number> = {};
+    try { greeted = sessionStorage.getItem('vee-greeted') === '1'; } catch {}
+
+    const size = () => ({ w: vee.offsetWidth, h: vee.offsetHeight });
+    const waterline = () => size().h * (100 / 110);
+    const isOnScreen = () => {
+      const r = vee.getBoundingClientRect();
+      return shown && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    };
+
+    /* ---------- where to sit ---------- */
+    function pointOf(el: HTMLElement): Perch {
+      const [fx = 0.5, fy = 0, dx = 0, dy = 0] = (el.dataset.perchAt || '').trim().split(/\s+/).map(Number);
+      const r = el.getBoundingClientRect();
+      return { key: el.dataset.perch || 'hero', el, x: r.left + scrollX + r.width * fx + dx, y: r.top + scrollY + r.height * fy + dy };
+    }
+    function inBand(p: Perch) {
+      const top = p.y - waterline() - scrollY;
+      return top > 96 && p.y - scrollY < innerHeight - 16;
+    }
+    function choose(): Perch | null {
+      const focus = scrollY + innerHeight * 0.58;
+      let best: Perch | null = null;
+      let bestD = Infinity;
+      for (const el of perchEls) {
+        if (!el.getClientRects().length) continue;
+        const p = pointOf(el);
+        if (!inBand(p)) continue;
+        const d = Math.abs(p.y - waterline() / 2 - focus);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      // Stay put if the current spot is still comfortably in view
+      if (current && best && best.el !== current.el) {
+        const c = pointOf(current.el);
+        if (inBand(c) && Math.abs(c.y - waterline() / 2 - focus) < bestD + 220) return c;
+      }
+      return best;
+    }
+
+    /* ---------- movement ---------- */
+    let waiting = false; // parked in the bottom-left corner while no spot is in view
+    let heading: 'perch' | 'corner' | null = null;
+    const place = (x: number, y: number) => { pos = { x, y }; vee.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+    const setFacing = (dir: number) => { facing = dir; vee.classList.toggle('face-left', dir < 0); };
+    const show = () => { shown = true; vee.classList.add('is-shown'); };
+
+    function greetOnce() {
+      if (greeted) return false;
+      greeted = true;
+      try { sessionStorage.setItem('vee-greeted', '1'); } catch {}
+      window.setTimeout(() => say(GREETING, 'greet', 7000), 350);
+      return true;
+    }
+
+    // Leave the corner and carry on from the same spot on the page
+    function unpin() {
+      if (!waiting) return;
+      const r = vee.getBoundingClientRect();
+      waiting = false;
+      vee.classList.remove('is-waiting');
+      place(Math.round(r.left + scrollX), Math.round(r.top + scrollY));
+    }
+
+    function sail(fx: number, fy: number, tx: number, ty: number, done: () => void) {
+      moving?.cancel();
+      moving = null;
+      close();
+      if (reduce.matches) {
+        place(tx, ty);
+        show();
+        done();
+        return;
+      }
+      setFacing(tx >= fx ? 1 : -1);
+      const dist = Math.hypot(tx - fx, ty - fy);
+      const dur = Math.min(1600, Math.max(700, 420 + dist * 0.75));
+      const vertical = Math.abs(ty - fy) > Math.abs(tx - fx) && Math.abs(ty - fy) > 160;
+      const cx = vertical ? fx + (tx - fx) * 0.15 : (fx + tx) / 2;
+      const cy = vertical ? ty : Math.min(fy, ty) - Math.min(70, dist * 0.18);
+      const frames: Keyframe[] = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16;
+        const x = (1 - t) ** 2 * fx + 2 * (1 - t) * t * cx + t * t * tx;
+        const y = (1 - t) ** 2 * fy + 2 * (1 - t) * t * cy + t * t * ty;
+        frames.push({ transform: `translate3d(${x}px, ${y}px, 0)` });
+      }
+      place(tx, ty);
+      show();
+      vee.classList.add('is-sailing');
+      vee.classList.toggle('is-gliding', vertical);
+      const anim = vee.animate(frames, { duration: dur, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+      moving = anim;
+      const finish = () => {
+        if (moving !== anim) return;
+        if (anim.playState !== 'finished') anim.cancel();
+        moving = null;
+        vee.classList.remove('is-sailing', 'is-gliding');
+        done();
+      };
+      anim.onfinish = finish;
+      // Background tabs can hold animations back; never leave Vee stuck mid-sail
+      window.setTimeout(finish, dur + 250);
+    }
+
+    // Start from where Vee is, but no further than just outside the view: after a fast scroll
+    // down it glides in from the top, after scrolling up it rises from the bottom.
+    function startFor(tx: number, ty: number) {
+      const { w, h } = size();
+      if (!shown) {
+        // Very first appearance: sail in from the nearer side
+        return { x: tx + w / 2 - scrollX < innerWidth / 2 ? scrollX - w - 40 : scrollX + innerWidth + 40, y: ty };
+      }
+      return {
+        x: Math.min(Math.max(pos.x, scrollX - w * 0.5), scrollX + innerWidth - w * 0.5),
+        y: Math.min(Math.max(pos.y, scrollY - h - 8), scrollY + innerHeight + 8),
+      };
+    }
+
+    function sailTo(p: Perch) {
+      unpin();
+      const { w } = size();
+      const tx = Math.round(p.x - w / 2);
+      const ty = Math.round(p.y - waterline() + 2);
+      const { x: fx, y: fy } = startFor(tx, ty);
+      current = p;
+      heading = 'perch';
+      sail(fx, fy, tx, ty, () => {
+        heading = null;
+        arrive(p);
+      });
+    }
+
+    function toCorner() {
+      if (waiting || heading === 'corner') return;
+      const { h } = size();
+      const tx = scrollX + 14;
+      const ty = scrollY + innerHeight - h - 14;
+      const { x: fx, y: fy } = startFor(tx, ty);
+      current = null;
+      heading = 'corner';
+      sail(fx, fy, tx, ty, () => {
+        heading = null;
+        waiting = true;
+        vee.classList.add('is-waiting');
+        vee.style.transform = '';
+        setFacing(1);
+        bounce(0.4);
+        if (!greetOnce()) noteSection();
+      });
+    }
+
+    function arrive(p: Perch) {
+      bounce(0.5);
+      // Turn to face the middle of the page
+      window.setTimeout(() => setFacing(p.x - scrollX > innerWidth / 2 ? -1 : 1), 260);
+      // Layout may still be settling (fonts, reveal animations)
+      window.setTimeout(() => {
+        if (moving || waiting || !current || current.el !== p.el) return;
+        const q = pointOf(p.el);
+        const tx = Math.round(q.x - size().w / 2);
+        const ty = Math.round(q.y - waterline() + 2);
+        if (Math.abs(tx - pos.x) > 2 || Math.abs(ty - pos.y) > 2) {
+          const from = vee.style.transform;
+          place(tx, ty);
+          if (!reduce.matches) vee.animate([{ transform: from }, { transform: vee.style.transform }], { duration: 350, easing: 'ease-out' });
+        }
+      }, 700);
+      seen.add(p.key);
+      if (greetOnce()) return;
+      if (!told.has(p.key)) vee.classList.add('has-tip');
+    }
+
+    function settle() {
+      if (mode !== 'perch') return noteSection();
+      const p = choose();
+      if (p) {
+        if (current && p.el === current.el && !waiting && (heading === 'perch' || isOnScreen())) return;
+        return sailTo(p);
+      }
+      // No spot in view: wait in the corner, so Vee is never lost
+      if (waiting) noteSection();
+      else toCorner();
+    }
+
+    /* ---------- which section are we reading? ---------- */
+    function sectionKey() {
+      const mid = innerHeight * 0.5;
+      for (const el of perchEls) {
+        const s = el.closest('section') || el;
+        const r = s.getBoundingClientRect();
+        if (r.top <= mid && r.bottom >= mid) return el.dataset.perch || 'hero';
+      }
+      return lastKey;
+    }
+    let lastKey = 'hero';
+    function noteSection() {
+      const key = sectionKey();
+      if (key === lastKey) return;
+      lastKey = key;
+      if (!told.has(key) && !vee.classList.contains('is-open')) vee.classList.add('has-tip');
+    }
+
+    /* ---------- docked mode (phones and tablets) ---------- */
+    function dockIn() {
+      vee.style.transform = '';
+      show();
+      setFacing(1);
+      if (!reduce.matches) {
+        vee.classList.add('is-sailing');
+        const a = vee.animate([{ transform: 'translate3d(-120px, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }], { duration: 1100, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' });
+        a.onfinish = () => vee.classList.remove('is-sailing');
+      }
+      lastKey = sectionKey();
+      if (!greeted) {
+        greeted = true;
+        try { sessionStorage.setItem('vee-greeted', '1'); } catch {}
+        window.setTimeout(() => say(GREETING, 'greet', 6500), 1200);
+      }
+    }
+
+    function applyMode() {
+      mode = wide.matches ? 'perch' : 'dock';
+      moving?.cancel();
+      moving = null;
+      heading = null;
+      waiting = false;
+      close();
+      current = null;
+      vee.classList.remove('is-sailing', 'is-waiting');
+      vee.classList.toggle('is-docked', mode === 'dock');
+      if (mode === 'dock') dockIn();
+      else {
+        shown = false;
+        vee.classList.remove('is-shown');
+        settle();
+      }
+    }
+
+    /* ---------- talking ---------- */
+    function placeBubble() {
+      vee.style.setProperty('--shift', '0px');
+      vee.classList.remove('bubble-below', 'bubble-right', 'bubble-left');
+      const r = vee.getBoundingClientRect();
+      const bh = bubble.offsetHeight;
+      const bw = bubble.offsetWidth;
+      if (mode === 'perch') {
+        // Beside Vee, on the side facing the edge of the page, so it covers less of the content
+        const right = innerWidth - r.right - 24 >= bw;
+        const left = r.left - 24 >= bw;
+        const outerIsRight = r.left + r.width / 2 > innerWidth / 2;
+        if (right && (outerIsRight || !left)) return vee.classList.add('bubble-right');
+        if (left) return vee.classList.add('bubble-left');
+      }
+      vee.classList.toggle('bubble-below', r.top - bh - 16 < 88);
+      const left = r.left + r.width / 2 - bw / 2;
+      const clamped = Math.max(12, Math.min(innerWidth - 12 - bw, left));
+      vee.style.setProperty('--shift', `${Math.round(clamped - left)}px`);
+    }
+    function say(text: string, k: 'greet' | 'tip' | 'react', autoClose = 0) {
+      window.clearInterval(typeTimer);
+      window.clearTimeout(autoTimer);
+      kind = k;
+      vee.classList.remove('has-tip');
+      live.textContent = text;
+      typed.textContent = '';
+      rest.textContent = text;
+      vee.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      placeBubble();
+      if (reduce.matches) {
+        typed.textContent = text;
+        rest.textContent = '';
+      } else {
+        vee.classList.add('is-talking');
+        let i = 0;
+        typeTimer = window.setInterval(() => {
+          i = Math.min(text.length, i + 2);
+          typed.textContent = text.slice(0, i);
+          rest.textContent = text.slice(i);
+          if (i >= text.length) {
+            window.clearInterval(typeTimer);
+            vee.classList.remove('is-talking');
+          }
+        }, 26);
+      }
+      if (autoClose) {
+        const tick = () => { if (bubbleHover) autoTimer = window.setTimeout(tick, 1500); else close(); };
+        autoTimer = window.setTimeout(tick, autoClose);
+      }
+    }
+    function close() {
+      window.clearInterval(typeTimer);
+      window.clearTimeout(autoTimer);
+      vee.classList.remove('is-open', 'is-talking');
+      btn.setAttribute('aria-expanded', 'false');
+      kind = null;
+    }
+    function nextTip() {
+      const key = mode === 'perch' && current && !waiting ? current.key : sectionKey();
+      told.add(key);
+      const list = [...(TIPS[key] || TIPS.hero), ...EXTRA];
+      const i = ((tipAt[key] ?? -1) + 1) % list.length;
+      tipAt[key] = i;
+      say(list[i], 'tip');
+    }
+
+    /* ---------- little animations ---------- */
+    function bounce(strength = 1) {
+      if (reduce.matches) return;
+      tilt.animate(
+        [
+          { transform: 'none' },
+          { transform: `translateY(${-12 * strength}px) scale(0.97, 1.03)`, offset: 0.35 },
+          { transform: `translateY(0) scale(${1 + 0.05 * strength}, ${1 - 0.05 * strength})`, offset: 0.7 },
+          { transform: 'none' },
+        ],
+        { duration: 520, easing: 'ease-out' }
+      );
+    }
+    function spin() {
+      if (reduce.matches) return;
+      tilt.animate(
+        [{ transform: 'none' }, { transform: 'translateY(-34px) rotate(180deg)', offset: 0.5 }, { transform: 'rotate(360deg)' }],
+        { duration: 850, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' }
+      );
+    }
+    function flash(cls: string, ms: number) {
+      vee.classList.add(cls);
+      window.setTimeout(() => vee.classList.remove(cls), ms);
+    }
+
+    // Blinking
+    (function blink() {
+      window.setTimeout(() => {
+        if (!document.hidden) {
+          flash('is-blink', 130);
+          if (Math.random() < 0.25) window.setTimeout(() => flash('is-blink', 130), 280);
+        }
+        blink();
+      }, 2400 + Math.random() * 3200);
+    })();
+
+    // Idle antics
+    (function idle() {
+      window.setTimeout(() => {
+        if (shown && !moving && !vee.classList.contains('is-open') && !document.hidden && !reduce.matches && isOnScreen()) {
+          const r = Math.random();
+          if (r < 0.34) bounce(0.7);
+          else if (r < 0.67) flash('is-excited', 900);
+          else if (performance.now() - lastPointer > 3000) {
+            svg.style.setProperty('--ex', `${(Math.random() < 0.5 ? -2.4 : 2.4) * facing}px`);
+            svg.style.setProperty('--ey', '-0.6px');
+            window.setTimeout(() => { svg.style.setProperty('--ex', '0px'); svg.style.setProperty('--ey', '0px'); }, 1400);
+          }
+        }
+        idle();
+      }, 8000 + Math.random() * 6000);
+    })();
+
+    // Eyes follow the pointer
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    addEventListener(
+      'pointermove',
+      (e) => {
+        px = e.clientX;
+        py = e.clientY;
+        lastPointer = performance.now();
+        if (!raf) raf = requestAnimationFrame(look);
+      },
+      { passive: true }
+    );
+    function look() {
+      raf = 0;
+      if (!isOnScreen()) return;
+      const r = vee.getBoundingClientRect();
+      const dx = px - (r.left + r.width / 2);
+      const dy = py - (r.top + r.height * 0.69);
+      const d = Math.hypot(dx, dy) || 1;
+      const m = Math.min(1, d / 200);
+      svg.style.setProperty('--ex', `${((dx / d) * 2.6 * m * facing).toFixed(2)}px`);
+      svg.style.setProperty('--ey', `${((dy / d) * 2 * m).toFixed(2)}px`);
+    }
+
+    /* ---------- events ---------- */
+    btn.addEventListener('click', () => {
+      const now = performance.now();
+      clicks = clicks.filter((t) => now - t < 1400);
+      clicks.push(now);
+      if (clicks.length >= 4) {
+        clicks = [];
+        spin();
+        say('Wheee! Okay, okay, I’m awake!', 'react', 3500);
+        return;
+      }
+      bounce();
+      if (vee.classList.contains('is-open') && kind === 'tip') close();
+      else nextTip();
+    });
+    vee.querySelector('[data-more]')!.addEventListener('click', () => { bounce(0.6); nextTip(); });
+    vee.querySelector('[data-close]')!.addEventListener('click', close);
+    vee.querySelector('[data-cta]')!.addEventListener('click', close);
+    vee.querySelector('[data-hide]')!.addEventListener('click', () => {
+      try { sessionStorage.setItem('vee-hidden', '1'); } catch {}
+      close();
+      vee.classList.add('is-leaving');
+      window.setTimeout(() => layer.remove(), 400);
+    });
+    bubble.addEventListener('pointerenter', () => (bubbleHover = true));
+    bubble.addEventListener('pointerleave', () => (bubbleHover = false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && vee.classList.contains('is-open')) close(); });
+
+    // Gets excited when you point at a "Book a demo" button
+    document.querySelectorAll<HTMLElement>('a[href="#contact"]').forEach((a) => {
+      if (vee.contains(a)) return;
+      a.addEventListener('pointerenter', () => vee.classList.add('is-excited'));
+      a.addEventListener('pointerleave', () => vee.classList.remove('is-excited'));
+    });
+
+    // Wears the brand colour you pick in "Your brand"
+    document.querySelectorAll<HTMLButtonElement>('[data-colour]').forEach((b) =>
+      b.addEventListener('click', () => {
+        vee.style.setProperty('--vee-brand', b.dataset.colour || '#6a54f2');
+        vee.classList.add('is-branded');
+        if (!isOnScreen()) return;
+        const name = (b.getAttribute('aria-label') || 'That colour').replace(/ brand colour$/i, '');
+        bounce(0.8);
+        say(`${name}? Love it. Every lesson can wear your colours, just like me.`, 'react', 4500);
+      })
+    );
+
+    let scrollTimer = 0;
+    addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(settle, 130);
+        if (mode === 'perch' && vee.classList.contains('is-open') && !isOnScreen()) close();
+      },
+      { passive: true }
+    );
+    let resizeTimer = 0;
+    addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if ((mode === 'perch') !== wide.matches) return applyMode();
+        if (mode === 'perch' && current && !moving) {
+          const q = pointOf(current.el);
+          place(Math.round(q.x - size().w / 2), Math.round(q.y - waterline() + 2));
+        }
+        if (vee.classList.contains('is-open')) placeBubble();
+      }, 150);
+    });
+    wide.addEventListener('change', applyMode);
+
+    // First appearance, once the hero has finished animating in
+    window.setTimeout(() => {
+      vee.classList.toggle('is-docked', mode === 'dock');
+      if (mode === 'dock') dockIn();
+      else settle();
+    }, 1200);
+  }
+</script>
