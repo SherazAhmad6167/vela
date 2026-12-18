@@ -6,7 +6,7 @@ const lessons = presenters.map((p) => ({ ...p, ch: channelFor(p.id), src: source
 const first = lessons[0];
 ---
 
-<section id="top" class="hero" data-hero>
+<section id="top" class="hero wash-hero" data-hero>
   <div class="mx-auto grid max-w-[82rem] items-center gap-12 px-5 pt-[clamp(2.5rem,7vh,5rem)] pb-14 sm:px-8 lg:grid-cols-12 lg:gap-10">
     <div class="lg:col-span-5">
       <p class="pill"><span class="pill-dot" aria-hidden="true"></span>AI-powered training platform</p>
@@ -18,7 +18,7 @@ const first = lessons[0];
       <p class="lede mt-6 max-w-[31rem]">
         Turn the knowledge already inside your business into engaging training experiences that help people learn, perform and grow.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3" data-perch="hero" data-perch-at="0.25 1 0 140">
+      <div class="hero-ctas mt-8 flex flex-wrap gap-3" data-perch="hero" data-perch-at="0.25 1 0 140">
         <a href="#contact" class="btn btn-air">
           Book a demo
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
@@ -135,7 +135,7 @@ const first = lessons[0];
   .pill-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--grad); box-shadow: 0 0 0 3px rgb(109 74 255 / 0.15); }
   .hero-title { font-size: clamp(2.9rem, 5.6vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
   .hero-sub { color: var(--ink); }
-  .hero-proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-3); }
+  .hero-proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-inline: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-3); }
   .hero-proof li { display: flex; align-items: center; gap: 0.45rem; }
   .hero-proof li::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--grad); }
   .hero-proof b { color: var(--ink); }
@@ -201,8 +201,8 @@ const first = lessons[0];
   @keyframes bob { 50% { translate: 0 -8px; } }
 
   /* Playlist */
-  .list { position: relative; z-index: 1; margin-top: 1rem; padding: 0.5rem; }
-  .list-head { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.6rem 0.5rem; }
+  .list { position: relative; z-index: 1; margin-top: 0.9rem; padding: 0.45rem; }
+  .list-head { display: flex; align-items: center; justify-content: space-between; padding: 0.25rem 0.5rem 0.4rem; }
   .list-title { font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; }
   .list-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; padding: 0 0.85rem; border-radius: 999px; background: rgb(109 74 255 / 0.08); color: var(--violet-deep); font-weight: 700; font-size: 13px; }
   .list-btn:hover { background: rgb(109 74 255 / 0.14); }
@@ -211,18 +211,27 @@ const first = lessons[0];
   .list-btn[aria-pressed="true"] .i-play, .list-btn[aria-pressed="true"] .t-play { display: inline; }
   .list-btn[aria-pressed="true"] .i-pause, .list-btn[aria-pressed="true"] .t-pause { display: none; }
 
-  .rundown { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.2rem; }
-  @media (min-width: 640px) { .rundown { grid-template-columns: repeat(5, 1fr); gap: 0.4rem; } }
-  .ro-row { position: relative; display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.45rem; border-radius: 1rem; text-align: left; transition: background-color 0.2s, box-shadow 0.2s; }
-  @media (min-width: 640px) { .ro-row { flex-direction: column; align-items: stretch; gap: 0.5rem; height: 100%; } }
+  .rundown { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
+  @media (min-width: 640px) { .rundown { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; } }
+  .ro-row { position: relative; display: flex; align-items: center; gap: 0.7rem; width: 100%; height: 100%; padding: 0.45rem; border-radius: 0.9rem; text-align: left; transition: background-color 0.2s, box-shadow 0.2s; }
   .ro-row:hover { background: rgb(109 74 255 / 0.05); }
-  .ro-thumb { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 0.75rem; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--sw); }
-  @media (min-width: 640px) { .ro-thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .ro-thumb { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 0.7rem; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--sw); }
   .ro-text { display: grid; gap: 0.1rem; min-width: 0; flex: 1; }
   .ro-title { font-weight: 700; font-size: 13.5px; line-height: 1.25; }
   .ro-topic { font-size: 12px; color: var(--ink-3); }
   .ro-state { flex: none; }
+  @media (min-width: 640px) {
+    .ro-row { gap: 0.55rem; padding: 0.4rem; }
+    .ro-thumb { width: 2.4rem; height: 2.4rem; }
+    .ro-title { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ro-topic, .ro-state { display: none; }
+  }
   .ro-row[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 1.5px var(--sw), 0 10px 24px -12px var(--sw); }
+
+  /* Phones: the two buttons share the row evenly */
+  @media (max-width: 639px) {
+    .hero-ctas .btn { flex: 1 1 12rem; justify-content: center; }
+  }
 
   /* Ticker */
   .ticker { display: flex; align-items: center; gap: 1rem; max-width: 82rem; margin: 0 auto; padding: 0 1.25rem 1rem; }

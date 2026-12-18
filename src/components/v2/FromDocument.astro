@@ -12,7 +12,7 @@ const steps = [
 ];
 ---
 
-<section id="platform" class="fd py-24 sm:py-32" data-perch="platform" data-perch-at="0.93 0 0 2">
+<section id="platform" class="fd sec wash-a" data-perch="platform" data-perch-at="0.93 0 0 2">
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
     <div class="mx-auto max-w-[48rem] text-center" data-reveal>
       <h2 class="h2">Your business has the knowledge. <span class="chyron">Vela brings it to life.</span></h2>
@@ -22,7 +22,7 @@ const steps = [
       </p>
     </div>
 
-    <div class="fd-stage mt-16 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8" data-reveal style="--d: 80ms">
+    <div class="fd-stage mt-10 lg:mt-14 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8" data-reveal style="--d: 80ms">
       <article class="doc panel" aria-label="Example source document">
         <p class="doc-tab">
           <span class="doc-ico" aria-hidden="true">W</span>
@@ -61,7 +61,7 @@ const steps = [
       </ol>
     </div>
 
-    <ol class="fd-steps mt-16 grid gap-5 sm:grid-cols-3" data-reveal style="--d: 140ms">
+    <ol class="fd-steps mt-10 lg:mt-14 grid gap-5 sm:grid-cols-3" data-reveal style="--d: 140ms">
       {
         steps.map((s, i) => (
           <li class="panel">
@@ -102,6 +102,7 @@ const steps = [
   }
   .orb::before { content: ""; position: absolute; inset: -0.7rem; border-radius: 50%; border: 1.5px dashed rgb(109 74 255 / 0.35); animation: spin 18s linear infinite; }
   @keyframes spin { to { rotate: 1turn; } }
+  @media (max-width: 1023px) { .orb { width: 4.75rem; height: 4.75rem; font-size: 13px; } .orb::before { inset: -0.45rem; } }
 
   .outs { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
   .out { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.1rem; transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -112,7 +113,7 @@ const steps = [
   .out-title { font-weight: 750; font-size: 16.5px; letter-spacing: -0.01em; line-height: 1.3; }
   .out-meta { font-size: 14px; color: var(--ink-3); }
 
-  .fd-steps { margin: 0; padding: 0; list-style: none; }
+  .fd-steps { margin-inline: 0; padding: 0; list-style: none; }
   .fd-steps li { padding: 1.5rem; }
   .step-n { font-weight: 800; font-size: 28px; letter-spacing: -0.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 

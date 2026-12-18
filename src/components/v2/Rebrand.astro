@@ -14,7 +14,7 @@ const themes = [
 ];
 ---
 
-<section id="brand" class="rb py-24 sm:py-32" style="--brand: #6a54f2; --brand-ink: #ffffff" data-brand-demo data-perch="brand" data-perch-at="0.93 0 0 2">
+<section id="brand" class="rb sec wash-d" style="--brand: #6a54f2; --brand-ink: #ffffff" data-brand-demo data-perch="brand" data-perch-at="0.93 0 0 2">
   <div class="mx-auto grid max-w-[82rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-5" data-reveal>
       <h2 class="h2">Training that looks and feels like <span class="chyron">your organisation</span></h2>
@@ -87,9 +87,8 @@ const themes = [
 </section>
 
 <style>
-  .rb { background: #fff; }
   .rb .chyron { background: linear-gradient(115deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #ff8a5c)); -webkit-background-clip: text; background-clip: text; transition: background 0.5s; }
-  .rb-points { margin: 0; padding: 0; list-style: none; }
+  .rb-points { margin-inline: 0; padding: 0; list-style: none; }
   .rb-points li { padding: 1rem 1.1rem; border-radius: 1rem; background: var(--paper); }
 
   .rb-glow { position: absolute; inset: 10% 8% 20%; border-radius: 50%; background: var(--brand); filter: blur(70px); opacity: 0.3; transition: background-color 0.5s; pointer-events: none; }

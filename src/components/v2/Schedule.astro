@@ -14,14 +14,14 @@ const board = [
 ];
 ---
 
-<section id="features" class="sch py-24 sm:py-32" data-perch="features" data-perch-at="0.93 0 0 2">
+<section id="features" class="sch sec wash-b" data-perch="features" data-perch-at="0.93 0 0 2">
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
       <h2 class="h2 lg:col-span-7">From documents to <span class="chyron">dynamic learning</span></h2>
       <p class="lede lg:col-span-5">Everything you need for a modern training experience, in one platform built around your own content.</p>
     </div>
 
-    <div class="bento mt-14" data-reveal style="--d: 80ms">
+    <div class="bento mt-10 lg:mt-14" data-reveal style="--d: 80ms">
       <article class="b panel b-avatar" style="--c: #ff7d45">
         <div class="b-copy">
           <h3 class="b-title">Avatar-led training</h3>
@@ -70,9 +70,11 @@ const board = [
         </ol>
       </article>
 
-      <article class="b panel" style="--c: #ffb020">
-        <h3 class="b-title">Challenges and leaderboards</h3>
-        <p class="b-text">Gamified challenges that encourage participation across teams.</p>
+      <article class="b panel b-wide" style="--c: #ffb020">
+        <div class="b-copy">
+          <h3 class="b-title">Challenges and leaderboards</h3>
+          <p class="b-text">Gamified challenges that encourage participation across teams. Points, streaks and team rankings keep learning going.</p>
+        </div>
         <ol class="pv-board" aria-hidden="true">
           {board.map((b, i) => (
             <li><span class="medal">{i + 1}</span>{b.name}<em>{b.team}</em><b class="tnum">{b.pts}</b></li>
@@ -85,7 +87,6 @@ const board = [
 </section>
 
 <style>
-  .sch { background: linear-gradient(180deg, var(--paper), #fff 30%); }
 
   .bento { display: grid; gap: 1rem; }
   @media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } }
@@ -97,8 +98,14 @@ const board = [
   .b-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 
   .b-avatar { background: linear-gradient(145deg, #fff 40%, color-mix(in srgb, var(--c) 12%, #fff)); }
+  /* Tablet: the avatar tile and the leaderboard run full width. Desktop: avatar spans two rows, the leaderboard runs full width below. */
+  @media (min-width: 768px) {
+    .b-avatar, .b-wide { grid-column: 1 / -1; }
+    .b-wide { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: center; }
+    .b-wide .pv-board { margin-top: 0; padding-top: 0; }
+  }
   @media (min-width: 1024px) {
-    .b-avatar { grid-row: span 2; }
+    .b-avatar { grid-column: auto; grid-row: span 2; }
   }
   .pv-avatar { position: relative; margin-top: auto; padding-top: 1rem; }
   .pv-avatar img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 20%; border-radius: 1.1rem; }
@@ -138,6 +145,7 @@ const board = [
   .medal { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #ecebf5; font-size: 12px; font-weight: 800; }
   .pv-board li:first-child .medal { background: linear-gradient(135deg, #ffd34d, #ff9a3d); color: #fff; }
   .pv-board em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  @media (max-width: 479px) { .pv-board li { grid-template-columns: 1.6rem 1fr auto; } .pv-board em { display: none; } }
 
   @media (prefers-reduced-motion: reduce) { .pv-wave i { animation: none; } .b:hover { translate: none; } }
 </style>

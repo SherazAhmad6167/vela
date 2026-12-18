@@ -17,7 +17,7 @@ const options = [
 ];
 ---
 
-<section id="deployment" class="tx py-24 sm:py-32" data-perch="deploy" data-perch-at="0.93 0 0 2">
+<section id="deployment" class="tx sec wash-g" data-perch="deploy" data-perch-at="0.93 0 0 2">
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
     <div class="mx-auto max-w-[44rem] text-center" data-reveal>
       <h2 class="h2">Your environment. <span class="chyron">Your choice.</span></h2>
@@ -26,7 +26,7 @@ const options = [
       </p>
     </div>
 
-    <div class="mx-auto mt-14 grid max-w-[64rem] gap-5 md:grid-cols-2" data-reveal style="--d: 80ms">
+    <div class="mx-auto mt-10 lg:mt-14 grid max-w-[64rem] gap-5 md:grid-cols-2" data-reveal style="--d: 80ms">
       {
         options.map((o) => (
           <article class:list={['opt', { 'is-featured': o.featured }]}>
@@ -49,7 +49,7 @@ const options = [
     </div>
     <p class="mt-6 text-center text-[14px] text-[var(--ink-3)]">Deployment options, integrations and technical requirements are confirmed during discovery.</p>
 
-    <div class="why mx-auto mt-20 grid max-w-[64rem] gap-8 lg:grid-cols-12 lg:items-center" data-reveal data-perch="why" data-perch-at="0.93 0 0 2">
+    <div class="why mx-auto mt-12 lg:mt-16 grid max-w-[64rem] gap-8 lg:grid-cols-12 lg:items-center" data-reveal data-perch="why" data-perch-at="0.93 0 0 2">
       <h3 class="why-h lg:col-span-6">Technology should make things simpler, not more complicated.</h3>
       <div class="space-y-4 text-[15.5px] leading-relaxed text-[var(--ink-2)] lg:col-span-6">
         <p>
@@ -66,7 +66,6 @@ const options = [
 </section>
 
 <style>
-  .tx { background: #fff; }
   .opt { border-radius: 1.6rem; padding: 1px; background: var(--line); box-shadow: var(--shadow); }
   .opt.is-featured { padding: 2px; background: var(--grad); box-shadow: 0 30px 60px -30px rgb(150 60 230 / 0.6); }
   .opt-in { display: flex; flex-direction: column; height: 100%; padding: 1.8rem 1.7rem; border-radius: calc(1.6rem - 2px); background: #fff; }

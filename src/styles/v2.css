@@ -114,3 +114,63 @@
 .v2 .to-top { background: #fff; color: var(--ink); box-shadow: var(--shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .v2 .to-top:hover { background: #fff; color: var(--violet); }
 .v2 .to-top-track { stroke: rgb(21 19 43 / 0.08); }
+
+/* Section rhythm: one spacing scale for every section */
+.v2 .sec { padding-block: clamp(4rem, 8vw, 7rem); }
+
+/* Gradient backgrounds. Every section sits on the same paper colour, and its colour
+   washes fade out before the edges, so sections flow into each other seamlessly. */
+.v2 .wash-hero {
+  background:
+    radial-gradient(42% 48% at 78% 52%, rgb(184 76 246 / 0.16), transparent 70%),
+    radial-gradient(30% 40% at 96% 88%, rgb(255 125 69 / 0.12), transparent 70%),
+    radial-gradient(34% 44% at 6% 78%, rgb(43 184 240 / 0.11), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-a {
+  background:
+    radial-gradient(38% 42% at 8% 58%, rgb(255 125 69 / 0.11), transparent 70%),
+    radial-gradient(40% 44% at 94% 46%, rgb(109 74 255 / 0.12), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-b {
+  background:
+    radial-gradient(40% 40% at 90% 30%, rgb(43 184 240 / 0.12), transparent 70%),
+    radial-gradient(36% 40% at 6% 74%, rgb(25 195 154 / 0.10), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-c {
+  background:
+    radial-gradient(55% 46% at 50% 50%, rgb(184 76 246 / 0.13), transparent 72%),
+    radial-gradient(30% 36% at 92% 70%, rgb(232 71 155 / 0.10), transparent 70%),
+    radial-gradient(30% 36% at 6% 34%, rgb(43 184 240 / 0.10), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-d {
+  background:
+    radial-gradient(36% 44% at 6% 40%, rgb(255 194 61 / 0.12), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-e {
+  background:
+    radial-gradient(40% 44% at 92% 50%, rgb(232 71 155 / 0.10), transparent 70%),
+    radial-gradient(34% 40% at 10% 64%, rgb(109 74 255 / 0.11), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-f {
+  background:
+    radial-gradient(40% 36% at 8% 40%, rgb(25 195 154 / 0.11), transparent 70%),
+    radial-gradient(40% 36% at 94% 66%, rgb(255 125 69 / 0.11), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-g {
+  background:
+    radial-gradient(50% 40% at 50% 34%, rgb(109 74 255 / 0.10), transparent 72%),
+    radial-gradient(30% 36% at 94% 80%, rgb(43 184 240 / 0.10), transparent 70%),
+    var(--paper);
+}
+.v2 .wash-h {
+  background:
+    radial-gradient(44% 40% at 50% 92%, rgb(184 76 246 / 0.10), transparent 72%),
+    var(--paper);
+}
