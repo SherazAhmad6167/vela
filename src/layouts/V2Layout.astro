@@ -1,0 +1,35 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import '../styles/v2.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Vela | Your training channel (version 2)',
+  description = 'Vela turns your existing documents, policies and procedures into branded, presenter-led training: lessons, quizzes and an AI learning assistant.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB" class="v2-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6fc" />
+    <!-- Design option under review: keep it out of search results until it is chosen -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="v2 min-h-screen antialiased">
+    <slot />
+  </body>
+</html>

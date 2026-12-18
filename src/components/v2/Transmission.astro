@@ -1,0 +1,84 @@
+---
+const options = [
+  {
+    name: 'Vela Online',
+    tag: 'Hosted',
+    text: 'A hosted platform that gives you a straightforward, accessible and cost-effective way to deliver AI-powered training.',
+    points: ['Fast to get started', 'Managed and kept up to date', 'Access on desktop, tablet and mobile'],
+    featured: true,
+  },
+  {
+    name: 'Vela Enterprise',
+    tag: 'On-premise',
+    text: 'For specific infrastructure, security or deployment requirements, an enterprise option scoped around your environment.',
+    points: ['Deployed in your environment', 'Integrations with existing systems', 'Scoped with you during discovery'],
+    featured: false,
+  },
+];
+---
+
+<section id="deployment" class="tx py-24 sm:py-32" data-perch="deploy" data-perch-at="0.93 0 0 2">
+  <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
+    <div class="mx-auto max-w-[44rem] text-center" data-reveal>
+      <h2 class="h2">Your environment. <span class="chyron">Your choice.</span></h2>
+      <p class="lede mx-auto mt-6 max-w-[36rem]">
+        Every organisation has different technology, security and operational requirements. Vela is built with flexible deployment in mind.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-[64rem] gap-5 md:grid-cols-2" data-reveal style="--d: 80ms">
+      {
+        options.map((o) => (
+          <article class:list={['opt', { 'is-featured': o.featured }]}>
+            <div class="opt-in">
+              <p class="opt-tag">{o.tag}</p>
+              <h3 class="opt-name">{o.name}</h3>
+              <p class="opt-text">{o.text}</p>
+              <ul class="opt-points">
+                {o.points.map((p) => (
+                  <li>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-center text-[14px] text-[var(--ink-3)]">Deployment options, integrations and technical requirements are confirmed during discovery.</p>
+
+    <div class="why mx-auto mt-20 grid max-w-[64rem] gap-8 lg:grid-cols-12 lg:items-center" data-reveal data-perch="why" data-perch-at="0.93 0 0 2">
+      <h3 class="why-h lg:col-span-6">Technology should make things simpler, not more complicated.</h3>
+      <div class="space-y-4 text-[15.5px] leading-relaxed text-[var(--ink-2)] lg:col-span-6">
+        <p>
+          Vela brings together practical software development, AI capabilities and a clear understanding of how businesses operate, helping you
+          get more value from the knowledge you already have.
+        </p>
+        <p>
+          Because we build Vela ourselves, it can evolve alongside your organisation: tailored to you, integrated with your existing systems and
+          supporting your wider digital ambitions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tx { background: #fff; }
+  .opt { border-radius: 1.6rem; padding: 1px; background: var(--line); box-shadow: var(--shadow); }
+  .opt.is-featured { padding: 2px; background: var(--grad); box-shadow: 0 30px 60px -30px rgb(150 60 230 / 0.6); }
+  .opt-in { display: flex; flex-direction: column; height: 100%; padding: 1.8rem 1.7rem; border-radius: calc(1.6rem - 2px); background: #fff; }
+  .opt-tag { align-self: flex-start; padding: 0.25rem 0.7rem; border-radius: 999px; background: #f1edff; color: var(--violet-deep); font-size: 12.5px; font-weight: 700; }
+  .is-featured .opt-tag { background: var(--grad); color: #fff; }
+  .opt-name { margin-top: 1rem; font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.035em; }
+  .opt-text { margin-top: 0.7rem; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .opt-points { margin: 1.4rem 0 0; padding: 1.2rem 0 0; list-style: none; display: grid; gap: 0.7rem; border-top: 1px solid var(--line); }
+  .opt-points li { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 15px; }
+  .opt-points svg { flex: none; width: 1.35rem; height: 1.35rem; padding: 0.25rem; border-radius: 50%; background: #dff7ee; color: #0d8a63; }
+
+  .why { padding: 2.4rem 1.8rem; border-radius: 1.75rem; background: linear-gradient(120deg, #f1edff, #e6f7fe 55%, #fdeef4); }
+  @media (min-width: 640px) { .why { padding: 3.2rem 3.2rem; } }
+  .why-h { font-weight: 800; font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+</style>

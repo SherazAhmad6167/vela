@@ -1,0 +1,98 @@
+---
+import Logo from '../Logo.astro';
+import { channels } from '../../data/channels';
+
+const explore = [
+  { label: 'Platform', href: '#platform' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Use cases', href: '#use-cases' },
+  { label: 'Deployment', href: '#deployment' },
+];
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="end pt-8 pb-6 sm:pt-12" data-perch="cta" data-perch-at="0.9 0 0 2">
+  <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
+    <div class="cta" data-reveal>
+      <div class="cta-ring" aria-hidden="true"></div>
+      <h2 class="cta-h">Ready to transform the way your organisation trains?</h2>
+      <p class="cta-p">
+        Discover how Vela can turn your existing business knowledge into a more engaging, scalable and intelligent training experience. Let's put
+        your knowledge to work.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#contact" class="btn cta-primary">
+          Book a demo
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+        <a href="#contact" class="btn cta-line">Talk to TechnoVerse</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="mx-auto grid max-w-[82rem] gap-10 px-5 pt-16 pb-10 sm:grid-cols-3 sm:px-8 lg:grid-cols-[1.5fr_1fr_1.2fr_1fr]">
+      <div class="sm:col-span-3 lg:col-span-1">
+        <a href="#top" class="inline-block" aria-label="Vela, back to top"><Logo tone="light" class="h-8 w-auto sm:h-9" title="Vela" /></a>
+        <p class="foot-tag mt-5">Your knowledge, in <span class="chyron">full sail.</span></p>
+        <p class="mt-3 max-w-[22rem] text-[14.5px] leading-relaxed text-[var(--ink-3)]">
+          AI-powered training built from the knowledge you already have: avatar-led lessons, quizzes and an AI assistant, in your brand.
+        </p>
+      </div>
+      <nav aria-label="Explore">
+        <p class="foot-k">Explore</p>
+        <ul class="foot-list">{explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Use cases" class="hidden sm:block">
+        <p class="foot-k">Use cases</p>
+        <ul class="foot-list">
+          {channels.map((c) => (
+            <li><a href={`#uc-${c.slug}`}><i style={`background: ${c.colour}`} aria-hidden="true" />{c.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Get started">
+        <p class="foot-k">Get started</p>
+        <ul class="foot-list">
+          <li><a href="#contact">Book a demo</a></li>
+          <li><a href="#contact">Talk to the team</a></li>
+          <li><a href="#deployment">Deployment options</a></li>
+          <li><a href="/">See version 1</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mx-auto flex max-w-[82rem] flex-col gap-2 border-t border-[var(--line)] px-5 py-6 text-[13px] text-[var(--ink-3)] sm:flex-row sm:justify-between sm:px-8 sm:pb-20">
+      <p>&copy; {year} TechnoVerse. All rights reserved.</p>
+      <p>AI-powered training platform</p>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .end { background: #fff; }
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3rem, 7vw, 5.5rem) 1.5rem;
+    border-radius: 2rem;
+    background: var(--grad);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 40px 80px -40px rgb(150 60 230 / 0.8);
+  }
+  .cta-ring { position: absolute; inset: auto -6rem -10rem auto; width: 26rem; height: 26rem; border-radius: 50%; border: 3.5rem solid rgb(255 255 255 / 0.1); pointer-events: none; }
+  .cta-ring::before { content: ""; position: absolute; left: -38rem; top: -12rem; width: 16rem; height: 16rem; border-radius: 50%; border: 2.5rem solid rgb(255 255 255 / 0.08); }
+  .cta-h { position: relative; max-width: 50rem; margin: 0 auto; font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 4rem); letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
+  .cta-p { position: relative; max-width: 36rem; margin: 1.3rem auto 0; font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / 0.9); }
+  .cta-primary { background: #fff; color: var(--ink); box-shadow: 0 14px 30px -12px rgb(40 10 90 / 0.5); }
+  .cta-primary:hover { translate: 0 -2px; }
+  .cta-line { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+  .cta-line:hover { background: rgb(255 255 255 / 0.14); translate: 0 -2px; }
+
+  .foot-tag { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+  .foot-k { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .foot-list { margin: 0.9rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.1rem; }
+  .foot-list a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.1rem; font-size: 14.5px; color: var(--ink-3); transition: color 0.2s; }
+  .foot-list a:hover { color: var(--violet); }
+  .foot-list i { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
+</style>

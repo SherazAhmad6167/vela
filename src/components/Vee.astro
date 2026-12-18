@@ -3,15 +3,23 @@
 // On desktop it sails between the [data-perch] spots on the page as you scroll
 // (data-perch-at = "fx fy dx dy": a point on that element, as fractions of its box plus pixel offsets).
 // Below 1024px it docks in the bottom-left corner. Tap it for tips about the section you are reading.
+// Version 2 passes `host` (adds a presenter headset), its own `tips` per perch key and a greeting.
+interface Props {
+  host?: boolean;
+  name?: string;
+  tips?: Record<string, string[]>;
+  greeting?: string;
+}
+const { host = false, name = 'Vee · your Vela guide', tips, greeting } = Astro.props;
 ---
 
-<div class="vee-layer" data-vee-layer>
+<div class="vee-layer" data-vee-layer data-tips={tips ? JSON.stringify(tips) : undefined} data-greeting={greeting}>
   <div class="vee" data-vee>
     <div class="vee-bubble" data-bubble>
       <button type="button" class="vee-close" aria-label="Close tip" data-close>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>
       </button>
-      <p class="vee-name">Vee · your Vela guide</p>
+      <p class="vee-name">{name}</p>
       <p class="vee-text" aria-hidden="true"><span data-typed></span><span class="vee-rest" data-rest></span></p>
       <div class="vee-actions">
         <button type="button" class="vee-more" data-more>Another tip</button>
@@ -23,7 +31,7 @@
 
     <span class="vee-hint" aria-hidden="true"><i></i><i></i><i></i></span>
 
-    <button type="button" class="vee-btn" aria-label="Vee, your Vela guide. Press for a tip" aria-expanded="false" data-vee-btn>
+    <button type="button" class="vee-btn" aria-label={`${name.replace(' · ', ', ')}. Press for a tip`} aria-expanded="false" data-vee-btn>
       <span class="vee-flip">
         <span class="vee-tilt" data-tilt>
           <span class="vee-body">
@@ -99,6 +107,15 @@
                 <path d="M47.4 89.4 Q50 87.6 52.6 89.4 Q51.5 90.9 50 90.9 Q48.5 90.9 47.4 89.4 Z" fill="#ff7aa8" />
               </g>
 
+              {host && (
+                <g class="vee-headset" aria-hidden="true">
+                  <path d="M93.5 60 C95.5 73 87 84.5 64 88.6" fill="none" stroke="#1c1446" stroke-width="2" stroke-linecap="round" />
+                  <rect x="57.6" y="85.8" width="7.4" height="5.2" rx="2.6" fill="#1c1446" />
+                  <circle cx="92.6" cy="61.5" r="4.4" fill="#1c1446" />
+                  <circle class="vee-onair" cx="92.6" cy="61.5" r="1.9" fill="#ff5a4e" />
+                </g>
+              )}
+
               <!-- water in front of the hull -->
               <g mask="url(#vee-mfade)">
                 <path class="vee-wave" d="M-20 100.5 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 V110 H-20 Z" fill="url(#vee-gw)" />
@@ -167,6 +184,9 @@
   .vee-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgb(46 26 150 / 0.3)); }
 
   .vee-c-l1 { stop-color: var(--vee-l1); transition: stop-color 0.6s; }
+  /* Host headset: its tally light comes on while Vee is talking */
+  .vee-onair { opacity: 0.35; transition: opacity 0.2s; }
+  .vee.is-open .vee-onair { opacity: 1; }
   .vee-c-l2 { stop-color: var(--vee-l2); transition: stop-color 0.6s; }
   .vee-c-r1 { stop-color: var(--vee-r1); transition: stop-color 0.6s; }
   .vee-c-r2 { stop-color: var(--vee-r2); transition: stop-color 0.6s; }
@@ -329,7 +349,7 @@
 <script>
   type Perch = { key: string; el: HTMLElement; x: number; y: number };
 
-  const TIPS: Record<string, string[]> = {
+  let TIPS: Record<string, string[]> = {
     hero: [
       'Vela turns the knowledge already inside your business into avatar-led training.',
       'Scroll down and I’ll sail along with you, section by section.',
@@ -377,9 +397,11 @@
     'The round arrow in the bottom-right corner takes you back to the top.',
     'Psst: tap me four times quickly.',
   ];
-  const GREETING = 'Ahoy! I’m Vee, your Vela guide. Tap me whenever you’d like a tip.';
+  let GREETING = 'Ahoy! I’m Vee, your Vela guide. Tap me whenever you’d like a tip.';
 
   const layer = document.querySelector<HTMLElement>('[data-vee-layer]');
+  if (layer?.dataset.tips) { try { TIPS = JSON.parse(layer.dataset.tips); } catch {} }
+  if (layer?.dataset.greeting) GREETING = layer.dataset.greeting;
   let hiddenForSession = false;
   try { hiddenForSession = sessionStorage.getItem('vee-hidden') === '1'; } catch {}
   if (layer && hiddenForSession) layer.remove();
@@ -831,6 +853,24 @@
       if (vee.contains(a)) return;
       a.addEventListener('pointerenter', () => vee.classList.add('is-excited'));
       a.addEventListener('pointerleave', () => vee.classList.remove('is-excited'));
+    });
+
+    // Other parts of the page can ask Vee to say something (only when you can see Vee)
+    document.addEventListener('vela:say', (e) => {
+      const { text } = (e as CustomEvent<{ text: string }>).detail;
+      if (!text || !isOnScreen()) return;
+      bounce(0.6);
+      say(text, 'react', 4200);
+    });
+
+    // A custom colour picker can tell Vee about any colour it picks
+    document.addEventListener('vela:brand', (e) => {
+      const { colour, name } = (e as CustomEvent<{ colour: string; name?: string }>).detail;
+      vee.style.setProperty('--vee-brand', colour);
+      vee.classList.add('is-branded');
+      if (!isOnScreen()) return;
+      bounce(0.8);
+      say(`${name || 'That colour'}? Love it. Every lesson can wear your colours, just like me.`, 'react', 4500);
     });
 
     // Wears the brand colour you pick in "Your brand"

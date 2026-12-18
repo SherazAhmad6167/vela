@@ -1,0 +1,121 @@
+---
+// "How it works": one lesson at each of the five steps, developing from grey to full colour.
+const steps = [
+  { title: 'Bring your knowledge', text: 'Upload the Word documents, policies, procedures and presentations you already have.' },
+  { title: 'Transform it with AI', text: 'Create modules, quizzes, assessments and interactive lessons in a fraction of the time.' },
+  { title: 'Make it your own', text: 'Apply your branding, colours and logo, and add avatar-led content.' },
+  { title: 'Deliver and engage', text: 'Learners train on desktop, tablet or mobile, with AI assistance when they need it.' },
+  { title: 'Track and improve', text: 'Dashboards show participation, completion and results, so you know where to help.' },
+];
+---
+
+<section id="how-it-works" class="prod py-24 sm:py-32" data-perch="how" data-perch-at="0.93 0 0 2">
+  <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
+    <div class="mx-auto max-w-[46rem] text-center" data-reveal>
+      <h2 class="h2">From business knowledge to <span class="chyron">better learning</span></h2>
+      <p class="lede mx-auto mt-6 max-w-[36rem]">A smarter way to create, deliver and manage training, in five steps. Here is one lesson at every stage.</p>
+    </div>
+
+    <ol class="strip mt-16" data-reveal style="--d: 80ms">
+      {
+        steps.map((s, i) => (
+          <li class="step panel" style={`--dev: ${[1, 0.6, 0.2, 0, 0][i]}`}>
+            <span class="step-n">{i + 1}</span>
+            <div class="frame" aria-hidden="true">
+              {i === 0 && (
+                <div class="f f-doc">
+                  <span class="f-name">Employee handbook.docx</span>
+                  <i style="width: 90%" /><i style="width: 75%" /><i style="width: 84%" /><i style="width: 60%" />
+                  <span class="f-up"><b style="width: 64%" /></span>
+                </div>
+              )}
+              {i === 1 && (
+                <div class="f f-mods">
+                  <span class="m">Module 1 · Your first week</span>
+                  <span class="m">Module 2 · Data protection</span>
+                  <span class="m">Module 3 · Expenses</span>
+                  <span class="q">Quiz · 5 questions</span>
+                </div>
+              )}
+              {i === 2 && (
+                <div class="f f-brand">
+                  <span class="b-bar">Acme Academy</span>
+                  <span class="b-title">Your first week</span>
+                  <span class="b-btn">Start lesson</span>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="f f-devices">
+                  <span class="laptop"><img src="/avatars/onboarding.webp" alt="" loading="lazy" /></span>
+                  <span class="phone"><img src="/avatars/onboarding.webp" alt="" loading="lazy" /></span>
+                </div>
+              )}
+              {i === 4 && (
+                <div class="f f-dash">
+                  <span class="d-num tnum">76%</span>
+                  <span class="d-bars">{[48, 64, 58, 76, 70, 86].map((h) => <i style={`height: ${h}%`} />)}</span>
+                </div>
+              )}
+            </div>
+            <h3 class="heavy mt-5 text-[1.15rem] leading-tight">{s.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .prod { background: linear-gradient(180deg, #fff 0%, #f1edff 45%, #fdeef4 100%); }
+
+  .strip {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 1rem;
+    margin: 0 -1.25rem;
+    padding: 0.5rem 1.25rem 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  @media (min-width: 640px) { .strip { grid-auto-columns: 44%; } }
+  @media (min-width: 1024px) {
+    .strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; overflow: visible; }
+    .strip::before { content: ""; position: absolute; left: 10%; right: 10%; top: 2.1rem; height: 2px; background: var(--grad); opacity: 0.35; z-index: 0; }
+  }
+  .step { position: relative; z-index: 1; padding: 1.1rem; scroll-snap-align: start; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .step:hover { translate: 0 -4px; }
+  .step-n { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 8px 18px -8px rgb(150 60 230 / 0.8); }
+
+  /* Each frame "develops": earlier steps are greyer */
+  .frame { aspect-ratio: 4 / 3; border-radius: 1rem; background: #f6f5fb; overflow: hidden; filter: grayscale(var(--dev)); }
+  .f { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.8rem; gap: 0.45rem; font-size: 11.5px; }
+
+  .f-doc .f-name { font-weight: 700; font-size: 11.5px; }
+  .f-doc i { display: block; height: 0.42rem; border-radius: 999px; background: #dcdae8; }
+  .f-up { margin-top: auto; height: 0.45rem; border-radius: 999px; background: #dcdae8; overflow: hidden; }
+  .f-up b { display: block; height: 100%; background: var(--grad); }
+
+  .f-mods .m { padding: 0.35rem 0.55rem; border-radius: 0.5rem; background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+  .f-mods .q { margin-top: auto; align-self: flex-start; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--violet); color: #fff; font-weight: 700; }
+
+  .f-brand { padding: 0; background: #fff; }
+  .f-brand .b-bar { padding: 0.5rem 0.8rem; background: linear-gradient(90deg, #ff6a5a, #ff9a3d); color: #fff; font-weight: 800; font-size: 12.5px; }
+  .f-brand .b-title { padding: 0 0.8rem; margin-top: 0.5rem; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .f-brand .b-btn { margin: auto 0.8rem 0.8rem; align-self: flex-start; padding: 0.35rem 0.7rem; border-radius: 999px; background: #ff6a5a; color: #fff; font-weight: 700; }
+
+  .f-devices { flex-direction: row; align-items: flex-end; justify-content: center; gap: 0.5rem; background: linear-gradient(160deg, #e6f7fe, #f1edff); }
+  .f-devices span { display: block; border: 3px solid var(--ink); background: var(--ink); overflow: hidden; }
+  .f-devices img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .f-devices .laptop { width: 64%; aspect-ratio: 16 / 10; border-radius: 0.45rem; }
+  .f-devices .phone { width: 22%; aspect-ratio: 9 / 17; border-radius: 0.6rem; }
+
+  .f-dash { flex-direction: row; align-items: flex-end; gap: 0.7rem; background: #fff; }
+  .f-dash .d-num { font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 0.9; color: #0d9a73; }
+  .f-dash .d-bars { flex: 1; display: flex; align-items: flex-end; gap: 0.28rem; height: 78%; }
+  .f-dash .d-bars i { flex: 1; border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(180deg, #19c39a, #2bb8f0); }
+</style>

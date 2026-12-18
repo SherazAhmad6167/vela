@@ -1,0 +1,322 @@
+---
+import { presenters } from '../../data/avatars';
+import { channels, channelFor, sources } from '../../data/channels';
+
+const lessons = presenters.map((p) => ({ ...p, ch: channelFor(p.id), src: sources[p.id] }));
+const first = lessons[0];
+---
+
+<section id="top" class="hero" data-hero>
+  <div class="mx-auto grid max-w-[82rem] items-center gap-12 px-5 pt-[clamp(2.5rem,7vh,5rem)] pb-14 sm:px-8 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <p class="pill"><span class="pill-dot" aria-hidden="true"></span>AI-powered training platform</p>
+      <h1 class="hero-title mt-6">
+        Your knowledge.<br />
+        <span class="chyron">Your brand.</span><br />
+        <span class="hero-sub">Training built to perform.</span>
+      </h1>
+      <p class="lede mt-6 max-w-[31rem]">
+        Turn the knowledge already inside your business into engaging training experiences that help people learn, perform and grow.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3" data-perch="hero" data-perch-at="0.25 1 0 140">
+        <a href="#contact" class="btn btn-air">
+          Book a demo
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-line">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" /></svg>
+          See how it works
+        </a>
+      </div>
+      <ul class="hero-proof mt-9">
+        <li><b>Docs</b> in</li>
+        <li><b>Lessons</b> out</li>
+        <li><b>Your</b> branding</li>
+      </ul>
+    </div>
+
+    <div class="studio-wrap lg:col-span-7">
+      <div class="studio-glow" aria-hidden="true"></div>
+      <figure class="studio" aria-label="Lesson preview">
+        <div class="screen" data-screen style={`--topic: ${first.ch.colour}; --topic-ink: ${first.ch.on}`}>
+          <div class="gfx">
+            <p class="gfx-label">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z M9 1.8V5.2h3.4" /></svg>
+              Made from <span class="gfx-example">Example</span>
+            </p>
+            <p class="gfx-doc" data-doc>{first.src.doc}</p>
+            <p class="gfx-where" data-where>{first.src.where}</p>
+            <ol class="gfx-points" data-points>
+              {first.src.points.map((pt) => <li>{pt}</li>)}
+            </ol>
+          </div>
+          <div class="cam">
+            <video class="cam-video" data-video muted playsinline preload="auto" poster={`/avatars/${first.id}.webp`} src={`/avatars/${first.id}.mp4`}></video>
+            <span class="live"><i aria-hidden="true"></i>Live lesson</span>
+            <p class="lower">
+              <span class="lower-topic" data-topic>{first.topic}</span>
+              <span class="lower-title" data-title>{first.title}</span>
+            </p>
+            <span class="tc tnum" aria-hidden="true" data-tc>00:00</span>
+          </div>
+        </div>
+
+        <p class="chip chip-a" aria-hidden="true">
+          <span class="chip-ico">✓</span>
+          <span><b>Quiz ready</b><br />5 questions</span>
+        </p>
+        <p class="chip chip-b" aria-hidden="true">
+          <span class="chip-ico ico-b">AI</span>
+          <span><b>Assistant</b><br />answers from your docs</span>
+        </p>
+      </figure>
+
+      <div class="list panel">
+        <div class="list-head">
+          <p class="list-title">Lesson playlist</p>
+          <button type="button" class="list-btn" aria-pressed="false" data-pause>
+            <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
+            <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" /></svg>
+            <span class="t-pause">Pause</span><span class="t-play">Play</span>
+          </button>
+        </div>
+        <ol class="rundown" aria-label="Lessons">
+          {
+            lessons.map((l, i) => (
+              <li>
+                <button type="button" class="ro-row" aria-pressed={i === 0 ? 'true' : 'false'} data-cue={i} style={`--sw: ${l.ch.colour}`}>
+                  <img class="ro-thumb" src={`/avatars/${l.id}.webp`} alt="" width="600" height="800" loading="lazy" />
+                  <span class="ro-text">
+                    <span class="ro-title">{l.title}</span>
+                    <span class="ro-topic">{l.topic}</span>
+                  </span>
+                  <span class={`ro-state tally ${i === 0 ? 'tally-air' : i === 1 ? 'tally-cue' : 'tally-ready'}`} data-state>
+                    {i === 0 ? 'Playing' : i === 1 ? 'Up next' : 'Ready'}
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" data-ticker>
+    <span class="ticker-label">Built for</span>
+    <div class="ticker-window">
+      <div class="ticker-track">
+        {
+          [0, 1].map((copy) => (
+            <ul class="ticker-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {channels.map((c) => (
+                <li>
+                  <a href={`#uc-${c.slug}`} tabindex={copy === 1 ? -1 : undefined}>
+                    <i style={`background: ${c.colour}`} />
+                    {c.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ lessons }}>
+  window.__velaLessons = lessons;
+</script>
+
+<style>
+  .hero { position: relative; }
+
+  .pill-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--grad); box-shadow: 0 0 0 3px rgb(109 74 255 / 0.15); }
+  .hero-title { font-size: clamp(2.9rem, 5.6vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
+  .hero-sub { color: var(--ink); }
+  .hero-proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-3); }
+  .hero-proof li { display: flex; align-items: center; gap: 0.45rem; }
+  .hero-proof li::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--grad); }
+  .hero-proof b { color: var(--ink); }
+
+  /* Stage: light comes from behind the product */
+  .studio-wrap { position: relative; }
+  .studio-glow { position: absolute; inset: 8% 4% 30% 6%; z-index: 0; background: var(--grad); filter: blur(70px); opacity: 0.38; border-radius: 50%; pointer-events: none; }
+  .studio { position: relative; z-index: 1; margin: 0; }
+  .screen {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 640px) {
+    .screen { aspect-ratio: 16 / 9.4; grid-template-columns: 1fr 1.05fr; }
+  }
+
+  .gfx { display: none; }
+  @media (min-width: 640px) {
+    .gfx { display: flex; flex-direction: column; padding: 1.6rem 1.5rem; background: linear-gradient(180deg, #fff, #faf8ff); }
+  }
+  .gfx-label { display: flex; align-items: center; gap: 0.45rem; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+  .gfx-label svg { width: 1rem; height: 1rem; color: var(--violet); }
+  .gfx-example { padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(109 74 255 / 0.09); color: var(--violet-deep); font-size: 11px; font-weight: 700; }
+  .gfx-doc { margin-top: 0.75rem; font-weight: 800; letter-spacing: -0.02em; font-size: clamp(17px, 1.55vw, 22px); line-height: 1.2; }
+  .gfx-where { margin-top: 0.3rem; font-size: 13.5px; color: var(--ink-3); }
+  .gfx-points { margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; counter-reset: pt; }
+  .gfx-points li { counter-increment: pt; display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.65rem; border-radius: 0.8rem; background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+  .gfx-points li::before { content: counter(pt); flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; font-size: 11.5px; font-weight: 800; background: var(--topic); color: var(--topic-ink); transition: background-color 0.4s; }
+
+  .cam { position: relative; overflow: hidden; background: #1b1830; }
+  .cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .cam::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, transparent, rgb(15 10 40 / 0.6)); pointer-events: none; }
+
+  .live { position: absolute; left: 0.9rem; top: 0.9rem; z-index: 1; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: rgb(255 255 255 / 0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-weight: 700; font-size: 12.5px; }
+  .live i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--air); animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .lower { position: absolute; left: 0.9rem; right: 4.6rem; bottom: 0.9rem; z-index: 1; display: grid; justify-items: start; gap: 0.35rem; margin: 0; }
+  .lower-topic { padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--topic); color: var(--topic-ink); font-weight: 700; font-size: 12px; transition: background-color 0.4s, color 0.4s; }
+  .lower-title { color: #fff; font-weight: 800; letter-spacing: -0.02em; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.1; text-shadow: 0 2px 12px rgb(0 0 0 / 0.3); }
+  .tc { position: absolute; right: 0.9rem; bottom: 1.1rem; z-index: 1; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgb(15 10 40 / 0.5); color: #fff; font-weight: 600; font-size: 12px; }
+
+  .screen.is-cut .lower > *, .screen.is-cut .gfx > * { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .screen.is-cut .lower-title { animation-delay: 0.07s; }
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+  /* Floating chips around the stage */
+  .chip { position: absolute; z-index: 2; display: none; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem 0.6rem 0.6rem; border-radius: 1rem; background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: 12.5px; line-height: 1.3; color: var(--ink-3); }
+  .chip b { color: var(--ink); font-size: 13.5px; }
+  .chip-ico { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; background: linear-gradient(135deg, #19c39a, #2bb8f0); color: #fff; font-weight: 800; font-size: 14px; }
+  .chip-ico.ico-b { background: var(--grad); font-size: 12px; }
+  @media (min-width: 1024px) {
+    .chip { display: flex; animation: bob 6s ease-in-out infinite; }
+    .chip-a { right: -1.6rem; bottom: 26%; }
+    .chip-b { left: -1.8rem; top: -2.2rem; animation-delay: -3s; }
+  }
+  @keyframes bob { 50% { translate: 0 -8px; } }
+
+  /* Playlist */
+  .list { position: relative; z-index: 1; margin-top: 1rem; padding: 0.5rem; }
+  .list-head { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.6rem 0.5rem; }
+  .list-title { font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; }
+  .list-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; padding: 0 0.85rem; border-radius: 999px; background: rgb(109 74 255 / 0.08); color: var(--violet-deep); font-weight: 700; font-size: 13px; }
+  .list-btn:hover { background: rgb(109 74 255 / 0.14); }
+  .list-btn svg { width: 0.85rem; height: 0.85rem; }
+  .list-btn .i-play, .list-btn .t-play { display: none; }
+  .list-btn[aria-pressed="true"] .i-play, .list-btn[aria-pressed="true"] .t-play { display: inline; }
+  .list-btn[aria-pressed="true"] .i-pause, .list-btn[aria-pressed="true"] .t-pause { display: none; }
+
+  .rundown { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.2rem; }
+  @media (min-width: 640px) { .rundown { grid-template-columns: repeat(5, 1fr); gap: 0.4rem; } }
+  .ro-row { position: relative; display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.45rem; border-radius: 1rem; text-align: left; transition: background-color 0.2s, box-shadow 0.2s; }
+  @media (min-width: 640px) { .ro-row { flex-direction: column; align-items: stretch; gap: 0.5rem; height: 100%; } }
+  .ro-row:hover { background: rgb(109 74 255 / 0.05); }
+  .ro-thumb { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 0.75rem; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--sw); }
+  @media (min-width: 640px) { .ro-thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .ro-text { display: grid; gap: 0.1rem; min-width: 0; flex: 1; }
+  .ro-title { font-weight: 700; font-size: 13.5px; line-height: 1.25; }
+  .ro-topic { font-size: 12px; color: var(--ink-3); }
+  .ro-state { flex: none; }
+  .ro-row[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 1.5px var(--sw), 0 10px 24px -12px var(--sw); }
+
+  /* Ticker */
+  .ticker { display: flex; align-items: center; gap: 1rem; max-width: 82rem; margin: 0 auto; padding: 0 1.25rem 1rem; }
+  @media (min-width: 640px) { .ticker { padding: 0 2rem 1.5rem; } }
+  .ticker-label { flex: none; font-weight: 700; font-size: 13px; color: var(--ink-3); }
+  .ticker-window { flex: 1; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .ticker-track { display: flex; width: max-content; animation: crawl 50s linear infinite; }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .hero.is-paused .ticker-track { animation-play-state: paused; }
+  .ticker-list { display: flex; gap: 0.6rem; margin: 0; padding: 0.3rem 0.6rem 0.3rem 0; list-style: none; }
+  .ticker-list a { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 14px; white-space: nowrap; transition: border-color 0.2s; }
+  .ticker-list a:hover { border-color: rgb(109 74 255 / 0.4); }
+  .ticker-list i { width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+  @keyframes crawl { to { translate: -50% 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track, .chip, .live i { animation: none; }
+    .ticker-list[aria-hidden="true"] { display: none; }
+    .screen.is-cut .lower > *, .screen.is-cut .gfx > * { animation: none; }
+  }
+</style>
+
+<script>
+  type Lesson = { id: string; title: string; topic: string; ch: { colour: string; on: string }; src: { doc: string; where: string; points: string[] } };
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const lessons = (window as unknown as { __velaLessons: Lesson[] }).__velaLessons;
+  if (hero && lessons) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const screen = hero.querySelector<HTMLElement>('[data-screen]')!;
+    const video = hero.querySelector<HTMLVideoElement>('[data-video]')!;
+    const rows = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-cue]'));
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const $ = (s: string) => hero.querySelector<HTMLElement>(s)!;
+    const tc = $('[data-tc]');
+    let on = 0;
+    let paused = reduce;
+    let visible = true;
+    const states = ['Playing', 'Up next', 'Ready'];
+    const stateClass = ['tally-air', 'tally-cue', 'tally-ready'];
+
+    const play = () => { if (!paused && visible) video.play().catch(() => {}); };
+
+    function cue(i: number) {
+      on = (i + lessons.length) % lessons.length;
+      const l = lessons[on];
+      screen.style.setProperty('--topic', l.ch.colour);
+      screen.style.setProperty('--topic-ink', l.ch.on);
+      $('[data-title]').textContent = l.title;
+      $('[data-topic]').textContent = l.topic;
+      $('[data-doc]').textContent = l.src.doc;
+      $('[data-where]').textContent = l.src.where;
+      $('[data-points]').innerHTML = l.src.points.map((p) => `<li>${p}</li>`).join('');
+      video.poster = `/avatars/${l.id}.webp`;
+      video.src = `/avatars/${l.id}.mp4`;
+      rows.forEach((r, k) => {
+        const st = k === on ? 0 : k === (on + 1) % lessons.length ? 1 : 2;
+        r.setAttribute('aria-pressed', String(k === on));
+        const s = r.querySelector<HTMLElement>('[data-state]')!;
+        s.textContent = states[st];
+        s.classList.remove(...stateClass);
+        s.classList.add(stateClass[st]);
+      });
+      screen.classList.remove('is-cut');
+      void screen.offsetWidth;
+      screen.classList.add('is-cut');
+      play();
+    }
+
+    // Each lesson plays once, then the next one starts
+    video.addEventListener('ended', () => cue(on + 1));
+    const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
+    video.addEventListener('timeupdate', () => { tc.textContent = `${pad(video.currentTime / 60)}:${pad(video.currentTime % 60)}`; });
+
+    rows.forEach((r) =>
+      r.addEventListener('click', () => {
+        cue(Number(r.dataset.cue));
+        const l = lessons[on];
+        document.dispatchEvent(new CustomEvent('vela:say', { detail: { text: `Now playing: ${l.title}, made from “${l.src.doc.replace(/\.\w+$/, '')}”.` } }));
+      }),
+    );
+
+    function setPaused(p: boolean) {
+      paused = p;
+      pauseBtn.setAttribute('aria-pressed', String(p));
+      hero!.classList.toggle('is-paused', p);
+      if (p) video.pause();
+      else play();
+    }
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    setPaused(paused);
+
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) play();
+      else video.pause();
+    }, { threshold: 0.2 }).observe(screen);
+  }
+</script>

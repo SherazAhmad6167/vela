@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "velaie"
+  },
+  "targets": {
+    "velaie": {
+      "hosting": {
+        "main": [
+          "velaie"
+        ],
+        "v2": [
+          "velaie-v2"
+        ]
+      }
+    }
   }
 }

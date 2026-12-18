@@ -1,0 +1,143 @@
+---
+// "From documents to dynamic learning": a bento grid, each tile with a small live preview.
+// Names and numbers in the previews are examples.
+const path = [
+  { label: 'Welcome', state: 'done' },
+  { label: 'Our values', state: 'done' },
+  { label: 'Tools', state: 'now' },
+  { label: 'Safety', state: 'next' },
+];
+const board = [
+  { name: 'Jordan M.', team: 'Operations', pts: '1,240' },
+  { name: 'Sana K.', team: 'Customer care', pts: '1,180' },
+  { name: 'Tom O.', team: 'Sales', pts: '1,105' },
+];
+---
+
+<section id="features" class="sch py-24 sm:py-32" data-perch="features" data-perch-at="0.93 0 0 2">
+  <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+      <h2 class="h2 lg:col-span-7">From documents to <span class="chyron">dynamic learning</span></h2>
+      <p class="lede lg:col-span-5">Everything you need for a modern training experience, in one platform built around your own content.</p>
+    </div>
+
+    <div class="bento mt-14" data-reveal style="--d: 80ms">
+      <article class="b panel b-avatar" style="--c: #ff7d45">
+        <div class="b-copy">
+          <h3 class="b-title">Avatar-led training</h3>
+          <p class="b-text">Bring content to life with engaging, presenter-style lessons, delivered by AI avatars in your brand.</p>
+        </div>
+        <div class="pv-avatar" aria-hidden="true">
+          <img src="/avatars/compliance.webp" alt="" width="600" height="800" loading="lazy" />
+          <span class="pv-cap"><b>Module 2</b>Data protection basics</span>
+          <span class="pv-wave"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="b panel" style="--c: #6d4aff">
+        <h3 class="b-title">Interactive quizzes</h3>
+        <p class="b-text">Quizzes, assessments and challenges that reinforce knowledge.</p>
+        <div class="pv-quiz" aria-hidden="true">
+          <b>Question 3 of 5</b>
+          <span class="pv-opt">Your team</span>
+          <span class="pv-opt is-right">The data protection officer <i>✓</i></span>
+        </div>
+      </article>
+
+      <article class="b panel" style="--c: #e8479b">
+        <h3 class="b-title">AI learning assistant</h3>
+        <p class="b-text">Learners ask questions and explore answers from your training content.</p>
+        <div class="pv-chat" aria-hidden="true">
+          <span class="q">How long do I have to submit expenses?</span>
+          <span class="a">Within 30 days of purchase. <em>Expenses policy, section 3</em></span>
+        </div>
+      </article>
+
+      <article class="b panel" style="--c: #19c39a">
+        <h3 class="b-title">Progress and reporting</h3>
+        <p class="b-text">Dashboards for participation, completion and assessment results.</p>
+        <div class="pv-progress" aria-hidden="true">
+          <span class="ring" style="--p: 76"><span class="tnum">76%</span></span>
+          <span class="lbl">completed<br />this month</span>
+        </div>
+      </article>
+
+      <article class="b panel" style="--c: #2bb8f0">
+        <h3 class="b-title">Learning pathways</h3>
+        <p class="b-text">Structured modules that take people from day one to confident.</p>
+        <ol class="pv-path" aria-hidden="true">
+          {path.map((p) => <li class={`is-${p.state}`}>{p.label}</li>)}
+        </ol>
+      </article>
+
+      <article class="b panel" style="--c: #ffb020">
+        <h3 class="b-title">Challenges and leaderboards</h3>
+        <p class="b-text">Gamified challenges that encourage participation across teams.</p>
+        <ol class="pv-board" aria-hidden="true">
+          {board.map((b, i) => (
+            <li><span class="medal">{i + 1}</span>{b.name}<em>{b.team}</em><b class="tnum">{b.pts}</b></li>
+          ))}
+        </ol>
+      </article>
+    </div>
+    <p class="mt-5 text-[13px] text-[var(--ink-3)]">Names and figures in the previews are examples.</p>
+  </div>
+</section>
+
+<style>
+  .sch { background: linear-gradient(180deg, var(--paper), #fff 30%); }
+
+  .bento { display: grid; gap: 1rem; }
+  @media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); } }
+  .b { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; overflow: hidden; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+  .b::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, #fff)); }
+  .b:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
+  .b-title { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .b-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+  .b-avatar { background: linear-gradient(145deg, #fff 40%, color-mix(in srgb, var(--c) 12%, #fff)); }
+  @media (min-width: 1024px) {
+    .b-avatar { grid-row: span 2; }
+  }
+  .pv-avatar { position: relative; margin-top: auto; padding-top: 1rem; }
+  .pv-avatar img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 20%; border-radius: 1.1rem; }
+  .pv-cap { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; padding: 0.5rem 0.8rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13.5px; font-weight: 700; }
+  .pv-cap b { font-size: 11.5px; color: var(--c); }
+  .pv-wave { position: absolute; right: 0.9rem; bottom: 1rem; display: flex; align-items: center; gap: 3px; height: 1.6rem; padding: 0 0.55rem; border-radius: 999px; background: var(--c); }
+  .pv-wave i { width: 3px; height: 40%; border-radius: 3px; background: #fff; animation: wave 1s ease-in-out infinite; }
+  .pv-wave i:nth-child(2) { animation-delay: -0.2s; } .pv-wave i:nth-child(3) { animation-delay: -0.4s; } .pv-wave i:nth-child(4) { animation-delay: -0.6s; } .pv-wave i:nth-child(5) { animation-delay: -0.8s; }
+  @keyframes wave { 50% { height: 85%; } }
+
+  .pv-quiz, .pv-chat, .pv-progress, .pv-path, .pv-board { margin-top: auto; padding-top: 0.9rem; }
+  .pv-quiz { display: grid; gap: 0.45rem; font-size: 14px; }
+  .pv-quiz b { font-size: 12px; color: var(--ink-3); }
+  .pv-opt { display: flex; justify-content: space-between; padding: 0.55rem 0.8rem; border-radius: 0.8rem; border: 1px solid var(--line); background: #fff; font-weight: 600; }
+  .pv-opt.is-right { background: linear-gradient(90deg, #e8fbf4, #fff); border-color: #8fe0c4; color: #0d7a57; }
+  .pv-opt i { font-style: normal; }
+
+  .pv-chat { display: grid; gap: 0.45rem; font-size: 14px; }
+  .pv-chat .q { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 0.3rem 1rem; background: var(--grad); color: #fff; font-weight: 600; }
+  .pv-chat .a { max-width: 90%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 1rem 0.3rem; background: #f3f1fb; }
+  .pv-chat em { display: block; margin-top: 0.15rem; font-style: normal; font-size: 12px; color: var(--ink-3); }
+
+  .pv-progress { display: flex; align-items: center; gap: 1rem; }
+  .ring { position: relative; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #ecebf5 0); }
+  .ring::before { content: ''; position: absolute; inset: 0.55rem; border-radius: 50%; background: #fff; }
+  .ring span { position: relative; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+  .pv-progress .lbl { font-size: 13.5px; color: var(--ink-3); }
+
+  .pv-path { display: flex; gap: 0.35rem; margin-bottom: 0; padding-left: 0; list-style: none; font-size: 12px; font-weight: 600; }
+  .pv-path li { flex: 1; padding: 0.55rem 0.4rem; border-radius: 0.7rem; text-align: center; background: #f3f1fb; color: var(--ink-3); }
+  .pv-path .is-done { background: color-mix(in srgb, var(--c) 18%, #fff); color: #0a6d93; }
+  .pv-path .is-now { background: var(--c); color: #fff; box-shadow: 0 8px 18px -8px var(--c); }
+
+  .pv-board { display: grid; gap: 0.3rem; margin-bottom: 0; padding-left: 0; list-style: none; font-size: 13.5px; font-weight: 600; }
+  .pv-board li { display: grid; grid-template-columns: 1.6rem 1fr auto auto; gap: 0.55rem; align-items: center; padding: 0.35rem 0.5rem; border-radius: 0.7rem; }
+  .pv-board li:first-child { background: linear-gradient(90deg, #fff4d6, #fff); }
+  .medal { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #ecebf5; font-size: 12px; font-weight: 800; }
+  .pv-board li:first-child .medal { background: linear-gradient(135deg, #ffd34d, #ff9a3d); color: #fff; }
+  .pv-board em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+
+  @media (prefers-reduced-motion: reduce) { .pv-wave i { animation: none; } .b:hover { translate: none; } }
+</style>

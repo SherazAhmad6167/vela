@@ -1,0 +1,104 @@
+---
+import Logo from '../Logo.astro';
+
+const links = [
+  { label: 'Platform', href: '#platform' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Use cases', href: '#use-cases' },
+  { label: 'Deployment', href: '#deployment' },
+];
+---
+
+<header class="hd sticky top-0 z-40" data-head>
+  <div class="mx-auto flex h-[4.5rem] max-w-[82rem] items-center gap-4 px-5 sm:px-8">
+    <a href="#top" class="shrink-0" aria-label="Vela, back to top"><Logo tone="light" class="h-8 w-auto sm:h-9" title="Vela" /></a>
+
+    <nav aria-label="Main" class="hd-nav mx-auto hidden lg:flex">
+      {links.map((l) => <a href={l.href} class="hd-link" data-link={l.href.slice(1)}>{l.label}</a>)}
+    </nav>
+
+    <a href="#contact" class="btn btn-air hd-cta ml-auto lg:ml-0">
+      Book a demo
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+    </a>
+
+    <button type="button" class="hd-menu ml-auto sm:ml-0 lg:hidden" aria-expanded="false" aria-controls="hd-panel" data-menu>
+      <span class="sr-only">Menu</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 8h16M4 16h16" /><path class="m-close" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  <span class="hd-progress" aria-hidden="true" data-progress></span>
+
+  <div id="hd-panel" class="hd-panel lg:hidden" hidden data-panel>
+    <nav aria-label="Main" class="mx-auto flex max-w-[82rem] flex-col px-5 pt-2 pb-5 sm:px-8">
+      {links.map((l) => <a href={l.href} class="hd-panel-link">{l.label}</a>)}
+      <a href="#contact" class="btn btn-air hd-panel-cta mt-4 justify-center">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hd {
+    background: rgb(247 246 252 / 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .hd.is-scrolled { border-bottom-color: var(--line); background: rgb(255 255 255 / 0.82); }
+
+  .hd-nav { gap: 0.25rem; padding: 0.3rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .hd-link { padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--ink-2); transition: color 0.2s, background-color 0.2s; }
+  .hd-link:hover { color: var(--ink); background: rgb(109 74 255 / 0.07); }
+  .hd-link.is-on { color: #fff; background: var(--ink); }
+
+  .hd-menu { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .hd-menu svg { width: 1.25rem; height: 1.25rem; }
+  @media (min-width: 1024px) { .hd-menu { display: none; } }
+  .hd-menu .m-close { display: none; }
+  .hd-menu[aria-expanded="true"] .m-open { display: none; }
+  .hd-menu[aria-expanded="true"] .m-close { display: block; }
+
+  .hd-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--grad); transform-origin: left; scale: 0 1; border-radius: 0 3px 3px 0; }
+
+  .hd .hd-cta { display: none; }
+  @media (min-width: 640px) { .hd .hd-cta { display: inline-flex; } .hd .hd-panel-cta { display: none; } }
+  .hd-panel { border-top: 1px solid var(--line); background: #fff; }
+  .hd-panel-link { padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 18px; }
+</style>
+
+<script>
+  const head = document.querySelector<HTMLElement>('[data-head]');
+  if (head) {
+    const bar = head.querySelector<HTMLElement>('[data-progress]')!;
+    const links = Array.from(head.querySelectorAll<HTMLElement>('[data-link]'));
+    const ids = ['platform', 'features', 'how-it-works', 'brand', 'impact', 'use-cases', 'deployment', 'contact'];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.scale = `${max > 0 ? Math.min(1, scrollY / max) : 0} 1`;
+      head.classList.toggle('is-scrolled', scrollY > 8);
+      let id = '';
+      for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.35) id = s.id;
+      if (id === 'features') id = 'platform';
+      links.forEach((l) => l.classList.toggle('is-on', l.dataset.link === id));
+    };
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    }, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    const btn = head.querySelector<HTMLButtonElement>('[data-menu]')!;
+    const panel = head.querySelector<HTMLElement>('[data-panel]')!;
+    const setOpen = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
+    btn.addEventListener('click', () => setOpen(panel.hidden));
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
+  }
+</script>

@@ -1,0 +1,120 @@
+---
+// One document, and what Vela makes from it. Each highlight matches the output it became.
+const outputs = [
+  { mark: '#ff7d45', kind: 'Lesson', icon: '▶', title: 'Module 1 · Welcome to the team', meta: 'Presenter-led · 12 min' },
+  { mark: '#6d4aff', kind: 'Quiz', icon: '?', title: 'Quiz · 5 questions', meta: 'Who should you tell first about a data breach?' },
+  { mark: '#e8479b', kind: 'Assistant', icon: 'AI', title: 'How long do I have to submit expenses?', meta: 'Within 30 days of purchase, with receipts attached.' },
+];
+const steps = [
+  { title: 'Knowledge, locked away', text: 'Buried in manuals and folders, held by a few experienced people, hard to keep up to date.' },
+  { title: 'Transformed with AI', text: 'Vela turns your source content into modules, quizzes, assessments and avatar-led lessons.' },
+  { title: 'Brought to life', text: 'Engaging training your people can access on desktop, tablet and mobile.' },
+];
+---
+
+<section id="platform" class="fd py-24 sm:py-32" data-perch="platform" data-perch-at="0.93 0 0 2">
+  <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
+    <div class="mx-auto max-w-[48rem] text-center" data-reveal>
+      <h2 class="h2">Your business has the knowledge. <span class="chyron">Vela brings it to life.</span></h2>
+      <p class="lede mx-auto mt-6 max-w-[40rem]">
+        Your processes, policies and years of expertise are too often locked away in documents, presentations and shared folders. Vela uses AI
+        to turn the content you already have into structured, engaging training your people can use whenever and wherever they need it.
+      </p>
+    </div>
+
+    <div class="fd-stage mt-16 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8" data-reveal style="--d: 80ms">
+      <article class="doc panel" aria-label="Example source document">
+        <p class="doc-tab">
+          <span class="doc-ico" aria-hidden="true">W</span>
+          Employee handbook.docx
+          <span class="doc-example">Example</span>
+        </p>
+        <div class="doc-body">
+          <p class="doc-h">2. Your first week</p>
+          <p class="doc-line"><mark style="--m: #ff7d45">On day one, collect your ID and laptop from reception and meet your buddy.</mark></p>
+          <p class="doc-line muted">Your manager will walk you through the team's tools and the way we work.</p>
+          <p class="doc-h">4. Personal data</p>
+          <p class="doc-line"><mark style="--m: #6d4aff">Report any suspected data breach to the data protection officer first.</mark></p>
+          <p class="doc-line muted">Keep personal data only for as long as you need it.</p>
+          <p class="doc-h">7. Expenses</p>
+          <p class="doc-line"><mark style="--m: #e8479b">Submit expenses within 30 days of purchase, with receipts attached.</mark></p>
+        </div>
+      </article>
+
+      <div class="lane" aria-hidden="true">
+        <span class="orb"><span>Vela AI</span></span>
+      </div>
+
+      <ol class="outs" aria-label="What Vela makes from it">
+        {
+          outputs.map((o) => (
+            <li class="out panel" style={`--m: ${o.mark}`}>
+              <span class="out-ico" aria-hidden="true">{o.icon}</span>
+              <span class="out-text">
+                <span class="out-kind">{o.kind}</span>
+                <span class="out-title">{o.title}</span>
+                <span class="out-meta">{o.meta}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <ol class="fd-steps mt-16 grid gap-5 sm:grid-cols-3" data-reveal style="--d: 140ms">
+      {
+        steps.map((s, i) => (
+          <li class="panel">
+            <span class="step-n">0{i + 1}</span>
+            <h3 class="heavy mt-4 text-[1.3rem] leading-tight">{s.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .doc-tab { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+  .doc-ico { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 0.5rem; background: #2b6be8; color: #fff; font-size: 12px; font-weight: 800; }
+  .doc-example { margin-left: auto; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgb(109 74 255 / 0.09); color: var(--violet-deep); font-size: 11px; font-weight: 700; }
+  .doc-body { padding: 1.3rem 1.4rem 1.6rem; }
+  .doc-h { margin-top: 1.1rem; font-weight: 800; font-size: 15px; }
+  .doc-h:first-child { margin-top: 0; }
+  .doc-line { margin-top: 0.4rem; font-size: 14.5px; line-height: 1.6; }
+  .doc-line.muted { color: var(--ink-3); }
+  .doc-line mark { background: color-mix(in srgb, var(--m) 16%, #fff); color: inherit; border-radius: 0.35rem; padding: 0.05em 0.25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  .lane { display: grid; place-items: center; }
+  .orb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 20px 50px -14px rgb(150 60 230 / 0.65), inset 0 2px 0 rgb(255 255 255 / 0.35);
+  }
+  .orb::before { content: ""; position: absolute; inset: -0.7rem; border-radius: 50%; border: 1.5px dashed rgb(109 74 255 / 0.35); animation: spin 18s linear infinite; }
+  @keyframes spin { to { rotate: 1turn; } }
+
+  .outs { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+  .out { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.1rem; transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .out:hover { translate: 4px 0; }
+  .out-ico { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: linear-gradient(135deg, var(--m), color-mix(in srgb, var(--m) 55%, #fff)); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 8px 18px -8px var(--m); }
+  .out-text { display: grid; gap: 0.15rem; }
+  .out-kind { font-size: 12px; font-weight: 700; color: var(--m); }
+  .out-title { font-weight: 750; font-size: 16.5px; letter-spacing: -0.01em; line-height: 1.3; }
+  .out-meta { font-size: 14px; color: var(--ink-3); }
+
+  .fd-steps { margin: 0; padding: 0; list-style: none; }
+  .fd-steps li { padding: 1.5rem; }
+  .step-n { font-weight: 800; font-size: 28px; letter-spacing: -0.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  @media (prefers-reduced-motion: reduce) { .orb::before { animation: none; } }
+</style>

@@ -34,3 +34,4 @@ firebase-debug.log
 .impeccable/config.local.json
 .impeccable/hook.cache.json
 .impeccable/live/
+dist-v2/

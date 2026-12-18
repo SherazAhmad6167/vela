@@ -5,5 +5,38 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-12-18T12:39:52.280Z",
+        "reason": "User chose to keep the gradient words on version 1 (2026-12-18)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Hero.astro"
+        ],
+        "createdAt": "2026-12-18T12:39:52.520Z",
+        "reason": "User chose to keep the gradient words on version 1 (2026-12-18)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Impact.astro"
+        ],
+        "createdAt": "2026-12-18T12:39:52.813Z",
+        "reason": "User chose to keep the gradient words on version 1 (2026-12-18)"
+      }
+    ]
   }
 }

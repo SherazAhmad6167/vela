@@ -1,0 +1,92 @@
+---
+// Version 2: "Training channel". A second design to compare with the main page.
+import V2Layout from '../layouts/V2Layout.astro';
+import ChannelHeader from '../components/v2/ChannelHeader.astro';
+import ChannelHero from '../components/v2/ChannelHero.astro';
+import FromDocument from '../components/v2/FromDocument.astro';
+import Schedule from '../components/v2/Schedule.astro';
+import Production from '../components/v2/Production.astro';
+import Rebrand from '../components/v2/Rebrand.astro';
+import Ratings from '../components/v2/Ratings.astro';
+import Channels from '../components/v2/Channels.astro';
+import Transmission from '../components/v2/Transmission.astro';
+import EndSlate from '../components/v2/EndSlate.astro';
+import Vee from '../components/Vee.astro';
+import BackToTop from '../components/BackToTop.astro';
+
+// Vee hosts the channel here: its own tips for each section
+const tips = {
+  hero: [
+    'Pick any lesson in the running order and I’ll put it on air.',
+    'See the panel beside the presenter? Every lesson shows the document it was made from.',
+  ],
+  platform: [
+    'One handbook in, three things out: a lesson, a quiz and answers from the AI assistant.',
+    'Vela starts from the documents you already have, so nobody starts from a blank page.',
+  ],
+  features: [
+    'Here’s what’s on: lessons, quizzes, an AI assistant, reporting, pathways and challenges.',
+    'Learners can ask the AI learning assistant about your own training content.',
+  ],
+  how: [
+    'Five steps, one lesson. Watch it go from a grey document to full colour.',
+    'Step one is easy: upload the Word documents, policies and presentations you already have.',
+  ],
+  brand: [
+    'Pick a colour under the preview, or choose your own. I’ll wear it too!',
+    'Your logo, colours and visual identity can be used throughout.',
+  ],
+  impact: [
+    'Less time creating training. More time developing people.',
+    'Vela helps standardise training across teams and locations.',
+  ],
+  usecases: [
+    'Every use case gets its own channel colour. Which one is yours?',
+    'Each tile takes you straight to booking a demo.',
+  ],
+  deploy: [
+    'Start fast on the hosted platform, or choose an enterprise option scoped around your environment.',
+    'Integrations and technical requirements are confirmed with you during discovery.',
+  ],
+  why: ['Technology should make things simpler, not more complicated. I couldn’t agree more!'],
+  cta: [
+    'That’s a wrap! Book a demo and see your own content on air.',
+    'Prefer a chat first? “Talk to TechnoVerse” works too.',
+  ],
+};
+---
+
+<V2Layout>
+  <a href="#platform" class="skip">Skip to content</a>
+  <ChannelHeader />
+  <main>
+    <ChannelHero />
+    <FromDocument />
+    <Schedule />
+    <Production />
+    <Rebrand />
+    <Ratings />
+    <Channels />
+    <Transmission />
+    <EndSlate />
+  </main>
+  <Vee host name="Vee · your channel host" tips={tips} greeting="Hello, I’m Vee, your channel host. Tap me whenever you’d like a tip." />
+  <BackToTop />
+</V2Layout>
+
+<script>
+  // Reveal sections as they scroll into view
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+  );
+  items.forEach((el) => io.observe(el));
+</script>

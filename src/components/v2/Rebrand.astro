@@ -1,0 +1,174 @@
+---
+const points = [
+  { title: 'Your content', text: 'Your documents, policies and procedures are the foundation.' },
+  { title: 'Your brand', text: 'Your logo, colours and visual identity, throughout.' },
+  { title: 'Your people', text: 'Learning designed for employees, customers and partners.' },
+  { title: 'Your platform', text: 'Desktop, tablet and mobile, with deployment to suit you.' },
+];
+const themes = [
+  { name: 'Violet', c: '#6a54f2' },
+  { name: 'Teal', c: '#0f9f95' },
+  { name: 'Coral', c: '#e5533d' },
+  { name: 'Amber', c: '#d98a04' },
+  { name: 'Navy', c: '#1d3f8f' },
+];
+---
+
+<section id="brand" class="rb py-24 sm:py-32" style="--brand: #6a54f2; --brand-ink: #ffffff" data-brand-demo data-perch="brand" data-perch-at="0.93 0 0 2">
+  <div class="mx-auto grid max-w-[82rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-5" data-reveal>
+      <h2 class="h2">Training that looks and feels like <span class="chyron">your organisation</span></h2>
+      <p class="lede mt-6 max-w-[32rem]">
+        Vela isn't a generic training library. Create a learning experience that reflects your brand, your language and your way of working.
+      </p>
+      <ul class="rb-points mt-10 grid gap-3 sm:grid-cols-2">
+        {
+          points.map((p) => (
+            <li>
+              <h3 class="heavy text-[1.05rem]">{p.title}</h3>
+              <p class="mt-1 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="relative lg:col-span-7" data-reveal style="--d: 80ms">
+      <div class="rb-glow" aria-hidden="true"></div>
+      <div class="app panel" aria-label="Example learner home page, in the colour you pick">
+        <div class="app-bar">
+          <span class="app-mark" aria-hidden="true">A</span>
+          <span class="app-name">Acme Academy</span>
+          <span class="app-user"><i aria-hidden="true">SK</i>Sana K.</span>
+        </div>
+        <div class="app-body">
+          <p class="app-hello">Good morning, Sana 👋</p>
+          <div class="app-grid">
+            <div class="app-lesson">
+              <img src="/avatars/compliance.webp" alt="" width="600" height="800" loading="lazy" />
+              <span class="app-play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.2v9.6l7.6-4.8z" /></svg></span>
+              <p class="app-lower">
+                <span class="s">Policies and compliance</span>
+                <span class="t">Data protection basics</span>
+              </p>
+            </div>
+            <div class="app-side">
+              <p class="app-k">Continue learning</p>
+              <p class="app-course">Policies and compliance</p>
+              <p class="app-count tnum">3 of 7 lessons</p>
+              <span class="app-bar2"><i></i></span>
+              <p class="app-k mt-5">Next quiz</p>
+              <p class="app-course small">Handling customer data</p>
+              <span class="app-btn">Resume lesson</span>
+            </div>
+          </div>
+        </div>
+        <p class="app-example">Example learner home page</p>
+      </div>
+
+      <div class="rb-controls" role="group" aria-label="Try a brand colour">
+        <span class="rb-label">Try a brand colour</span>
+        <div class="rb-swatches">
+          {
+            themes.map((t, i) => (
+              <button type="button" class="sw" style={`--c: ${t.c}`} aria-label={`${t.name} brand colour`} aria-pressed={i === 0 ? 'true' : 'false'} data-colour={t.c} title={t.name}>
+                <i aria-hidden="true" />
+              </button>
+            ))
+          }
+          <label class="sw-own" title="Pick your own colour">
+            <input type="color" value="#e8479b" data-own aria-label="Pick your own brand colour" />
+            <span>Your colour</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rb { background: #fff; }
+  .rb .chyron { background: linear-gradient(115deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #ff8a5c)); -webkit-background-clip: text; background-clip: text; transition: background 0.5s; }
+  .rb-points { margin: 0; padding: 0; list-style: none; }
+  .rb-points li { padding: 1rem 1.1rem; border-radius: 1rem; background: var(--paper); }
+
+  .rb-glow { position: absolute; inset: 10% 8% 20%; border-radius: 50%; background: var(--brand); filter: blur(70px); opacity: 0.3; transition: background-color 0.5s; pointer-events: none; }
+  .app { position: relative; overflow: hidden; border-radius: 1.75rem; box-shadow: var(--shadow-lg); }
+  .app-bar { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.2rem; background: linear-gradient(110deg, var(--brand), color-mix(in srgb, var(--brand) 70%, #fff)); color: var(--brand-ink); transition: background 0.5s, color 0.5s; }
+  .app-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.6rem; background: var(--brand-ink); color: var(--brand); font-weight: 800; font-size: 16px; transition: background-color 0.5s, color 0.5s; }
+  .app-name { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+  .app-user { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; font-size: 13.5px; font-weight: 600; }
+  .app-user i { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: rgb(255 255 255 / 0.25); font-style: normal; font-size: 11px; font-weight: 800; }
+  .app-body { padding: 1.3rem 1.3rem 0.6rem; }
+  .app-hello { font-weight: 800; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.03em; }
+  .app-grid { display: grid; gap: 1.1rem; margin-top: 1rem; }
+  @media (min-width: 640px) { .app-grid { grid-template-columns: 1.25fr 1fr; } }
+  .app-lesson { position: relative; aspect-ratio: 4 / 3; border-radius: 1.1rem; overflow: hidden; background: #1b1830; }
+  .app-lesson img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .app-lesson::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgb(15 10 40 / 0.65)); }
+  .app-play { position: absolute; left: 50%; top: 42%; translate: -50% -50%; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgb(255 255 255 / 0.9); color: var(--brand); box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.4); transition: color 0.5s; }
+  .app-play svg { width: 1.1rem; height: 1.1rem; translate: 2px 0; }
+  .app-lower { position: absolute; z-index: 1; left: 0.9rem; right: 0.9rem; bottom: 0.9rem; display: grid; justify-items: start; gap: 0.3rem; margin: 0; }
+  .app-lower .s { padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--brand); color: var(--brand-ink); font-size: 11.5px; font-weight: 700; transition: background-color 0.5s, color 0.5s; }
+  .app-lower .t { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .app-k { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .app-course { margin-top: 0.25rem; font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+  .app-course.small { font-size: 14.5px; }
+  .app-count { margin-top: 0.2rem; font-size: 13.5px; color: var(--ink-2); }
+  .app-bar2 { display: block; height: 0.5rem; margin-top: 0.55rem; border-radius: 999px; background: #ecebf5; overflow: hidden; }
+  .app-bar2 i { display: block; width: 43%; height: 100%; border-radius: 999px; background: var(--brand); transition: background-color 0.5s; }
+  .app-btn { display: inline-flex; margin-top: 1.2rem; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 14px; box-shadow: 0 10px 22px -10px var(--brand); transition: background-color 0.5s, color 0.5s; }
+  .app-example { padding: 0.5rem 1.3rem 0.9rem; font-size: 12px; color: var(--ink-3); }
+
+  .rb-controls { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1rem; width: fit-content; margin: -1.6rem auto 0; padding: 0.55rem 0.6rem 0.55rem 1.1rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .rb-label { font-weight: 700; font-size: 14px; }
+  .rb-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  .sw { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer; }
+  .sw i { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--c); transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s; }
+  .sw:hover i { scale: 1.1; }
+  .sw[aria-pressed="true"] i { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+  .sw-own { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.9rem 0 0.4rem; border-radius: 999px; background: var(--paper); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .sw-own input { width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .sw-own input::-webkit-color-swatch-wrapper { padding: 0; }
+  .sw-own input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+  .sw-own:focus-within { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .sw-own.is-on { box-shadow: 0 0 0 2px var(--ink); }
+</style>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-brand-demo]');
+  if (demo) {
+    const swatches = Array.from(demo.querySelectorAll<HTMLButtonElement>('[data-colour]'));
+    const own = demo.querySelector<HTMLInputElement>('[data-own]')!;
+    const ownLabel = own.closest('label')!;
+
+    // White or dark text, whichever reads better on the chosen colour
+    const inkOn = (hex: string) => {
+      const n = parseInt(hex.slice(1), 16);
+      const lin = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      const L = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+      return 1.05 / (L + 0.05) >= 4.5 ? '#ffffff' : '#15132b';
+    };
+    const apply = (hex: string) => {
+      demo.style.setProperty('--brand', hex);
+      demo.style.setProperty('--brand-ink', inkOn(hex));
+    };
+
+    swatches.forEach((b) =>
+      b.addEventListener('click', () => {
+        apply(b.dataset.colour!);
+        swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === b)));
+        ownLabel.classList.remove('is-on');
+      }),
+    );
+
+    let tell = 0;
+    own.addEventListener('input', () => {
+      apply(own.value);
+      swatches.forEach((s) => s.setAttribute('aria-pressed', 'false'));
+      ownLabel.classList.add('is-on');
+      clearTimeout(tell);
+      tell = window.setTimeout(() => document.dispatchEvent(new CustomEvent('vela:brand', { detail: { colour: own.value, name: 'Your own colour' } })), 500);
+    });
+  }
+</script>
