@@ -3,6 +3,7 @@
  * Real presenters from free Pexels stock footage (Pexels licence: free to use, no attribution required).
  * Source video ids: onboarding 7643607, compliance 6100901, product 7644020, operations 7643854, customers 8048443.
  * Files live in public/avatars/{id}.mp4 (10 s seamless loop, 600x800, muted) with a first-frame poster {id}.webp.
+ * public/avatars/hero/ holds wider cuts of the same clips (720x960) for the hero.
  */
 export interface Presenter {
   id: string;

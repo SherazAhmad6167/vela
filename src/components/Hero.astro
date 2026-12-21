@@ -1,13 +1,14 @@
 ---
-import AvatarCarousel from './AvatarCarousel.astro';
+// Cinematic hero: one presenter fills the right-hand side (the whole width on phones) and melts into the
+// dark page. The video crops to whatever space there is, so the hero always fits the screen.
+import { presenters } from '../data/avatars';
+const first = presenters[0];
 ---
 
-<section class="relative isolate overflow-hidden bg-ink-950 text-white" data-hero>
-  <!-- Backdrop -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    <div class="hero-sky absolute inset-0"></div>
-    <!-- The Vela sails, large and faint, fading as they reach the stage. Static: painted once. -->
-    <div class="hero-mark-wrap absolute inset-x-0 flex justify-center">
+<section class="hero relative isolate overflow-hidden bg-ink-950 text-white" data-hero>
+  <!-- The Vela sails, large and faint. Static: painted once. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-[5]">
+    <div class="hero-mark-wrap">
       <svg class="hero-mark" viewBox="0 0 304 292">
         <defs>
           <linearGradient id="hm-a" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="60" y2="292">
@@ -25,35 +26,269 @@ import AvatarCarousel from './AvatarCarousel.astro';
         <path d="M6 80 C2 72 8 66 16 68 C70 82 120 140 140 220 C146 245 148 266 146 282 C145 290 138 292 134 285 C100 230 50 150 6 80 Z" fill="url(#hm-a)" />
         <path d="M156 280 C158 200 190 90 286 6 C293 0 300 3 299 12 C292 110 250 220 166 288 C160 293 155 288 156 280 Z" fill="url(#hm-b)" mask="url(#hm-m)" />
       </svg>
+
     </div>
-    <div class="hero-vignette absolute inset-0"></div>
-    <!-- Film grain keeps the gradients free of banding; it sits behind the content, never over the videos -->
-    <div class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>
   </div>
 
-  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 pt-32 pb-20 sm:px-8 lg:pt-[8rem] lg:pb-24">
-    <div class="mx-auto max-w-[calc(940*var(--px))] text-center lg:max-w-[68rem]">
-      <h1 class="display animate-fade-up text-[2.55rem] sm:text-6xl lg:text-[4.5rem]">
-        Your knowledge. <span class="select-box">Your brand.</span>
-        <br class="hidden sm:block" />
-        Training built to perform.
+  <!-- The presenter -->
+  <div class="scene" aria-hidden="true" data-scene>
+    {
+      presenters.map((a, i) => (
+        <video
+          class:list={['scene-clip', { 'is-on': i === 0 }]}
+          muted
+          playsinline
+          preload={i === 0 ? 'auto' : 'none'}
+          poster={`/avatars/hero/${a.id}.webp`}
+          src={`/avatars/hero/${a.id}.mp4`}
+          width="720"
+          height="960"
+          data-clip
+        />
+      ))
+    }
+    <div class="scene-light"></div>
+  </div>
+
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1 class="display hero-h">
+        <span class="block">Your knowledge.</span>
+        <span class="block"><span class="select-box">Your brand.</span></span>
+        <span class="block">Training built to perform.</span>
       </h1>
-      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 lg:mt-5 max-w-[calc(620*var(--px))] animate-fade-up text-[length:calc(16*var(--px))] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[length:calc(17*var(--px))]">
+      <p class="hero-p">
         Turn the knowledge already inside your business into engaging, avatar-led training that helps people learn, perform
         and grow.
       </p>
+      <div class="hero-act" data-perch="hero" data-perch-at="1 1 116 6">
+        <a href="#contact" class="btn-sail hero-btn">
+          Book a demo
+          <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+        <a href="#how-it-works" class="hero-btn hero-btn-line">See how it works</a>
+      </div>
     </div>
 
-    <AvatarCarousel />
+    <div class="now">
+      <div class="now-text">
+        <p class="now-k"><i aria-hidden="true"></i><span class="now-title">Preview: <span data-title>{first.title}</span></span></p>
+        <p class="now-line" data-line>{first.line}</p>
+      </div>
+      <button type="button" class="now-pause" aria-label="Pause presenters" aria-pressed="false" data-pause>
+        <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
+        <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" /></svg>
+      </button>
+    </div>
+
+    <ul class="reel" aria-label="Choose a lesson preview" data-perch="hero-stage" data-perch-at="0.93 0 0 2">
+      {
+        presenters.map((a, i) => (
+          <li>
+            <button type="button" class="reel-btn" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${a.topic}: ${a.title}`} data-lesson data-title={a.title} data-line={a.line}>
+              <img src={`/avatars/${a.id}.webp`} alt="" width="48" height="48" decoding="async" />
+              <span class="reel-text">{a.topic}</span>
+              <span class="reel-bar" aria-hidden="true"><i></i></span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  /* ---------- Vela sails behind the headline ---------- */
-  .hero-mark-wrap { top: calc(92 * var(--px)); }
-  .hero-mark { width: min(760 * var(--px), 68vw); flex-shrink: 0; opacity: 0.14; }
-  @media (max-width: 639px) {
-    .hero-mark-wrap { top: 128px; }
-    .hero-mark { width: 104vw; opacity: 0.12; }
+  .hero { --ink: 5 5 10; background: rgb(var(--ink)); }
+
+  /* Sails: faint, behind the headline */
+  .hero-mark-wrap { position: absolute; top: 12%; left: 50%; width: 34rem; translate: -100% 0; opacity: 0.13; }
+  .hero-mark { width: 100%; }
+  @media (max-width: 1023px) { .hero-mark-wrap { display: none; } }
+
+  /* ---------- Content: one column, always at least one screen tall, never taller than it needs to be ---------- */
+  .hero-in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(43rem, min(100svh, 60rem));
+    max-width: calc(1180 * var(--px));
+    margin: 0 auto;
+    padding: 6rem 1.25rem 5.25rem;
   }
+  .hero-h { font-size: clamp(2.05rem, 10vw, 3.6rem); line-height: 1.06; }
+  .hero-h .select-box { margin-left: 0; }
+  .hero-p { max-width: 34rem; margin-top: 1rem; font-size: calc(16 * var(--px)); line-height: 1.55; color: rgb(255 255 255 / 0.74); }
+  .hero-act { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+  .hero-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.1rem; border-radius: 999px; font-size: calc(14.5 * var(--px)); font-weight: 500; white-space: nowrap; }
+  .hero-btn-line { border: 1px solid rgb(255 255 255 / 0.28); background: rgb(12 11 24 / 0.55); transition: border-color 0.25s, background-color 0.25s; }
+  .hero-btn-line:hover { border-color: rgb(255 255 255 / 0.55); background: rgb(40 36 72 / 0.7); }
+  @media (max-width: 639px) { .hero-act { display: grid; grid-template-columns: 1fr 1fr; } .hero-btn { padding: 0 0.6rem; } }
+  @media (max-width: 349px) { .hero-btn { font-size: 13px; gap: 0.35rem; padding: 0 0.4rem; } }
+
+  /* ---------- Presenter ---------- */
+  .scene { position: absolute; inset: 0 0 auto; z-index: -10; height: min(66%, 44rem); overflow: hidden; pointer-events: none; }
+  .scene-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; opacity: 0; transition: opacity 0.8s ease; }
+  .scene-clip.is-on { opacity: 1; }
+  /* Painted gradients instead of a mask: cheap, even while the video plays */
+  .scene-light {
+    position: absolute;
+    inset: -1px;
+    background:
+      linear-gradient(0deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0.86) 20%, rgb(var(--ink) / 0) 58%),
+      linear-gradient(180deg, rgb(var(--ink) / 0.6), rgb(var(--ink) / 0) 24%),
+      linear-gradient(200deg, rgb(91 63 224 / 0.26), rgb(var(--ink) / 0.16) 60%);
+  }
+
+  /* ---------- What is playing ---------- */
+  .now { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.4rem; }
+  .now-text { min-width: 0; }
+  .now-k { display: flex; align-items: center; gap: 0.45rem; font-size: max(11px, 12.5 * var(--px)); font-weight: 500; color: #cfc8ff; }
+  .now-k i { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #fb7185; }
+  .now-line { margin-top: 0.2rem; font-size: calc(14 * var(--px)); line-height: 1.45; color: rgb(255 255 255 / 0.86); }
+  .now-pause { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.22); background: rgb(12 11 24 / 0.6); transition: border-color 0.25s; }
+  .now-pause:hover { border-color: rgb(255 255 255 / 0.55); }
+  .now-pause svg { width: 16px; height: 16px; }
+  .now-pause .i-play, .now-pause[aria-pressed="true"] .i-pause { display: none; }
+  .now-pause[aria-pressed="true"] .i-play { display: block; }
+
+  /* ---------- Lessons: a row of progress bars on phones, a full strip on laptops ---------- */
+  .reel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+  .reel-btn { position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; text-align: left; }
+  .reel-btn img, .reel-text { display: none; }
+  .reel-bar { flex: 1; height: 4px; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / 0.22); }
+  .reel-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8c7bff, #4fe3f0); transform: scaleX(var(--t, 0)); transform-origin: left; }
+
+  /* ---------- Laptops and up: copy left, presenter right ---------- */
+  @media (min-width: 1024px) {
+    .hero-in { min-height: clamp(38rem, 100svh, 66rem); padding: 7rem 0 1.75rem; width: calc(100% - 4rem); }
+    .hero-copy { margin-block: auto; }
+    .hero-h { font-size: 4.4rem; line-height: 1.05; }
+    .hero-p { max-width: 33rem; margin-top: 1.4rem; font-size: calc(17 * var(--px)); line-height: 1.6; }
+    .hero-act { width: max-content; margin-top: 1.9rem; }
+    .hero-btn { min-height: 3.35rem; padding: 0 1.6rem; }
+
+    .scene { inset: 0 max(0px, 50% - 64rem) 0 auto; width: min(51%, 66rem); height: auto; }
+    .scene-clip { top: 2.5rem; height: calc(100% - 2.5rem); object-position: 50% 6%; }
+    /* This presenter sits closer to the camera */
+    .scene-clip:nth-of-type(5) { object-position: 50% 32%; }
+    .scene-light {
+      background:
+        linear-gradient(90deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0.9) 14%, rgb(var(--ink) / 0.45) 32%, rgb(var(--ink) / 0) 56%),
+        linear-gradient(0deg, rgb(var(--ink)) 3%, rgb(var(--ink) / 0.82) 20%, rgb(var(--ink) / 0) 48%),
+        linear-gradient(180deg, rgb(var(--ink)) 2.4rem, rgb(var(--ink) / 0.5) 5.5rem, rgb(var(--ink) / 0) 12rem),
+        linear-gradient(200deg, rgb(91 63 224 / 0.28), rgb(var(--ink) / 0.14) 60%);
+    }
+
+    .now { position: absolute; right: 0; bottom: 8.4rem; width: 27rem; margin: 0; padding: 0.75rem 0.8rem 0.75rem 1.1rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 1.2rem; background: rgb(14 12 28 / 0.78); }
+    .now-pause { width: 2.8rem; height: 2.8rem; min-width: 32px; min-height: 32px; }
+
+    .reel { gap: 0.6rem; margin: 0; padding: 0.55rem; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 1.5rem; background: rgb(18 16 34 / 0.82); }
+    .reel-btn { gap: 0.75rem; min-height: 0; padding: 0.6rem 0.7rem 0.95rem; border-radius: 1.05rem; transition: background-color 0.3s; }
+    .reel-btn:hover { background: rgb(255 255 255 / 0.05); }
+    .reel-btn[aria-pressed="true"] { background: rgb(124 97 255 / 0.2); }
+    .reel-btn img { display: block; flex: none; width: 3rem; height: 3rem; border-radius: 0.8rem; object-fit: cover; object-position: 50% 15%; }
+    .reel-text { display: block; min-width: 0; font-size: max(11px, 13.5 * var(--px)); font-weight: 500; line-height: 1.25; }
+    .reel-bar { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.4rem; height: 3px; background: transparent; }
+    .reel-btn[aria-pressed="true"] .reel-bar { background: rgb(255 255 255 / 0.16); }
+  }
+  /* Very wide monitors: the far edge fades too */
+  @media (min-width: 2050px) {
+    .scene-light::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 22%; background: linear-gradient(270deg, rgb(var(--ink)), rgb(var(--ink) / 0)); }
+  }
+  /* Phones held sideways: copy left, presenter right */
+  @media (max-width: 1023px) and (max-height: 520px) and (orientation: landscape) {
+    .hero-in { min-height: 100svh; padding: 5.4rem 1.5rem 0.4rem; }
+    .hero-h { font-size: 1.9rem; }
+    :global(.vee-layer) { display: none; }
+    .hero-p { max-width: 24rem; margin-top: 0.6rem; font-size: 14px; line-height: 1.45; }
+    .hero-act { width: max-content; margin-top: 0.8rem; }
+    .hero-btn { min-height: 44px; }
+    .now { position: absolute; right: 1.5rem; bottom: 3.4rem; width: 17rem; margin: 0; }
+    .scene { inset: 0 0 0 auto; width: 58%; height: auto; }
+    .scene-light {
+      background:
+        linear-gradient(90deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0.8) 18%, rgb(var(--ink) / 0) 60%),
+        linear-gradient(0deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0) 55%);
+    }
+  }
+
+  /* Opening: the copy slides up; it is readable from the first frame */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * { animation: hero-lift 0.8s var(--ease-out-expo) both; }
+    .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+    .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+    .now-text.is-new { animation: hero-lift 0.5s var(--ease-out-expo); }
+  }
+  @keyframes hero-lift { from { translate: 0 14px; } }
 </style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clips = Array.from(hero.querySelectorAll<HTMLVideoElement>('[data-clip]'));
+    const lessons = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-lesson]'));
+    const title = hero.querySelector<HTMLElement>('.now [data-title]')!;
+    const line = hero.querySelector<HTMLElement>('.now [data-line]')!;
+    const nowText = hero.querySelector<HTMLElement>('.now-text')!;
+    const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+    let on = 0;
+    let visible = true;
+    let paused = reduce;
+
+    const sync = () => clips.forEach((v, i) => {
+      if (i === on && visible && !paused) v.play().catch(() => {});
+      else v.pause();
+    });
+    const label = () => {
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.setAttribute('aria-label', paused ? 'Play presenters' : 'Pause presenters');
+    };
+
+    function show(i: number) {
+      if (i === on) return;
+      on = i;
+      const v = clips[i];
+      v.preload = 'auto';
+      if (v.readyState > 0) v.currentTime = 0;
+      clips.forEach((c, k) => c.classList.toggle('is-on', k === i));
+      lessons.forEach((b, k) => {
+        b.setAttribute('aria-pressed', String(k === i));
+        b.style.setProperty('--t', '0');
+      });
+      title.textContent = lessons[i].dataset.title!;
+      line.textContent = lessons[i].dataset.line!;
+      nowText.classList.remove('is-new');
+      void nowText.offsetWidth;
+      nowText.classList.add('is-new');
+      sync();
+    }
+
+    clips.forEach((v, i) => {
+      v.addEventListener('timeupdate', () => {
+        if (i !== on || !v.duration) return;
+        const t = v.currentTime / v.duration;
+        lessons[i].style.setProperty('--t', t.toFixed(3));
+        // Have the next presenter ready before the change
+        if (t > 0.5) clips[(i + 1) % clips.length].preload = 'auto';
+      });
+      v.addEventListener('ended', () => { if (i === on) show((i + 1) % clips.length); });
+    });
+    lessons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    pause.addEventListener('click', () => { paused = !paused; label(); sync(); });
+
+    // Swipe between presenters on touch screens
+    let x0 = 0;
+    let y0 = 0;
+    hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show((on + (dx < 0 ? 1 : clips.length - 1)) % clips.length);
+    }, { passive: true });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.1 }).observe(hero);
+    label();
+  }
+</script>
