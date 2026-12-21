@@ -82,10 +82,12 @@ const links = [
       shell.classList.toggle('is-scrolled', y > 24);
       progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       progress.style.opacity = y > 24 ? '1' : '0';
+      spy();
       ticking = false;
     });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   // Gliding highlight: follows the hovered link, rests on the current section's link
@@ -99,37 +101,31 @@ const links = [
       pill.style.opacity = '0';
       return;
     }
-    pill.style.width = `${el.offsetWidth - 32}px`;
-    pill.style.transform = `translateX(${el.offsetLeft + 16}px)`;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft);
+    pill.style.width = `${el.offsetWidth - pad * 2}px`;
+    pill.style.transform = `translateX(${el.offsetLeft + pad}px)`;
     pill.style.opacity = '1';
   };
   links.forEach((a) => a.addEventListener('pointerenter', () => moveTo(a)));
   nav.addEventListener('pointerleave', () => moveTo(current));
 
-  // Scroll spy
-  const sections = links
-    .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
-    .filter((s): s is HTMLElement => !!s);
-  const spy = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        current = links.find((a) => a.getAttribute('href') === `#${e.target.id}`) ?? null;
-        links.forEach((a) => a.setAttribute('aria-current', String(a === current)));
-        if (!nav.matches(':hover')) moveTo(current);
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((s) => spy.observe(s));
-  // Back at the hero: no section is current
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) {
-      current = null;
-      links.forEach((a) => a.setAttribute('aria-current', 'false'));
-      if (!nav.matches(':hover')) moveTo(null);
-    }
-  }, { rootMargin: '0px 0px -60% 0px' }).observe(document.querySelector('[data-hero]')!);
+  const settle = () => moveTo(links.find((a) => a.matches(':hover')) ?? current);
+  // Browser zoom, window resizing and late fonts all change the link widths
+  const resized = new ResizeObserver(settle);
+  links.forEach((a) => resized.observe(a));
+
+  // Scroll spy: the last section whose top has passed the middle of the screen; none while in the hero
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!));
+  function spy() {
+    let next: HTMLAnchorElement | null = null;
+    sections.forEach((s, i) => {
+      if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.48) next = links[i];
+    });
+    if (next === current) return;
+    current = next;
+    links.forEach((a) => a.setAttribute('aria-current', String(a === current)));
+    settle();
+  }
 
   // Mobile menu
   const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;

@@ -197,6 +197,10 @@ const first = presenters[0];
   @media (min-width: 1024px) and (max-width: 1500px), (min-width: 1024px) and (max-height: 700px) {
     .hero-h { font-size: 3.6rem; line-height: 1.08; }
   }
+  /* The smallest laptops, and larger ones zoomed in to about 150% */
+  @media (min-width: 1024px) and (max-width: 1200px), (min-width: 1024px) and (max-height: 560px) {
+    .hero-h { font-size: 3.1rem; line-height: 1.1; }
+  }
   /* Very wide monitors: the far edge fades too */
   @media (min-width: 2050px) {
     .scene-light::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 22%; background: linear-gradient(270deg, rgb(var(--ink)), rgb(var(--ink) / 0)); }
