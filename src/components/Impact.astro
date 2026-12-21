@@ -20,29 +20,29 @@ const rows = [
     </div>
   </div>
 
-  <div class="relative mx-auto grid max-w-[1280px] gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+  <div class="relative mx-auto grid max-w-[calc(1280*var(--px))] gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
     <div data-reveal>
       <span class="grid size-12 place-items-center rounded-full bg-sail-indigo text-white shadow-[0_10px_30px_-8px_rgb(91_63_224/0.7)]">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>
       </span>
       <h2 class="title mt-6 text-[2.1rem] sm:text-5xl">What could Vela mean for your business?</h2>
-      <p class="mt-6 max-w-[460px] text-[16px] leading-relaxed text-slate-ink sm:text-[17px]">
+      <p class="mt-6 max-w-[calc(460*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink sm:text-[length:calc(17*var(--px))]">
         Traditional training struggles to keep pace with modern organisations. Vela makes your existing knowledge easier to
         turn into training, deliver consistently and measure.
       </p>
 
       <!-- Stacked cards, after the template's highlight panel -->
-      <div class="relative mt-12 h-[230px] max-w-[420px]">
+      <div class="relative mt-12 h-[230px] max-w-[calc(420*var(--px))]">
         <div class="absolute inset-x-6 top-4 bottom-0 rotate-[-4deg] rounded-[28px] bg-ink-950"></div>
         <div class="absolute inset-0 rotate-[2deg] rounded-[28px] bg-linear-to-br from-[#7259f6] to-sail-indigo p-7 text-white shadow-[0_30px_60px_-20px_rgb(91_63_224/0.7)]">
-          <p class="title text-[28px] leading-tight sm:text-[32px]">Less time creating training.</p>
-          <p class="title mt-1 text-[28px] leading-tight text-white/80 sm:text-[32px]">More time developing people.</p>
+          <p class="title text-[length:calc(28*var(--px))] leading-tight sm:text-[length:calc(32*var(--px))]">Less time creating training.</p>
+          <p class="title mt-1 text-[length:calc(28*var(--px))] leading-tight text-white/80 sm:text-[length:calc(32*var(--px))]">More time developing people.</p>
         </div>
       </div>
     </div>
 
     <div class="card-light overflow-hidden rounded-[28px]" data-reveal style="--d:120ms" data-perch="impact" data-perch-at="0.86 0 0 4">
-      <div class="hidden grid-cols-2 gap-4 border-b border-mist-200 bg-mist-50 px-6 py-4 text-[12px] font-medium tracking-wider text-slate-ink uppercase sm:grid">
+      <div class="hidden grid-cols-2 gap-4 border-b border-mist-200 bg-mist-50 px-6 py-4 text-[length:max(11px,12*var(--px))] font-medium tracking-wider text-slate-ink uppercase sm:grid">
         <span>Business challenge</span>
         <span>How Vela helps</span>
       </div>
@@ -50,8 +50,8 @@ const rows = [
         {
           rows.map(([challenge, help]) => (
             <li class="group grid gap-2 border-b border-mist-200 px-5 py-4 transition-colors last:border-0 hover:bg-mist-50 sm:grid-cols-2 sm:gap-4 sm:px-6 sm:py-5">
-              <span class="text-[12.5px] font-medium tracking-wide text-slate-ink uppercase sm:text-[15px] sm:font-normal sm:tracking-normal sm:normal-case">{challenge}</span>
-              <span class="flex gap-2.5 text-[15px] font-medium">
+              <span class="text-[length:max(11px,12.5*var(--px))] font-medium tracking-wide text-slate-ink uppercase sm:text-[length:calc(15*var(--px))] sm:font-normal sm:tracking-normal sm:normal-case">{challenge}</span>
+              <span class="flex gap-2.5 text-[length:calc(15*var(--px))] font-medium">
                 <svg class="mt-1 size-4 shrink-0 text-sail-indigo transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
                 {help}
               </span>

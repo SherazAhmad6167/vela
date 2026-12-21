@@ -15,14 +15,14 @@ const board = [
 ---
 
 <section class="bg-mist-50 pb-24 text-ink-900 sm:pb-32">
-  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+  <div class="mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
-      <div class="max-w-[640px]">
+      <div class="max-w-[calc(640*var(--px))]">
         <h2 class="title text-[2.1rem] sm:text-5xl">
           From documents to <span class="select-box select-box-light">dynamic learning</span>
         </h2>
       </div>
-      <p class="max-w-[420px] text-[16px] leading-relaxed text-slate-ink">
+      <p class="max-w-[calc(420*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink">
         Everything you need for a modern training experience, in one platform built around your own content.
       </p>
     </div>
@@ -45,12 +45,12 @@ const board = [
             <svg class="ml-0.5 size-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z" /></svg>
           </span>
           <div class="min-w-0">
-            <p class="truncate text-[13.5px] font-medium">Module 2 · Data protection basics</p>
+            <p class="truncate text-[length:max(11px,13.5*var(--px))] font-medium">Module 2 · Data protection basics</p>
             <div class="wave mt-1.5 h-4 text-sail-cyan/80">{Array.from({ length: 30 }, (_, i) => <span style={`height:${30 + ((i * 29) % 70)}%`} />)}</div>
           </div>
         </div>
-        <h3 class="title relative mt-auto pt-10 text-[24px]">Avatar-led training</h3>
-        <p class="relative mt-2 max-w-[340px] text-[15px] leading-relaxed text-white/60">
+        <h3 class="title relative mt-auto pt-10 text-[length:calc(24*var(--px))]">Avatar-led training</h3>
+        <p class="relative mt-2 max-w-[calc(340*var(--px))] text-[length:calc(15*var(--px))] leading-relaxed text-white/60">
           Bring content to life with engaging, presenter-style lessons, delivered by AI avatars in your brand.
         </p>
       </article>
@@ -58,9 +58,9 @@ const board = [
       <!-- Quizzes -->
       <article class="card-light flex flex-col rounded-[28px] p-6" data-reveal style="--d:80ms" data-perch="features" data-perch-at="0.5 0 0 4">
         <div class="rounded-2xl border border-mist-200 bg-mist-50 p-4">
-          <p class="text-[12px] text-slate-ink">Question 3 of 5</p>
-          <p class="mt-1 text-[14.5px] font-medium">Who should you tell first about a data breach?</p>
-          <div class="mt-3 space-y-2 text-[13.5px]">
+          <p class="text-[length:max(11px,12*var(--px))] text-slate-ink">Question 3 of 5</p>
+          <p class="mt-1 text-[length:calc(14.5*var(--px))] font-medium">Who should you tell first about a data breach?</p>
+          <div class="mt-3 space-y-2 text-[length:max(11px,13.5*var(--px))]">
             <div class="rounded-xl border border-mist-200 bg-white px-3 py-2 text-slate-ink">Your team</div>
             <div class="flex items-center justify-between rounded-xl border border-sail-indigo/40 bg-sail-indigo/[0.06] px-3 py-2 text-sail-indigo">
               The data protection officer
@@ -68,24 +68,24 @@ const board = [
             </div>
           </div>
         </div>
-        <h3 class="title mt-6 text-[20px]">Interactive quizzes</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-ink">Quizzes, assessments and challenges that reinforce knowledge.</p>
+        <h3 class="title mt-6 text-[length:calc(20*var(--px))]">Interactive quizzes</h3>
+        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">Quizzes, assessments and challenges that reinforce knowledge.</p>
       </article>
 
       <!-- Assistant -->
       <article class="card-light flex flex-col rounded-[28px] p-6" data-reveal style="--d:160ms">
-        <div class="space-y-2.5 rounded-2xl border border-mist-200 bg-mist-50 p-4 text-[13.5px]">
+        <div class="space-y-2.5 rounded-2xl border border-mist-200 bg-mist-50 p-4 text-[length:max(11px,13.5*var(--px))]">
           <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-ink-950 px-3.5 py-2 text-white">How long do I have to submit expenses?</p>
           <div class="w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2 shadow-sm">
             Within 30 days of purchase, with receipts attached.
-            <span class="mt-1.5 flex items-center gap-1 text-[12.5px] text-sail-indigo">
+            <span class="mt-1.5 flex items-center gap-1 text-[length:max(11px,12.5*var(--px))] text-sail-indigo">
               <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7zM14 3v5h5" /></svg>
               Expenses Policy, section 3
             </span>
           </div>
         </div>
-        <h3 class="title mt-6 text-[20px]">AI learning assistant</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-ink">Learners ask questions and explore answers from your training content.</p>
+        <h3 class="title mt-6 text-[length:calc(20*var(--px))]">AI learning assistant</h3>
+        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">Learners ask questions and explore answers from your training content.</p>
       </article>
 
       <!-- Reporting -->
@@ -93,19 +93,19 @@ const board = [
         <div class="flex items-end gap-4 rounded-2xl border border-mist-200 bg-mist-50 p-4">
           <div class="relative grid size-20 shrink-0 place-items-center">
             <svg class="absolute inset-0 -rotate-90" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#e6e4f2" stroke-width="4" /><circle cx="18" cy="18" r="15.5" fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="23" /><defs><linearGradient id="rg"><stop stop-color="#8c7bff" /><stop offset="1" stop-color="#2ee6f0" /></linearGradient></defs></svg>
-            <span class="text-[15px] font-semibold">76%</span>
+            <span class="text-[length:calc(15*var(--px))] font-semibold">76%</span>
           </div>
           <div class="flex h-20 flex-1 items-end gap-1.5">
             {[40, 62, 48, 80, 66, 92, 74].map((h) => <span class="flex-1 rounded-t-md bg-linear-to-t from-sail-indigo/70 to-sail-violet/50" style={`height:${h}%`} />)}
           </div>
         </div>
-        <h3 class="title mt-6 text-[20px]">Progress and reporting</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-ink">Dashboards for participation, completion and assessment results.</p>
+        <h3 class="title mt-6 text-[length:calc(20*var(--px))]">Progress and reporting</h3>
+        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">Dashboards for participation, completion and assessment results.</p>
       </article>
 
       <!-- Pathways -->
       <article class="card-light flex flex-col rounded-[28px] p-6" data-reveal style="--d:160ms">
-        <ol class="space-y-2 rounded-2xl border border-mist-200 bg-mist-50 p-4 text-[13.5px]">
+        <ol class="space-y-2 rounded-2xl border border-mist-200 bg-mist-50 p-4 text-[length:max(11px,13.5*var(--px))]">
           {pathway.map((p) => (
             <li class="flex items-center gap-3">
               <span class:list={['grid size-5 shrink-0 place-items-center rounded-full border', p.state === 'done' && 'border-sail-indigo bg-sail-indigo text-white', p.state === 'now' && 'border-sail-indigo', p.state === 'next' && 'border-mist-200']}>
@@ -116,26 +116,26 @@ const board = [
             </li>
           ))}
         </ol>
-        <h3 class="title mt-6 text-[20px]">Learning pathways</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-ink">Structured modules that take people from day one to confident.</p>
+        <h3 class="title mt-6 text-[length:calc(20*var(--px))]">Learning pathways</h3>
+        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">Structured modules that take people from day one to confident.</p>
       </article>
 
       <!-- Leaderboard -->
       <article class="card-light flex flex-col gap-6 rounded-[28px] p-6 md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center" data-reveal>
         <div class="lg:w-[300px] lg:shrink-0">
-          <h3 class="title text-[20px]">Challenges and leaderboards</h3>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-slate-ink">Gamified challenges that encourage participation across teams.</p>
+          <h3 class="title text-[length:calc(20*var(--px))]">Challenges and leaderboards</h3>
+          <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">Gamified challenges that encourage participation across teams.</p>
         </div>
         <div class="grid flex-1 gap-3 sm:grid-cols-3">
           {board.map((b, i) => (
             <div class="flex items-center gap-3 rounded-2xl border border-mist-200 bg-mist-50 px-4 py-3">
-              <span class="text-[13px] font-semibold text-slate-ink">#{i + 1}</span>
-              <span class="grid size-9 place-items-center rounded-full bg-linear-to-br from-sail-indigo to-[#2f5fd6] text-[12px] font-semibold text-white">{b.who}</span>
+              <span class="text-[length:max(11px,13*var(--px))] font-semibold text-slate-ink">#{i + 1}</span>
+              <span class="grid size-9 place-items-center rounded-full bg-linear-to-br from-sail-indigo to-[#2f5fd6] text-[length:max(11px,12*var(--px))] font-semibold text-white">{b.who}</span>
               <span class="min-w-0">
-                <span class="block truncate text-[14px] font-medium">{b.name}</span>
-                <span class="block text-[12px] text-slate-ink">{b.team}</span>
+                <span class="block truncate text-[length:calc(14*var(--px))] font-medium">{b.name}</span>
+                <span class="block text-[length:max(11px,12*var(--px))] text-slate-ink">{b.team}</span>
               </span>
-              <span class="ml-auto text-[13px] font-semibold text-sail-indigo">{b.pts}</span>
+              <span class="ml-auto text-[length:max(11px,13*var(--px))] font-semibold text-sail-indigo">{b.pts}</span>
             </div>
           ))}
         </div>

@@ -23,7 +23,7 @@ import { presenters } from '../data/avatars';
       data-reveal
       style="--d:500ms"
     >
-      <div class="flex items-center gap-2 text-[13px] font-medium text-white/90">
+      <div class="flex items-center gap-2 text-[length:max(11px,13*var(--px))] font-medium text-white/90">
         <span class="grid size-6 place-items-center rounded-full bg-sail-violet/90">
           <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
         </span>
@@ -41,13 +41,13 @@ import { presenters } from '../data/avatars';
       data-reveal
       style="--d:650ms"
     >
-      <div class="flex items-center gap-2 text-[13px] font-medium text-white/90">
+      <div class="flex items-center gap-2 text-[length:max(11px,13*var(--px))] font-medium text-white/90">
         <span class="grid size-6 place-items-center rounded-full bg-sail-violet/90">
           <svg class="size-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" /></svg>
         </span>
         AI learning assistant
       </div>
-      <p class="mt-2 text-[12.5px] leading-relaxed text-white/55">
+      <p class="mt-2 text-[length:max(11px,12.5*var(--px))] leading-relaxed text-white/55">
         Learners ask questions and get answers drawn from your own training content.
       </p>
     </div>
@@ -82,7 +82,7 @@ import { presenters } from '../data/avatars';
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${presenters.length}: ${a.title}, ${a.topic}`}
         >
-          <div class="avatar-media">
+          <div class="avatar-media @container">
             <video
               muted
               playsinline
@@ -94,19 +94,19 @@ import { presenters } from '../data/avatars';
               aria-hidden="true"
               src={`/avatars/${a.id}.mp4`}
             />
-            <div class="absolute top-3 left-3 z-10 flex h-[22px] items-center gap-1.5 rounded-full bg-black/60 px-2 text-[11px] text-white/90 sm:px-2.5">
+            <div class="absolute top-3 left-3 z-10 flex h-[22px] items-center gap-1.5 rounded-full bg-black/60 px-2 text-[length:max(11px,11*var(--px))] text-white/90 sm:px-2.5">
               <span class="relative flex size-1.5">
                 <span class="absolute inset-0 animate-ping rounded-full bg-rose-400 opacity-70" />
                 <span class="relative size-1.5 rounded-full bg-rose-400" />
               </span>
-              <span class="hidden sm:inline">Lesson preview</span>
+              <span class="hidden @[270px]:inline">Lesson preview</span>
             </div>
-            <div class="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white/80">
+            <div class="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[length:max(11px,11*var(--px))] text-white/80">
               {a.topic}
             </div>
             <div class="absolute inset-x-4 bottom-9 z-10">
-              <p class="title text-[15px] text-white">{a.title}</p>
-              <p class="mt-1 min-h-[2.7em] text-[12.5px] leading-snug text-white/75" data-caption data-line={a.line} />
+              <p class="title text-[length:calc(15*var(--px))] text-white">{a.title}</p>
+              <p class="mt-1 min-h-[2.7em] text-[length:max(11px,12.5*var(--px))] leading-snug text-white/75" data-caption data-line={a.line} />
             </div>
           </div>
         </article>
@@ -115,7 +115,7 @@ import { presenters } from '../data/avatars';
 
     <a
       href="#contact"
-      class="btn-sail absolute bottom-0 left-1/2 z-30 inline-flex translate-y-1/2 -translate-x-1/2 items-center gap-2 rounded-full px-6 py-3 text-[14px] font-medium whitespace-nowrap text-white"
+      class="btn-sail absolute bottom-0 left-1/2 z-30 inline-flex translate-y-1/2 -translate-x-1/2 items-center gap-2 rounded-full px-6 py-3 text-[length:calc(14*var(--px))] font-medium whitespace-nowrap text-white"
     >
       Book a demo
       <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>

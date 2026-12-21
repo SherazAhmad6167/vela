@@ -11,12 +11,12 @@ const cases = [
 
 <section id="use-cases" class="relative isolate overflow-hidden bg-white py-24 text-ink-900 sm:py-32">
   <div aria-hidden="true" class="wash-light pointer-events-none absolute -z-10 inset-x-0 top-0 h-[720px]"></div>
-  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+  <div class="mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
-      <div class="max-w-[680px]">
+      <div class="max-w-[calc(680*var(--px))]">
         <h2 class="title text-[2.1rem] sm:text-5xl">Built for organisations that want to develop their people</h2>
       </div>
-      <p class="max-w-[400px] text-[16px] leading-relaxed text-slate-ink">
+      <p class="max-w-[calc(400*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink">
         Whether you are a growing business or a large organisation, Vela provides a flexible foundation for modern training.
       </p>
     </div>
@@ -32,9 +32,9 @@ const cases = [
             data-perch={i === 1 ? 'usecases' : undefined}
             data-perch-at={i === 1 ? '0.76 0 0 4' : undefined}
           >
-            <h3 class="title text-[22px]">{c.title}</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-slate-ink">{c.text}</p>
-            <span class="mt-8 flex items-center gap-2 text-[14px] font-medium text-sail-indigo">
+            <h3 class="title text-[length:calc(22*var(--px))]">{c.title}</h3>
+            <p class="mt-3 text-[length:calc(15*var(--px))] leading-relaxed text-slate-ink">{c.text}</p>
+            <span class="mt-8 flex items-center gap-2 text-[length:calc(14*var(--px))] font-medium text-sail-indigo">
               Book a demo
               <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </span>

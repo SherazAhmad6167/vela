@@ -30,14 +30,14 @@ const steps = [
 
 <section id="how-it-works" class="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32" data-steps>
   <div aria-hidden="true" class="aurora-top absolute inset-x-0 top-0 h-[380px]"></div>
-  <div aria-hidden="true" class="absolute inset-x-0 top-0 mx-auto h-px max-w-[900px] bg-linear-to-r from-transparent via-[#cfc7ff] to-transparent opacity-70"></div>
+  <div aria-hidden="true" class="absolute inset-x-0 top-0 mx-auto h-px max-w-[calc(900*var(--px))] bg-linear-to-r from-transparent via-[#cfc7ff] to-transparent opacity-70"></div>
 
-  <div class="relative mx-auto max-w-[1280px] px-5 sm:px-8">
-    <div class="mx-auto max-w-[760px] text-center" data-reveal>
+  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
+    <div class="mx-auto max-w-[calc(760*var(--px))] text-center" data-reveal>
       <h2 class="title text-[2.1rem] sm:text-5xl lg:text-[3.4rem]">
         From business knowledge to <span class="select-box">better learning</span>
       </h2>
-      <p class="mx-auto mt-6 max-w-[600px] text-[16px] leading-relaxed text-white/60 sm:text-[17px]">
+      <p class="mx-auto mt-6 max-w-[calc(600*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-white/60 sm:text-[length:calc(17*var(--px))]">
         A smarter way to create, deliver and manage training, in five steps.
       </p>
     </div>
@@ -54,9 +54,9 @@ const steps = [
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon} /></svg>
               </div>
               <div class="glass mt-5 h-[calc(100%-4.25rem)] rounded-3xl p-5">
-                <p class="text-[12px] font-medium tracking-wider text-sail-violet">STEP {i + 1}</p>
-                <h3 class="title mt-2 text-[18px]">{s.title}</h3>
-                <p class="mt-2 text-[14px] leading-relaxed text-white/60">{s.text}</p>
+                <p class="text-[length:max(11px,12*var(--px))] font-medium tracking-wider text-sail-violet">STEP {i + 1}</p>
+                <h3 class="title mt-2 text-[length:calc(18*var(--px))]">{s.title}</h3>
+                <p class="mt-2 text-[length:calc(14*var(--px))] leading-relaxed text-white/60">{s.text}</p>
               </div>
             </li>
           ))

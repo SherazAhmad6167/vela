@@ -47,11 +47,11 @@ const options = [
         ))
       }
     </div>
-    <p class="mt-6 text-center text-[14px] text-[var(--ink-3)]">Deployment options, integrations and technical requirements are confirmed during discovery.</p>
+    <p class="mt-6 text-center text-[length:calc(14*var(--px))] text-[var(--ink-3)]">Deployment options, integrations and technical requirements are confirmed during discovery.</p>
 
     <div class="why mx-auto mt-12 lg:mt-16 grid max-w-[64rem] gap-8 lg:grid-cols-12 lg:items-center" data-reveal data-perch="why" data-perch-at="0.93 0 0 2">
       <h3 class="why-h lg:col-span-6">Technology should make things simpler, not more complicated.</h3>
-      <div class="space-y-4 text-[15.5px] leading-relaxed text-[var(--ink-2)] lg:col-span-6">
+      <div class="space-y-4 text-[length:calc(15.5*var(--px))] leading-relaxed text-[var(--ink-2)] lg:col-span-6">
         <p>
           Vela brings together practical software development, AI capabilities and a clear understanding of how businesses operate, helping you
           get more value from the knowledge you already have.
@@ -69,15 +69,15 @@ const options = [
   .opt { border-radius: 1.6rem; padding: 1px; background: var(--line); box-shadow: var(--shadow); }
   .opt.is-featured { padding: 2px; background: var(--grad); box-shadow: 0 30px 60px -30px rgb(150 60 230 / 0.6); }
   .opt-in { display: flex; flex-direction: column; height: 100%; padding: clamp(1.3rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 1.7rem); border-radius: calc(1.6rem - 2px); background: #fff; }
-  .opt-tag { align-self: flex-start; padding: 0.25rem 0.7rem; border-radius: 999px; background: #f1edff; color: var(--violet-deep); font-size: 12.5px; font-weight: 700; }
+  .opt-tag { align-self: flex-start; padding: 0.25rem 0.7rem; border-radius: 999px; background: #f1edff; color: var(--violet-deep); font-size: max(11px, 12.5 * var(--px)); font-weight: 700; }
   .is-featured .opt-tag { background: var(--grad-solid); color: #fff; }
-  .opt-name { margin-top: 1rem; font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.035em; }
-  .opt-text { margin-top: 0.7rem; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .opt-name { margin-top: 1rem; font-weight: 800; font-size: clamp(26 * var(--px), 2.4vw, 34 * var(--px)); letter-spacing: -0.035em; }
+  .opt-text { margin-top: 0.7rem; font-size: calc(15.5 * var(--px)); line-height: 1.6; color: var(--ink-2); }
   .opt-points { margin: 1.4rem 0 0; padding: 1.2rem 0 0; list-style: none; display: grid; gap: 0.7rem; border-top: 1px solid var(--line); }
-  .opt-points li { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 15px; }
+  .opt-points li { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: calc(15 * var(--px)); }
   .opt-points svg { flex: none; width: 1.35rem; height: 1.35rem; padding: 0.25rem; border-radius: 50%; background: #dff7ee; color: #0d8a63; }
 
   .why { padding: 1.7rem 1.4rem; border-radius: 1.75rem; background: linear-gradient(120deg, #f1edff, #e6f7fe 55%, #fdeef4); }
   @media (min-width: 640px) { .why { padding: 3.2rem 3.2rem; } }
-  .why-h { font-weight: 800; font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+  .why-h { font-weight: 800; font-size: clamp(26 * var(--px), 2.8vw, 38 * var(--px)); letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
 </style>

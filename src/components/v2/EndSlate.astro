@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       <div class="col-span-2 sm:col-span-3 lg:col-span-1">
         <a href="#top" class="inline-flex min-h-[44px] items-center" aria-label="Vela, back to top"><Logo tone="light" class="h-8 w-auto sm:h-9" title="Vela" /></a>
         <p class="foot-tag mt-5">Your knowledge, in <span class="chyron">full sail.</span></p>
-        <p class="mt-3 max-w-[22rem] text-[14.5px] leading-relaxed text-[var(--ink-3)]">
+        <p class="mt-3 max-w-[22rem] text-[length:calc(14.5*var(--px))] leading-relaxed text-[var(--ink-3)]">
           AI-powered training built from the knowledge you already have: avatar-led lessons, quizzes and an AI assistant, in your brand.
         </p>
       </div>
@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
     </div>
-    <div class="mx-auto flex max-w-[82rem] flex-col gap-2 border-t border-[var(--line)] px-5 pt-5 pb-24 text-[13px] text-[var(--ink-3)] sm:flex-row sm:justify-between sm:px-8 sm:pb-20">
+    <div class="mx-auto flex max-w-[82rem] flex-col gap-2 border-t border-[var(--line)] px-5 pt-5 pb-24 text-[length:max(11px,13*var(--px))] text-[var(--ink-3)] sm:flex-row sm:justify-between sm:px-8 sm:pb-20">
       <p>&copy; {year} TechnoVerse. All rights reserved.</p>
       <p>AI-powered training platform</p>
     </div>
@@ -82,16 +82,16 @@ const year = new Date().getFullYear();
   .cta-ring { position: absolute; inset: auto -6rem -10rem auto; width: 26rem; height: 26rem; border-radius: 50%; border: 3.5rem solid rgb(255 255 255 / 0.1); pointer-events: none; }
   .cta-ring::before { content: ""; position: absolute; left: -38rem; top: -12rem; width: 16rem; height: 16rem; border-radius: 50%; border: 2.5rem solid rgb(255 255 255 / 0.08); }
   .cta-h { position: relative; max-width: 50rem; margin: 0 auto; font-weight: 800; font-size: clamp(1.95rem, 1.2rem + 3.2vw, 4rem); letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
-  .cta-p { position: relative; max-width: 36rem; margin: 1.3rem auto 0; font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / 0.9); }
+  .cta-p { position: relative; max-width: 36rem; margin: 1.3rem auto 0; font-size: calc(17 * var(--px)); line-height: 1.6; color: rgb(255 255 255 / 0.9); }
   .cta-primary { background: #fff; color: var(--ink); box-shadow: 0 14px 30px -12px rgb(40 10 90 / 0.5); }
   .cta-primary:hover { translate: 0 -2px; }
   .cta-line { border-color: rgb(255 255 255 / 0.6); color: #fff; }
   .cta-line:hover { background: rgb(255 255 255 / 0.14); translate: 0 -2px; }
 
-  .foot-tag { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
-  .foot-k { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .foot-tag { font-weight: 800; font-size: calc(22 * var(--px)); letter-spacing: -0.03em; }
+  .foot-k { font-size: max(11px, 13 * var(--px)); font-weight: 700; color: var(--ink); }
   .foot-list { margin: 0.9rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.1rem; }
-  .foot-list a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-size: 14.5px; color: var(--ink-3); transition: color 0.2s; }
+  .foot-list a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-size: calc(14.5 * var(--px)); color: var(--ink-3); transition: color 0.2s; }
   .foot-list a:hover { color: var(--violet); }
   @media (min-width: 1024px) { .foot-list a { min-height: 34px; } }
   .foot-list i { width: 0.55rem; height: 0.55rem; border-radius: 50%; }

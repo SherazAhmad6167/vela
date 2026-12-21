@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
-/* Laptops and desktops: the layout scales with the screen (width and height), so a 13-inch laptop
-   sees the same composition as a large monitor instead of everything feeling oversized.
-   Spacing, headings and cards are in rem and follow this; body text is in px and stays as it is.
-   16px from about 1600x900 up, down to 13px on small or short laptop screens. */
+/* Laptops and desktops: the whole page scales with the screen (width and height), so a 13-inch laptop
+   sees the same composition as a 14-inch one or a large monitor instead of everything feeling oversized.
+   Spacing, headings and cards are in rem. Text and content widths are written as N * var(--px), a pixel
+   that shrinks in step with rem below the 14-inch reference (1600x770, where 1rem is 13.88px).
+   Small text never goes under 11px. */
+:root { --px: 1px; }
 @media (min-width: 1024px) {
-  html { font-size: clamp(13px, min(1vw, 1.8vh), 16px); }
+  html { font-size: clamp(10.8px, min(1vw, 1.8vh), 16px); }
+  :root { --px: min(1px, 1rem / 13.88); }
 }
 
 @theme {
@@ -465,9 +468,9 @@
 
 /* ---------- Header: floating glass bar ---------- */
 .nav-shell {
-  max-width: 1180px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
-  border: 1px solid rgb(255 255 255 / 0.09);
+  max-width: calc(1180 * var(--px));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.07));
+  border: 1px solid rgb(255 255 255 / 0.16);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);

@@ -149,8 +149,8 @@ const { host = false, name = 'Vee · your Vela guide', tips, greeting, quietDock
     position: absolute;
     top: 0;
     left: 0;
-    width: 96px;
-    height: 106px;
+    width: calc(96 * var(--px));
+    height: calc(106 * var(--px));
     opacity: 0;
     transition: opacity 0.4s;
     will-change: transform;
@@ -293,22 +293,22 @@ const { host = false, name = 'Vee · your Vela guide', tips, greeting, quietDock
     gap: 7px;
     padding-right: 24px;
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: max(11px, 11 * var(--px));
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #6a54f2;
   }
   .vee-name::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2ee6c0; box-shadow: 0 0 0 3px rgb(46 230 192 / 0.2); }
-  .vee-text { margin-top: 7px; font-size: 14px; line-height: 1.5; color: #2a2845; }
+  .vee-text { margin-top: 7px; font-size: calc(14 * var(--px)); line-height: 1.5; color: #2a2845; }
   .vee-rest { color: transparent; }
   .vee-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
-  .vee-more, .vee-cta { border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 500; line-height: 1; transition: background-color 0.2s, translate 0.2s; }
+  .vee-more, .vee-cta { border-radius: 999px; padding: 7px 12px; font-size: max(11px, 12.5 * var(--px)); font-weight: 500; line-height: 1; transition: background-color 0.2s, translate 0.2s; }
   .vee-more { background: #efeaff; color: #4a33d6; cursor: pointer; }
   .vee-more:hover { background: #e2daff; }
   .vee-cta { background: linear-gradient(135deg, #7b5cf5, #4a33d6); color: #fff; }
   .vee-cta:hover { translate: 0 -1px; }
-  .vee-hide { margin-left: auto; font-size: 11.5px; color: #8a88a3; cursor: pointer; }
+  .vee-hide { margin-left: auto; font-size: max(11px, 11.5 * var(--px)); color: #8a88a3; cursor: pointer; }
   .vee-hide:hover { color: #15132b; text-decoration: underline; }
   .vee-close {
     position: absolute;
@@ -451,7 +451,9 @@ const { host = false, name = 'Vee · your Vela guide', tips, greeting, quietDock
     function pointOf(el: HTMLElement): Perch {
       const [fx = 0.5, fy = 0, dx = 0, dy = 0] = (el.dataset.perchAt || '').trim().split(/\s+/).map(Number);
       const r = el.getBoundingClientRect();
-      return { key: el.dataset.perch || 'hero', el, x: r.left + scrollX + r.width * fx + dx, y: r.top + scrollY + r.height * fy + dy };
+      // Offsets shrink with the page on small laptops (see --px in global.css)
+      const k = Math.min(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 13.88);
+      return { key: el.dataset.perch || 'hero', el, x: r.left + scrollX + r.width * fx + dx * k, y: r.top + scrollY + r.height * fy + dy * k };
     }
     function inBand(p: Perch) {
       const top = p.y - waterline() - scrollY;

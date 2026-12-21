@@ -31,8 +31,8 @@ import AvatarCarousel from './AvatarCarousel.astro';
     <div class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>
   </div>
 
-  <div class="relative mx-auto max-w-[1280px] px-5 pt-32 pb-20 sm:px-8 lg:pt-[clamp(6.5rem,16vh,10rem)] lg:pb-24">
-    <div class="mx-auto max-w-[940px] text-center">
+  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 pt-32 pb-20 sm:px-8 lg:pt-[clamp(9rem,21vh,12rem)] lg:pb-24">
+    <div class="mx-auto max-w-[calc(940*var(--px))] text-center">
       <a href="#use-cases" class="hero-tag animate-fade-in">
         <span class="hero-tag-line" aria-hidden="true"></span>
         <span class="hero-tag-ai">
@@ -58,7 +58,7 @@ import AvatarCarousel from './AvatarCarousel.astro';
         <br class="hidden sm:block" />
         Training built to perform.
       </h1>
-      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 max-w-[620px] animate-fade-up text-[16px] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[17px]">
+      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 max-w-[calc(620*var(--px))] animate-fade-up text-[length:calc(16*var(--px))] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[length:calc(17*var(--px))]">
         Turn the knowledge already inside your business into engaging, avatar-led training that helps people learn, perform
         and grow.
       </p>
@@ -74,7 +74,7 @@ import AvatarCarousel from './AvatarCarousel.astro';
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    font-size: 15px;
+    font-size: calc(15 * var(--px));
     line-height: 1.4;
     color: rgb(255 255 255 / 0.74);
     transition: color 0.3s;
@@ -100,7 +100,7 @@ import AvatarCarousel from './AvatarCarousel.astro';
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 12px;
+    font-size: max(11px, 12 * var(--px));
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -136,7 +136,7 @@ import AvatarCarousel from './AvatarCarousel.astro';
       row-gap: 8px;
       max-width: 330px;
       margin-inline: auto;
-      font-size: 14.5px;
+      font-size: calc(14.5 * var(--px));
     }
     .hero-tag-line { width: auto; }
     .hero-tag-line.is-end { grid-row: 1; grid-column: 3; }
@@ -145,8 +145,8 @@ import AvatarCarousel from './AvatarCarousel.astro';
   }
 
   /* ---------- Vela sails behind the headline ---------- */
-  .hero-mark-wrap { top: 92px; }
-  .hero-mark { width: min(760px, 68vw); flex-shrink: 0; opacity: 0.14; }
+  .hero-mark-wrap { top: calc(92 * var(--px)); }
+  .hero-mark { width: min(760 * var(--px), 68vw); flex-shrink: 0; opacity: 0.14; }
   @media (max-width: 639px) {
     .hero-mark-wrap { top: 128px; }
     .hero-mark { width: 104vw; opacity: 0.12; }

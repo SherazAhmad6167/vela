@@ -65,13 +65,13 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
   @media (min-width: 1024px) { .tile-big { grid-row: span 2; } }
 
   .tile-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0.65rem; padding: 1.6rem; flex: 1; }
-  .tile-ico { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 0.9rem; background: var(--c); color: var(--on); font-weight: 800; font-size: 13px; box-shadow: 0 10px 22px -10px var(--c); }
-  .tile-title { margin-top: 0.4rem; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
-  .tile-big .tile-title { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.035em; line-height: 1.1; }
-  .tile-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 26rem; }
-  .tile-ex { font-size: 13px; color: var(--ink-3); }
+  .tile-ico { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 0.9rem; background: var(--c); color: var(--on); font-weight: 800; font-size: max(11px, 13 * var(--px)); box-shadow: 0 10px 22px -10px var(--c); }
+  .tile-title { margin-top: 0.4rem; font-weight: 800; font-size: calc(21 * var(--px)); letter-spacing: -0.02em; }
+  .tile-big .tile-title { font-size: clamp(26 * var(--px), 2.6vw, 36 * var(--px)); letter-spacing: -0.035em; line-height: 1.1; }
+  .tile-text { font-size: calc(15 * var(--px)); line-height: 1.55; color: var(--ink-2); max-width: 26rem; }
+  .tile-ex { font-size: max(11px, 13 * var(--px)); color: var(--ink-3); }
   .tile-ex b { color: var(--ink); }
-  .tile-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 0.45rem; padding-top: 0.6rem; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+  .tile-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 0.45rem; padding-top: 0.6rem; font-weight: 700; font-size: calc(14.5 * var(--px)); color: var(--ink); }
   .tile-cta svg { width: 1rem; height: 1rem; transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
   .tile:hover .tile-cta svg { translate: 4px 0; }
 

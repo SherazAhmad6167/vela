@@ -18,12 +18,12 @@ const themes = [
 
 <section class="relative isolate overflow-hidden bg-white py-24 text-ink-900 sm:py-32">
   <div aria-hidden="true" class="wash-light pointer-events-none absolute -z-10 inset-x-0 top-0 h-[720px]"></div>
-  <div class="mx-auto grid max-w-[1280px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+  <div class="mx-auto grid max-w-[calc(1280*var(--px))] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
     <div data-reveal>
       <h2 class="title text-[2.1rem] sm:text-5xl">
         Training that looks and feels like <span class="text-sail-deep">your organisation</span>
       </h2>
-      <p class="mt-6 max-w-[520px] text-[16px] leading-relaxed text-slate-ink sm:text-[17px]">
+      <p class="mt-6 max-w-[calc(520*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink sm:text-[length:calc(17*var(--px))]">
         Vela isn't a generic training library. Create a learning experience that reflects your brand, your language and your way of working.
       </p>
       <ul class="mt-10 grid gap-x-6 gap-y-7 sm:grid-cols-2">
@@ -34,8 +34,8 @@ const themes = [
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={p.icon} /></svg>
               </span>
               <span>
-                <span class="block text-[16px] font-medium">{p.title}</span>
-                <span class="mt-1 block text-[14.5px] leading-relaxed text-slate-ink">{p.text}</span>
+                <span class="block text-[length:calc(16*var(--px))] font-medium">{p.title}</span>
+                <span class="mt-1 block text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">{p.text}</span>
               </span>
             </li>
           ))
@@ -48,44 +48,44 @@ const themes = [
       <div aria-hidden="true" class="absolute inset-6 -z-0 rounded-[40px] bg-[var(--brand)] opacity-25 blur-[70px] transition-colors duration-700" style="--brand:#6a54f2" data-brand-glow></div>
       <div class="card-light relative overflow-hidden rounded-[32px]" style="--brand:#6a54f2" data-brand-app data-perch="brand" data-perch-at="0.86 0 0 4">
         <div class="flex items-center justify-between bg-[var(--brand)] px-5 py-4 text-white transition-colors duration-700">
-          <span class="flex items-center gap-2.5 text-[15px] font-semibold">
-            <span class="grid size-7 place-items-center rounded-lg bg-white/20 text-[12px]">A</span>
+          <span class="flex items-center gap-2.5 text-[length:calc(15*var(--px))] font-semibold">
+            <span class="grid size-7 place-items-center rounded-lg bg-white/20 text-[length:max(11px,12*var(--px))]">A</span>
             Acme Academy
           </span>
-          <span class="grid size-8 place-items-center rounded-full bg-white/20 text-[12px] font-semibold">SK</span>
+          <span class="grid size-8 place-items-center rounded-full bg-white/20 text-[length:max(11px,12*var(--px))] font-semibold">SK</span>
         </div>
         <div class="p-5">
-          <p class="text-[13px] text-slate-ink">Good morning, Sana</p>
-          <p class="title mt-1 text-[22px]">Continue learning</p>
+          <p class="text-[length:max(11px,13*var(--px))] text-slate-ink">Good morning, Sana</p>
+          <p class="title mt-1 text-[length:calc(22*var(--px))]">Continue learning</p>
           <div class="mt-4 flex gap-4 rounded-2xl border border-mist-200 p-3">
             <LoopVideo id="compliance" class="h-24 w-20 shrink-0 rounded-xl bg-ink-800 object-cover" />
             <div class="min-w-0 flex-1">
-              <p class="text-[12px] text-[var(--brand)] transition-colors duration-700">Policies and compliance</p>
-              <p class="mt-0.5 text-[15px] font-medium">Data protection basics</p>
+              <p class="text-[length:max(11px,12*var(--px))] text-[var(--brand)] transition-colors duration-700">Policies and compliance</p>
+              <p class="mt-0.5 text-[length:calc(15*var(--px))] font-medium">Data protection basics</p>
               <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-mist-100">
                 <div class="h-full w-[45%] rounded-full bg-[var(--brand)] transition-colors duration-700"></div>
               </div>
-              <p class="mt-2 text-[12px] text-slate-ink">3 of 7 lessons</p>
+              <p class="mt-2 text-[length:max(11px,12*var(--px))] text-slate-ink">3 of 7 lessons</p>
             </div>
           </div>
           <div class="mt-3 grid grid-cols-2 gap-3">
             <div class="rounded-2xl border border-mist-200 p-3">
-              <p class="text-[12px] text-slate-ink">Next quiz</p>
-              <p class="mt-0.5 text-[14px] font-medium">Handling customer data</p>
+              <p class="text-[length:max(11px,12*var(--px))] text-slate-ink">Next quiz</p>
+              <p class="mt-0.5 text-[length:calc(14*var(--px))] font-medium">Handling customer data</p>
             </div>
             <div class="rounded-2xl border border-mist-200 p-3">
-              <p class="text-[12px] text-slate-ink">Ask the assistant</p>
-              <p class="mt-0.5 text-[14px] font-medium">Any question, any time</p>
+              <p class="text-[length:max(11px,12*var(--px))] text-slate-ink">Ask the assistant</p>
+              <p class="mt-0.5 text-[length:calc(14*var(--px))] font-medium">Any question, any time</p>
             </div>
           </div>
-          <button type="button" class="mt-4 w-full rounded-xl bg-[var(--brand)] py-3 text-[14px] font-medium text-white transition-colors duration-700" tabindex="-1">
+          <button type="button" class="mt-4 w-full rounded-xl bg-[var(--brand)] py-3 text-[length:calc(14*var(--px))] font-medium text-white transition-colors duration-700" tabindex="-1">
             Resume lesson
           </button>
         </div>
       </div>
 
       <div class="relative mt-5 flex flex-wrap items-center justify-center gap-3">
-        <span class="text-[13px] text-slate-ink">Try a brand colour:</span>
+        <span class="text-[length:max(11px,13*var(--px))] text-slate-ink">Try a brand colour:</span>
         {
           themes.map((t, i) => (
             <button

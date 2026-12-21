@@ -58,7 +58,7 @@ const steps = [
               )}
             </div>
             <h3 class="heavy mt-5 text-[1.15rem] leading-tight">{s.title}</h3>
-            <p class="mt-2 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
+            <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
           </li>
         ))
       }
@@ -91,13 +91,13 @@ const steps = [
   }
   .step { position: relative; z-index: 1; padding: 1.1rem; scroll-snap-align: start; transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s; }
   @media (min-width: 1024px) { .step.is-active { translate: 0 -10px; box-shadow: var(--shadow-lg); } }
-  .step-n { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--grad-solid); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 8px 18px -8px rgb(150 60 230 / 0.8); }
+  .step-n { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--grad-solid); color: #fff; font-weight: 800; font-size: calc(14 * var(--px)); box-shadow: 0 8px 18px -8px rgb(150 60 230 / 0.8); }
 
   /* Each frame "develops": earlier steps are greyer */
   .frame { aspect-ratio: 4 / 3; border-radius: 1rem; background: #f6f5fb; overflow: hidden; filter: grayscale(var(--dev)); }
-  .f { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.8rem; gap: 0.45rem; font-size: 11.5px; }
+  .f { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.8rem; gap: 0.45rem; font-size: max(11px, 11.5 * var(--px)); }
 
-  .f-doc .f-name { font-weight: 700; font-size: 11.5px; }
+  .f-doc .f-name { font-weight: 700; font-size: max(11px, 11.5 * var(--px)); }
   .f-doc i { display: block; height: 0.42rem; border-radius: 999px; background: #dcdae8; }
   .f-up { margin-top: auto; height: 0.45rem; border-radius: 999px; background: #dcdae8; overflow: hidden; }
   .f-up b { display: block; height: 100%; background: var(--grad); }
@@ -106,8 +106,8 @@ const steps = [
   .f-mods .q { margin-top: auto; align-self: flex-start; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--violet); color: #fff; font-weight: 700; }
 
   .f-brand { padding: 0; background: #fff; }
-  .f-brand .b-bar { padding: 0.5rem 0.8rem; background: linear-gradient(90deg, #ff6a5a, #ff9a3d); color: #fff; font-weight: 800; font-size: 12.5px; }
-  .f-brand .b-title { padding: 0 0.8rem; margin-top: 0.5rem; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .f-brand .b-bar { padding: 0.5rem 0.8rem; background: linear-gradient(90deg, #ff6a5a, #ff9a3d); color: #fff; font-weight: 800; font-size: max(11px, 12.5 * var(--px)); }
+  .f-brand .b-title { padding: 0 0.8rem; margin-top: 0.5rem; font-weight: 800; font-size: calc(17 * var(--px)); letter-spacing: -0.02em; }
   .f-brand .b-btn { margin: auto 0.8rem 0.8rem; align-self: flex-start; padding: 0.35rem 0.7rem; border-radius: 999px; background: #ff6a5a; color: #fff; font-weight: 700; }
 
   .f-devices { flex-direction: row; align-items: flex-end; justify-content: center; gap: 0.5rem; background: linear-gradient(160deg, #e6f7fe, #f1edff); }
@@ -117,7 +117,7 @@ const steps = [
   .f-devices .phone { width: 22%; aspect-ratio: 9 / 17; border-radius: 0.6rem; }
 
   .f-dash { flex-direction: row; align-items: flex-end; gap: 0.7rem; background: #fff; }
-  .f-dash .d-num { font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 0.9; color: #0d9a73; }
+  .f-dash .d-num { font-weight: 800; font-size: calc(26 * var(--px)); letter-spacing: -0.03em; line-height: 0.9; color: #0d9a73; }
   .f-dash .d-bars { flex: 1; display: flex; align-items: flex-end; gap: 0.28rem; height: 78%; }
   .f-dash .d-bars i { flex: 1; border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(180deg, #19c39a, #2bb8f0); }
 

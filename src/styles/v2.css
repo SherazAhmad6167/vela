@@ -34,7 +34,7 @@
   font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
-  font-size: 16px;
+  font-size: calc(16 * var(--px));
 }
 .v2 ::selection { background: var(--violet); color: #fff; }
 .v2 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 0.5rem; }
@@ -48,7 +48,7 @@
   font-size: clamp(1.9rem, 1.35rem + 2.4vw, 3.5rem);
   text-wrap: balance;
 }
-.v2 .lede { font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.v2 .lede { font-size: calc(17 * var(--px)); line-height: 1.65; color: var(--ink-2); }
 .v2 .tnum { font-variant-numeric: tabular-nums; }
 
 /* Highlight words: gradient text (the class name is kept from the first draft) */
@@ -69,7 +69,7 @@
   padding: 0 1.5rem;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: calc(15.5 * var(--px));
   border: 1px solid transparent;
   transition: box-shadow 0.3s, background-color 0.2s, color 0.2s, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -89,7 +89,7 @@
 .v2 .btn:hover svg { translate: 3px 0; }
 
 /* Status dots */
-.v2 .tally { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 12px; letter-spacing: 0.04em; }
+.v2 .tally { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: max(11px, 12 * var(--px)); letter-spacing: 0.04em; }
 .v2 .tally::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
 .v2 .tally-air { color: var(--air); }
 .v2 .tally-cue { color: var(--cue-text); }
@@ -99,7 +99,7 @@
 .v2 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
 
 /* Small pill label */
-.v2 .pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); box-shadow: var(--shadow); }
+.v2 .pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: max(11px, 13 * var(--px)); font-weight: 600; color: var(--ink-2); box-shadow: var(--shadow); }
 
 /* Reveal */
 .v2 [data-reveal] { opacity: 0; transform: none; translate: 0 1.2rem; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
@@ -179,7 +179,7 @@
 
 /* Phones: body copy a touch tighter */
 @media (max-width: 639px) {
-  .v2 .lede { font-size: 16px; line-height: 1.55; }
+  .v2 .lede { font-size: calc(16 * var(--px)); line-height: 1.55; }
 }
 
 /* Swipe rows: long card lists become a thumb-friendly carousel on small screens */
