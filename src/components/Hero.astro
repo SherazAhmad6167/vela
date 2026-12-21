@@ -192,6 +192,10 @@ const first = presenters[0];
     .reel-bar { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.4rem; height: 3px; background: transparent; }
     .reel-btn[aria-pressed="true"] .reel-bar { background: rgb(255 255 255 / 0.16); }
   }
+  /* Small laptops (about 11 to 13 inches): a calmer headline */
+  @media (min-width: 1024px) and (max-width: 1500px), (min-width: 1024px) and (max-height: 700px) {
+    .hero-h { font-size: 3.6rem; line-height: 1.08; }
+  }
   /* Very wide monitors: the far edge fades too */
   @media (min-width: 2050px) {
     .scene-light::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 22%; background: linear-gradient(270deg, rgb(var(--ink)), rgb(var(--ink) / 0)); }
