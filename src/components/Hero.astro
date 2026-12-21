@@ -31,34 +31,14 @@ import AvatarCarousel from './AvatarCarousel.astro';
     <div class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>
   </div>
 
-  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 pt-32 pb-20 sm:px-8 lg:pt-[clamp(9rem,21vh,12rem)] lg:pb-24">
-    <div class="mx-auto max-w-[calc(940*var(--px))] text-center">
-      <a href="#use-cases" class="hero-tag animate-fade-in">
-        <span class="hero-tag-line" aria-hidden="true"></span>
-        <span class="hero-tag-ai">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5c.3 2.9 1.6 4.2 4.5 4.5-2.9.3-4.2 1.6-4.5 4.5-.3-2.9-1.6-4.2-4.5-4.5C6.4 5.7 7.7 4.4 8 1.5Z" /><path d="M12.6 10c.15 1.3.7 1.85 2 2-1.3.15-1.85.7-2 2-.15-1.3-.7-1.85-2-2 1.3-.15 1.85-.7 2-2Z" opacity=".7" /></svg>
-          <span>AI-powered</span>
-        </span>
-        <span class="hero-tag-sep" aria-hidden="true"></span>
-        <span class="sr-only">Training for onboarding, compliance, product knowledge, customer education and every team. See use cases.</span>
-        <span class="hero-tag-copy" aria-hidden="true">
-          Training for
-          <span class="hero-chip-words" data-words>
-          <span>onboarding</span>
-          <span>compliance</span>
-          <span>product knowledge</span>
-          <span>customer education</span>
-          <span>every team</span>
-          </span>
-        </span>
-        <span class="hero-tag-line is-end" aria-hidden="true"></span>
-      </a>
-      <h1 class="display mt-7 animate-fade-up text-[2.55rem] sm:text-6xl lg:text-[4.5rem]">
+  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 pt-32 pb-20 sm:px-8 lg:pt-[8rem] lg:pb-24">
+    <div class="mx-auto max-w-[calc(940*var(--px))] text-center lg:max-w-[68rem]">
+      <h1 class="display animate-fade-up text-[2.55rem] sm:text-6xl lg:text-[4.5rem]">
         Your knowledge. <span class="select-box">Your brand.</span>
         <br class="hidden sm:block" />
         Training built to perform.
       </h1>
-      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 max-w-[calc(620*var(--px))] animate-fade-up text-[length:calc(16*var(--px))] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[length:calc(17*var(--px))]">
+      <p data-perch="hero" data-perch-at="1 1 60 18" class="mx-auto mt-6 lg:mt-5 max-w-[calc(620*var(--px))] animate-fade-up text-[length:calc(16*var(--px))] leading-relaxed text-white/60 [animation-delay:150ms] sm:text-[length:calc(17*var(--px))]">
         Turn the knowledge already inside your business into engaging, avatar-led training that helps people learn, perform
         and grow.
       </p>
@@ -69,81 +49,6 @@ import AvatarCarousel from './AvatarCarousel.astro';
 </section>
 
 <style>
-  /* ---------- Badge ---------- */
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    font-size: calc(15 * var(--px));
-    line-height: 1.4;
-    color: rgb(255 255 255 / 0.74);
-    transition: color 0.3s;
-  }
-  .hero-tag:hover { color: #fff; }
-  .hero-tag-line {
-    width: 64px;
-    height: 1px;
-    background:
-      linear-gradient(90deg, transparent 0 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%) no-repeat,
-      linear-gradient(90deg, transparent, rgb(160 140 255 / 0.75));
-    background-size: 260% 100%, 100% 100%;
-    animation: tag-glint-in 4.5s ease-in-out infinite;
-  }
-  .hero-tag-line.is-end {
-    background:
-      linear-gradient(90deg, transparent 0 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%) no-repeat,
-      linear-gradient(90deg, rgb(46 230 240 / 0.7), transparent);
-    background-size: 260% 100%, 100% 100%;
-    animation-name: tag-glint-out;
-  }
-  .hero-tag-ai {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: max(11px, 12 * var(--px));
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-  .hero-tag-ai > span {
-    background: linear-gradient(90deg, #ddd5ff, #a3f4fa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .hero-tag-ai svg { width: 13px; height: 13px; color: #b9a9ff; filter: drop-shadow(0 0 6px rgb(160 140 255 / 0.9)); animation: chip-twinkle 2.6s ease-in-out infinite; }
-  .hero-tag-sep { width: 1px; height: 15px; background: rgb(255 255 255 / 0.2); }
-  .hero-tag-copy { display: inline-flex; align-items: center; gap: 6px; }
-
-  @keyframes tag-glint-in {
-    0%, 25% { background-position: 100% 0, 0 0; }
-    75%, 100% { background-position: 0% 0, 0 0; }
-  }
-  @keyframes tag-glint-out {
-    0%, 25% { background-position: 0% 0, 0 0; }
-    75%, 100% { background-position: 100% 0, 0 0; }
-  }
-  @keyframes chip-twinkle {
-    0%, 100% { scale: 1; rotate: 0deg; }
-    50% { scale: 1.2; rotate: 15deg; }
-  }
-  /* Phones: label on top between the lines, rotating line below */
-  @media (max-width: 519px) {
-    .hero-tag {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      column-gap: 12px;
-      row-gap: 8px;
-      max-width: 330px;
-      margin-inline: auto;
-      font-size: calc(14.5 * var(--px));
-    }
-    .hero-tag-line { width: auto; }
-    .hero-tag-line.is-end { grid-row: 1; grid-column: 3; }
-    .hero-tag-sep { display: none; }
-    .hero-tag-copy { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
-  }
-
   /* ---------- Vela sails behind the headline ---------- */
   .hero-mark-wrap { top: calc(92 * var(--px)); }
   .hero-mark { width: min(760 * var(--px), 68vw); flex-shrink: 0; opacity: 0.14; }
@@ -151,62 +56,4 @@ import AvatarCarousel from './AvatarCarousel.astro';
     .hero-mark-wrap { top: 128px; }
     .hero-mark { width: 104vw; opacity: 0.12; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-tag-line, .hero-tag-ai svg { animation: none; }
-  }
-
-  .hero-chip-words {
-    display: inline-grid;
-    height: 1.4em;
-    overflow: hidden;
-    text-align: left;
-    transition: width 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
-  }
-  .hero-chip-words > span {
-    grid-area: 1 / 1;
-    justify-self: start;
-    white-space: nowrap;
-    font-weight: 500;
-    background: linear-gradient(90deg, #cfc6ff, #7fe9f5);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    opacity: 0;
-    translate: 0 110%;
-    transition: translate 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.45s;
-  }
-  .hero-chip-words > .is-current { opacity: 1; translate: 0 0; }
-  .hero-chip-words > .is-leaving { opacity: 0; translate: 0 -110%; }
-
 </style>
-
-<script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-
-  // Rotating words in the badge; the box eases to each word's width
-  const words = hero.querySelector<HTMLElement>('[data-words]');
-  if (words) {
-    const items = Array.from(words.children) as HTMLElement[];
-    let i = reduceMotion ? items.length - 1 : 0;
-    items[i].classList.add('is-current');
-    const fit = () => (words.style.width = `${items[i].offsetWidth}px`);
-    fit();
-    document.fonts?.ready.then(fit);
-    addEventListener('resize', fit);
-    // One pass through the list, then it rests on the last word ("every team")
-    if (!reduceMotion) {
-      const timer = window.setInterval(() => {
-        if (document.hidden) return;
-        const prev = items[i];
-        prev.classList.replace('is-current', 'is-leaving');
-        window.setTimeout(() => prev.classList.remove('is-leaving'), 650);
-        i += 1;
-        items[i].classList.remove('is-leaving');
-        items[i].classList.add('is-current');
-        fit();
-        if (i === items.length - 1) window.clearInterval(timer);
-      }, 2600);
-    }
-  }
-</script>

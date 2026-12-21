@@ -3,7 +3,7 @@ import { presenters } from '../data/avatars';
 ---
 
 <div
-  class="relative mx-auto mt-14 w-full [--card-h:330px] [--card-w:248px] sm:mt-16 sm:[--card-h:400px] sm:[--card-w:300px] lg:[--card-h:28.125rem] lg:[--card-w:21.125rem]"
+  class="relative mx-auto mt-14 w-full [--card-h:330px] [--card-w:248px] sm:mt-16 sm:[--card-h:400px] sm:[--card-w:300px] lg:mt-10 lg:[--card-h:clamp(15rem,100svh-31.5rem,28.125rem)] lg:[--card-w:calc(var(--card-h)*0.78)]"
   data-carousel
 >
   <!-- Stage lighting: a glowing horizon the presenters stand in front of -->
@@ -123,7 +123,7 @@ import { presenters } from '../data/avatars';
   </div>
 
   <!-- Controls -->
-  <div class="mt-14 flex items-center justify-center gap-5">
+  <div class="mt-14 flex items-center justify-center gap-5 lg:mt-10">
     <button type="button" class="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-white/35 hover:text-white" aria-label="Previous presenter" data-prev data-perch="hero-stage" data-perch-at="0 1 -62 0">
       <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5" /></svg>
     </button>
