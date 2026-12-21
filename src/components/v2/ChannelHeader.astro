@@ -11,7 +11,7 @@ const links = [
 
 <header class="hd sticky top-0 z-40" data-head>
   <div class="mx-auto flex h-[4.5rem] max-w-[82rem] items-center gap-4 px-5 sm:px-8">
-    <a href="#top" class="shrink-0" aria-label="Vela, back to top"><Logo tone="light" class="h-8 w-auto sm:h-9" title="Vela" /></a>
+    <a href="#top" class="flex min-h-[44px] shrink-0 items-center" aria-label="Vela, back to top"><Logo tone="light" class="h-8 w-auto sm:h-9" title="Vela" /></a>
 
     <nav aria-label="Main" class="hd-nav mx-auto hidden lg:flex">
       {links.map((l) => <a href={l.href} class="hd-link" data-link={l.href.slice(1)}>{l.label}</a>)}
@@ -49,7 +49,7 @@ const links = [
   .hd.is-scrolled { border-bottom-color: var(--line); background: rgb(255 255 255 / 0.82); }
 
   .hd-nav { gap: 0.25rem; padding: 0.3rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .hd-link { padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--ink-2); transition: color 0.2s, background-color 0.2s; }
+  .hd-link { display: flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--ink-2); transition: color 0.2s, background-color 0.2s; }
   .hd-link:hover { color: var(--ink); background: rgb(109 74 255 / 0.07); }
   .hd-link.is-on { color: #fff; background: var(--ink); }
 
@@ -64,7 +64,9 @@ const links = [
 
   .hd .hd-cta { display: none; }
   @media (min-width: 640px) { .hd .hd-cta { display: inline-flex; } .hd .hd-panel-cta { display: none; } }
-  .hd-panel { border-top: 1px solid var(--line); background: #fff; }
+  .hd-panel { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 4.5rem); overflow-y: auto; border-top: 1px solid var(--line); background: #fff; border-radius: 0 0 1.5rem 1.5rem; box-shadow: 0 40px 60px -30px rgb(40 20 110 / 0.35), 0 0 0 100vmax rgb(21 19 43 / 0.28); clip-path: inset(0 0 -100vmax); animation: hd-drop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes hd-drop { from { opacity: 0; translate: 0 -10px; } }
+  @media (prefers-reduced-motion: reduce) { .hd-panel { animation: none; } }
   .hd-panel-link { padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 18px; }
 </style>
 
@@ -99,6 +101,7 @@ const links = [
     const setOpen = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
     btn.addEventListener('click', () => setOpen(panel.hidden));
     panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (e) => { if (!panel.hidden && !head.contains(e.target as Node)) setOpen(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
   }
 </script>

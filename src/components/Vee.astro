@@ -9,11 +9,13 @@ interface Props {
   name?: string;
   tips?: Record<string, string[]>;
   greeting?: string;
+  /** On phones and tablets, wait to be tapped instead of opening the greeting over the page */
+  quietDock?: boolean;
 }
-const { host = false, name = 'Vee · your Vela guide', tips, greeting } = Astro.props;
+const { host = false, name = 'Vee · your Vela guide', tips, greeting, quietDock = false } = Astro.props;
 ---
 
-<div class="vee-layer" data-vee-layer data-tips={tips ? JSON.stringify(tips) : undefined} data-greeting={greeting}>
+<div class="vee-layer" data-vee-layer data-tips={tips ? JSON.stringify(tips) : undefined} data-greeting={greeting} data-quiet-dock={quietDock ? '' : undefined}>
   <div class="vee" data-vee>
     <div class="vee-bubble" data-bubble>
       <button type="button" class="vee-close" aria-label="Close tip" data-close>
@@ -482,6 +484,7 @@ const { host = false, name = 'Vee · your Vela guide', tips, greeting } = Astro.
     const show = () => { shown = true; vee.classList.add('is-shown'); };
 
     function greetOnce() {
+      if (mode === 'dock' && layer.dataset.quietDock !== undefined) return false;
       if (greeted) return false;
       greeted = true;
       try { sessionStorage.setItem('vee-greeted', '1'); } catch {}

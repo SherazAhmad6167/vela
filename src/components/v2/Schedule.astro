@@ -12,17 +12,28 @@ const board = [
   { name: 'Sana K.', team: 'Customer care', pts: '1,180' },
   { name: 'Tom O.', team: 'Sales', pts: '1,105' },
 ];
+// The quiz and the assistant can be tried. Both use the example handbook shown in the section above.
+const answers = [
+  { text: 'Your team chat', right: false },
+  { text: 'The data protection officer', right: true },
+  { text: 'Nobody, just fix it', right: false },
+];
+const asks = [
+  { short: 'Expenses', q: 'How long do I have to submit expenses?', a: 'Within 30 days of purchase, with receipts attached.', from: 'Employee handbook, section 7' },
+  { short: 'First day', q: 'Where do I collect my laptop?', a: 'From reception on day one, along with your ID.', from: 'Employee handbook, section 2' },
+  { short: 'Data', q: 'How long can we keep personal data?', a: 'Only for as long as you need it.', from: 'Employee handbook, section 4' },
+];
 ---
 
 <section id="features" class="sch sec wash-b" data-perch="features" data-perch-at="0.93 0 0 2">
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
-    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8" data-reveal>
       <h2 class="h2 lg:col-span-7">From documents to <span class="chyron">dynamic learning</span></h2>
       <p class="lede lg:col-span-5">Everything you need for a modern training experience, in one platform built around your own content.</p>
     </div>
 
-    <div class="bento mt-10 lg:mt-14" data-reveal style="--d: 80ms">
-      <article class="b panel b-avatar" style="--c: #ff7d45">
+    <div class="bento swipe mt-7 lg:mt-14" data-swipe="feature" data-reveal style="--d: 80ms">
+      <article class="b lit panel b-avatar" style="--c: #ff7d45">
         <div class="b-copy">
           <h3 class="b-title">Avatar-led training</h3>
           <p class="b-text">Bring content to life with engaging, presenter-style lessons, delivered by AI avatars in your brand.</p>
@@ -34,35 +45,44 @@ const board = [
         </div>
       </article>
 
-      <article class="b panel" style="--c: #6d4aff">
+      <article class="b lit panel" style="--c: #6d4aff">
         <h3 class="b-title">Interactive quizzes</h3>
         <p class="b-text">Quizzes, assessments and challenges that reinforce knowledge.</p>
-        <div class="pv-quiz" aria-hidden="true">
-          <b>Question 3 of 5</b>
-          <span class="pv-opt">Your team</span>
-          <span class="pv-opt is-right">The data protection officer <i>✓</i></span>
+        <div class="pv-quiz" role="group" aria-labelledby="quiz-q" data-quiz>
+          <p id="quiz-q" class="pv-q"><b>Try it</b> Who should you tell first about a data breach?</p>
+          {answers.map((o) => (
+            <button type="button" class="pv-opt" data-right={o.right ? '' : undefined}>{o.text}<i aria-hidden="true" /></button>
+          ))}
+          <p class="pv-say" role="status" data-say>Pick an answer</p>
         </div>
       </article>
 
-      <article class="b panel" style="--c: #e8479b">
+      <article class="b lit panel" style="--c: #e8479b">
         <h3 class="b-title">AI learning assistant</h3>
         <p class="b-text">Learners ask questions and explore answers from your training content.</p>
-        <div class="pv-chat" aria-hidden="true">
-          <span class="q">How long do I have to submit expenses?</span>
-          <span class="a">Within 30 days of purchase. <em>Expenses policy, section 3</em></span>
+        <div class="pv-chat" data-chat>
+          <div class="pv-talk" role="status">
+            <span class="q" data-q>{asks[0].q}</span>
+            <span class="a"><span data-a>{asks[0].a}</span> <em data-from>{asks[0].from}</em></span>
+          </div>
+          <div class="pv-asks" role="group" aria-label="Ask an example question">
+            {asks.map((k, i) => (
+              <button type="button" class="pv-ask" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={k.q} data-ask={JSON.stringify(k)}>{k.short}</button>
+            ))}
+          </div>
         </div>
       </article>
 
-      <article class="b panel" style="--c: #19c39a">
+      <article class="b lit panel" style="--c: #19c39a">
         <h3 class="b-title">Progress and reporting</h3>
         <p class="b-text">Dashboards for participation, completion and assessment results.</p>
-        <div class="pv-progress" aria-hidden="true">
-          <span class="ring" style="--p: 76"><span class="tnum">76%</span></span>
+        <div class="pv-progress" aria-hidden="true" data-ring>
+          <span class="p-ring" style="--p: 76"><span class="tnum" data-pct>76%</span></span>
           <span class="lbl">completed<br />this month</span>
         </div>
       </article>
 
-      <article class="b panel" style="--c: #2bb8f0">
+      <article class="b lit panel" style="--c: #2bb8f0">
         <h3 class="b-title">Learning pathways</h3>
         <p class="b-text">Structured modules that take people from day one to confident.</p>
         <ol class="pv-path" aria-hidden="true">
@@ -70,7 +90,7 @@ const board = [
         </ol>
       </article>
 
-      <article class="b panel b-wide" style="--c: #ffb020">
+      <article class="b lit panel b-wide" style="--c: #ffb020">
         <div class="b-copy">
           <h3 class="b-title">Challenges and leaderboards</h3>
           <p class="b-text">Gamified challenges that encourage participation across teams. Points, streaks and team rankings keep learning going.</p>
@@ -91,7 +111,7 @@ const board = [
   .bento { display: grid; gap: 1rem; }
   @media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); } }
-  .b { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; overflow: hidden; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+  .b { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: clamp(1.2rem, 2.4vw, 1.5rem); overflow: hidden; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
   .b::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, #fff)); }
   .b:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
   .b-title { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
@@ -104,11 +124,18 @@ const board = [
     .b-wide { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: center; }
     .b-wide .pv-board { margin-top: 0; padding-top: 0; }
   }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .b-avatar { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: center; }
+    .b-avatar .pv-avatar { margin-top: 0; padding-top: 0; }
+    .b-avatar .pv-avatar img { aspect-ratio: 16 / 10; }
+  }
   @media (min-width: 1024px) {
     .b-avatar { grid-column: auto; grid-row: span 2; }
+    .b-avatar .pv-avatar { flex: 1; min-height: 16rem; }
+    .b-avatar .pv-avatar img { position: absolute; inset: 1rem 0 0; height: calc(100% - 1rem); aspect-ratio: auto; }
   }
   .pv-avatar { position: relative; margin-top: auto; padding-top: 1rem; }
-  .pv-avatar img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 20%; border-radius: 1.1rem; }
+  .pv-avatar img { width: 100%; aspect-ratio: 4 / 3.7; object-fit: cover; object-position: 50% 20%; border-radius: 1.1rem; }
   .pv-cap { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; padding: 0.5rem 0.8rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13.5px; font-weight: 700; }
   .pv-cap b { font-size: 11.5px; color: var(--c); }
   .pv-wave { position: absolute; right: 0.9rem; bottom: 1rem; display: flex; align-items: center; gap: 3px; height: 1.6rem; padding: 0 0.55rem; border-radius: 999px; background: var(--c); }
@@ -118,24 +145,40 @@ const board = [
 
   .pv-quiz, .pv-chat, .pv-progress, .pv-path, .pv-board { margin-top: auto; padding-top: 0.9rem; }
   .pv-quiz { display: grid; gap: 0.45rem; font-size: 14px; }
-  .pv-quiz b { font-size: 12px; color: var(--ink-3); }
-  .pv-opt { display: flex; justify-content: space-between; padding: 0.55rem 0.8rem; border-radius: 0.8rem; border: 1px solid var(--line); background: #fff; font-weight: 600; }
-  .pv-opt.is-right { background: linear-gradient(90deg, #e8fbf4, #fff); border-color: #8fe0c4; color: #0d7a57; }
+  .pv-q { font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .pv-quiz b { display: block; font-size: 12px; color: var(--violet); }
+  .pv-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0.4rem 0.8rem; text-align: left; transition: border-color 0.2s, background-color 0.2s; border-radius: 0.8rem; border: 1px solid var(--line); background: #fff; font-weight: 600; }
+  .pv-opt:hover { border-color: rgb(109 74 255 / 0.45); }
+  .pv-opt.is-right { background: #e5faf2; border-color: #5fcfa8; color: #0b6b4c; animation: pop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pv-opt.is-wrong { background: #ffeef0; border-color: #f3a5b0; color: #b02a41; animation: nudge 0.35s ease-out; }
+  .pv-opt.is-right i::after { content: "✓"; }
+  .pv-opt.is-wrong i::after { content: "✕"; }
+  .pv-say { min-height: 2.7em; font-size: 13px; line-height: 1.35; color: var(--ink-3); }
+  @keyframes pop { 40% { scale: 1.03; } }
+  @keyframes nudge { 25% { translate: -5px 0; } 60% { translate: 4px 0; } }
   .pv-opt i { font-style: normal; }
 
-  .pv-chat { display: grid; gap: 0.45rem; font-size: 14px; }
-  .pv-chat .q { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 0.3rem 1rem; background: var(--grad); color: #fff; font-weight: 600; }
+  .pv-chat { display: grid; gap: 0.7rem; font-size: 14px; }
+  .pv-talk { display: grid; align-content: start; gap: 0.45rem; min-height: 8.6rem; }
+  .pv-chat.is-new .q { animation: talk 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pv-chat.is-new .a { animation: talk 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+  @keyframes talk { from { opacity: 0; translate: 0 10px; } }
+  .pv-asks { display: flex; gap: 0.35rem; }
+  .pv-ask { flex: 1; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 13px; transition: background-color 0.2s, color 0.2s; }
+  .pv-ask:hover { border-color: rgb(214 51 127 / 0.5); }
+  .pv-ask[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .pv-chat .q { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 0.3rem 1rem; background: var(--grad-solid); color: #fff; font-weight: 600; }
   .pv-chat .a { max-width: 90%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 1rem 0.3rem; background: #f3f1fb; }
   .pv-chat em { display: block; margin-top: 0.15rem; font-style: normal; font-size: 12px; color: var(--ink-3); }
 
   .pv-progress { display: flex; align-items: center; gap: 1rem; }
-  .ring { position: relative; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #ecebf5 0); }
-  .ring::before { content: ''; position: absolute; inset: 0.55rem; border-radius: 50%; background: #fff; }
-  .ring span { position: relative; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+  .p-ring { position: relative; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #ecebf5 0); }
+  .p-ring::before { content: ''; position: absolute; inset: 0.55rem; border-radius: 50%; background: #fff; }
+  .p-ring span { position: relative; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
   .pv-progress .lbl { font-size: 13.5px; color: var(--ink-3); }
 
-  .pv-path { display: flex; gap: 0.35rem; margin-bottom: 0; padding-left: 0; list-style: none; font-size: 12px; font-weight: 600; }
-  .pv-path li { flex: 1; padding: 0.55rem 0.4rem; border-radius: 0.7rem; text-align: center; background: #f3f1fb; color: var(--ink-3); }
+  .pv-path { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0; padding-left: 0; list-style: none; font-size: 12px; font-weight: 600; }
+  .pv-path li { flex: 1 1 auto; padding: 0.55rem 0.3rem; border-radius: 0.7rem; text-align: center; background: #f3f1fb; color: var(--ink-3); }
   .pv-path .is-done { background: color-mix(in srgb, var(--c) 18%, #fff); color: #0a6d93; }
   .pv-path .is-now { background: var(--c); color: #fff; box-shadow: 0 8px 18px -8px var(--c); }
 
@@ -147,5 +190,62 @@ const board = [
   .pv-board em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink-3); }
   @media (max-width: 479px) { .pv-board li { grid-template-columns: 1.6rem 1fr auto; } .pv-board em { display: none; } }
 
-  @media (prefers-reduced-motion: reduce) { .pv-wave i { animation: none; } .b:hover { translate: none; } }
+  @media (prefers-reduced-motion: reduce) { .pv-wave i, .pv-opt, .pv-chat .q, .pv-chat .a { animation: none !important; } .b:hover { translate: none; } }
 </style>
+
+<script>
+  // Quiz: a wrong answer can be tried again, the right one explains itself
+  const quiz = document.querySelector<HTMLElement>('[data-quiz]');
+  if (quiz) {
+    const say = quiz.querySelector<HTMLElement>('[data-say]')!;
+    const opts = Array.from(quiz.querySelectorAll<HTMLButtonElement>('.pv-opt'));
+    opts.forEach((o) =>
+      o.addEventListener('click', () => {
+        const right = o.dataset.right !== undefined;
+        opts.forEach((x) => x.classList.remove('is-right', 'is-wrong'));
+        o.classList.add(right ? 'is-right' : 'is-wrong');
+        say.textContent = right ? 'Correct. From the Employee handbook, section 4.' : 'Not quite. Have another go.';
+        if (right) document.dispatchEvent(new CustomEvent('vela:say', { detail: { text: 'Spot on! Every quiz question can point back to your own document.' } }));
+      }),
+    );
+  }
+
+  // Assistant: pick a question, get the answer and where it came from
+  const chat = document.querySelector<HTMLElement>('[data-chat]');
+  if (chat) {
+    const asks = Array.from(chat.querySelectorAll<HTMLButtonElement>('[data-ask]'));
+    asks.forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = JSON.parse(b.dataset.ask!) as { q: string; a: string; from: string };
+        chat.querySelector('[data-q]')!.textContent = k.q;
+        chat.querySelector('[data-a]')!.textContent = k.a;
+        chat.querySelector('[data-from]')!.textContent = k.from;
+        asks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        chat.classList.remove('is-new');
+        void chat.offsetWidth;
+        chat.classList.add('is-new');
+      }),
+    );
+  }
+
+  // The ring fills the first time you see it
+  const box = document.querySelector<HTMLElement>('[data-ring]');
+  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ring = box.querySelector<HTMLElement>('.p-ring')!;
+    const pct = box.querySelector<HTMLElement>('[data-pct]')!;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / 1300));
+        const v = 76 * (1 - (1 - p) ** 4);
+        ring.style.setProperty('--p', String(v));
+        pct.textContent = `${Math.round(v)}%`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(box);
+  }
+</script>

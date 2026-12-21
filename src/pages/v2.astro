@@ -70,7 +70,8 @@ const tips = {
     <Transmission />
     <EndSlate />
   </main>
-  <Vee host name="Vee · your channel host" tips={tips} greeting="Hello, I’m Vee, your channel host. Tap me whenever you’d like a tip." />
+  <a href="#contact" class="btn btn-air dock" data-dock>Book a demo</a>
+  <Vee host quietDock name="Vee · your channel host" tips={tips} greeting="Hello, I’m Vee, your channel host. Tap me whenever you’d like a tip." />
   <BackToTop />
 </V2Layout>
 
@@ -89,4 +90,60 @@ const tips = {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
   );
   items.forEach((el) => io.observe(el));
+
+  // Swipe rows get a progress bar and previous/next buttons, but only when there is something to swipe
+  const arrow = (d: string) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((row) => {
+    const nav = document.createElement('div');
+    nav.className = 'swipe-nav';
+    nav.innerHTML = `<span class="swipe-bar" aria-hidden="true"><i></i></span>
+      <button type="button" class="swipe-btn" aria-label="Previous ${row.dataset.swipe}">${arrow('M10 3 5 8l5 5')}</button>
+      <button type="button" class="swipe-btn" aria-label="Next ${row.dataset.swipe}">${arrow('M6 3l5 5-5 5')}</button>`;
+    row.after(nav);
+    const bar = nav.querySelector<HTMLElement>('i')!;
+    const [prev, next] = Array.from(nav.querySelectorAll('button'));
+    const paint = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      nav.hidden = max < 8;
+      if (nav.hidden) return;
+      const w = Math.max(0.16, row.clientWidth / row.scrollWidth);
+      const t = Math.min(1, Math.max(0, row.scrollLeft / max));
+      bar.style.setProperty('--w', `${w * 100}%`);
+      bar.style.setProperty('--x', `${(t * (1 - w) * 100) / w}%`);
+      prev.disabled = t < 0.01;
+      next.disabled = t > 0.99;
+    };
+    const step = (dir: number) => {
+      const [a, b] = Array.from(row.children) as HTMLElement[];
+      row.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: 'smooth' });
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    row.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+    new ResizeObserver(paint).observe(row);
+    paint();
+  });
+
+  // The phone demo button shows between the hero and the closing section
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const heroCtas = document.querySelector('.hero-ctas');
+  const contact = document.getElementById('contact');
+  if (dock && heroCtas && contact) {
+    let past = false;
+    let end = false;
+    const show = () => dock.classList.toggle('is-up', past && !end);
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(heroCtas);
+    new IntersectionObserver(([e]) => { end = e.isIntersecting || e.boundingClientRect.top < 0; show(); }).observe(contact);
+  }
+
+  // Cards light up under the pointer
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const card = (e.target as Element).closest<HTMLElement>('.lit');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
 </script>

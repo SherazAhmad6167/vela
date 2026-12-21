@@ -13,13 +13,13 @@ const steps = [
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
     <div class="mx-auto max-w-[46rem] text-center" data-reveal>
       <h2 class="h2">From business knowledge to <span class="chyron">better learning</span></h2>
-      <p class="lede mx-auto mt-6 max-w-[36rem]">A smarter way to create, deliver and manage training, in five steps. Here is one lesson at every stage.</p>
+      <p class="lede mx-auto mt-4 max-w-[36rem] sm:mt-6">A smarter way to create, deliver and manage training, in five steps. Here is one lesson at every stage.</p>
     </div>
 
-    <ol class="strip mt-16" data-reveal style="--d: 80ms">
+    <ol class="strip mt-7 lg:mt-14" data-reveal data-strip data-swipe="step" style="--d: 80ms">
       {
         steps.map((s, i) => (
-          <li class="step panel" style={`--dev: ${[1, 0.6, 0.2, 0, 0][i]}`}>
+          <li class="step panel" data-step style={`--dev: ${[1, 0.6, 0.2, 0, 0][i]}`}>
             <span class="step-n">{i + 1}</span>
             <div class="frame" aria-hidden="true">
               {i === 0 && (
@@ -79,16 +79,19 @@ const steps = [
     list-style: none;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
+  .strip::-webkit-scrollbar { display: none; }
   @media (min-width: 640px) { .strip { grid-auto-columns: 44%; } }
   @media (min-width: 1024px) {
     .strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); margin-inline: 0; padding: 0; overflow: visible; }
-    .strip::before { content: ""; position: absolute; left: 10%; right: 10%; top: 2.1rem; height: 2px; background: var(--grad); opacity: 0.35; z-index: 0; }
+    .strip::before { content: ""; position: absolute; left: 10%; right: 10%; top: 2.1rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #6d4aff, #ff6a7a) no-repeat left / calc(var(--prog, 1) * 100%) 100%, rgb(21 19 43 / 0.08); transition: background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0; }
   }
-  .step { position: relative; z-index: 1; padding: 1.1rem; scroll-snap-align: start; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-  .step:hover { translate: 0 -4px; }
-  .step-n { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 8px 18px -8px rgb(150 60 230 / 0.8); }
+  .step { position: relative; z-index: 1; padding: 1.1rem; scroll-snap-align: start; transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s; }
+  @media (min-width: 1024px) { .step.is-active { translate: 0 -10px; box-shadow: var(--shadow-lg); } }
+  .step-n { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--grad-solid); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 8px 18px -8px rgb(150 60 230 / 0.8); }
 
   /* Each frame "develops": earlier steps are greyer */
   .frame { aspect-ratio: 4 / 3; border-radius: 1rem; background: #f6f5fb; overflow: hidden; filter: grayscale(var(--dev)); }
@@ -117,4 +120,67 @@ const steps = [
   .f-dash .d-num { font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 0.9; color: #0d9a73; }
   .f-dash .d-bars { flex: 1; display: flex; align-items: flex-end; gap: 0.28rem; height: 78%; }
   .f-dash .d-bars i { flex: 1; border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(180deg, #19c39a, #2bb8f0); }
+
+  /* The step you are on acts out what it does */
+  @media (prefers-reduced-motion: no-preference) {
+    .is-active .f-up b { animation: fill 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .is-active .f-doc i { animation: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+    .is-active .f-mods > * { animation: pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .is-active .f-mods > :nth-child(2) { animation-delay: 0.15s; }
+    .is-active .f-mods > :nth-child(3) { animation-delay: 0.3s; }
+    .is-active .f-mods > :nth-child(4) { animation-delay: 0.5s; }
+    .is-active .b-bar { animation: wipe 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .is-active .b-title, .is-active .b-btn { animation: pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+    .is-active .laptop { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .is-active .phone { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+    .is-active .d-bars i { animation: rise-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+    .is-active .d-bars i:nth-child(2) { animation-delay: 0.07s; }
+    .is-active .d-bars i:nth-child(3) { animation-delay: 0.14s; }
+    .is-active .d-bars i:nth-child(4) { animation-delay: 0.21s; }
+    .is-active .d-bars i:nth-child(5) { animation-delay: 0.28s; }
+    .is-active .d-bars i:nth-child(6) { animation-delay: 0.35s; }
+  }
+  @keyframes fill { from { width: 0; } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes pop-in { from { opacity: 0; translate: 0 10px; } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes rise-bar { from { transform: scaleY(0); } }
 </style>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  if (strip) {
+    const steps = Array.from(strip.querySelectorAll<HTMLElement>('[data-step]'));
+    const wide = matchMedia('(min-width: 1024px)');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let on = -1;
+    const go = (i: number) => {
+      if (i === on) return;
+      on = i;
+      steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      strip.style.setProperty('--prog', String(i / (steps.length - 1)));
+    };
+
+    // Desktop: runs once from step one to five as you arrive, then follows your pointer
+    let timer = 0;
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      if (!wide.matches || reduce) return go(wide.matches ? steps.length - 1 : 0);
+      go(0);
+      timer = window.setInterval(() => { if (on >= steps.length - 1) clearInterval(timer); else go(on + 1); }, 1500);
+    }, { threshold: 0.4 }).observe(strip);
+    steps.forEach((s, i) => s.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      clearInterval(timer);
+      go(i);
+    }));
+
+    // Phones and tablets: the step you swipe to is the active one
+    strip.addEventListener('scroll', () => {
+      if (wide.matches) return;
+      const max = strip.scrollWidth - strip.clientWidth;
+      go(max > 0 ? Math.round((strip.scrollLeft / max) * (steps.length - 1)) : 0);
+    }, { passive: true });
+  }
+</script>

@@ -9,15 +9,15 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
   <div class="mx-auto max-w-[82rem] px-5 sm:px-8">
     <div class="mx-auto max-w-[46rem] text-center" data-reveal>
       <h2 class="h2">Built for organisations that want to <span class="chyron">develop their people</span></h2>
-      <p class="lede mx-auto mt-6 max-w-[36rem]">Whether you are a growing business or a large organisation, Vela provides a flexible foundation for modern training.</p>
+      <p class="lede mx-auto mt-4 max-w-[36rem] sm:mt-6">Whether you are a growing business or a large organisation, Vela provides a flexible foundation for modern training.</p>
     </div>
 
-    <ul class="wall mt-10 lg:mt-14" data-reveal style="--d: 80ms">
+    <ul class="wall swipe mt-8 lg:mt-14" data-swipe="use case" data-reveal style="--d: 80ms">
       {
         channels.map((c, i) => {
           const lesson = lessonOf(c.presenter);
           return (
-            <li id={`uc-${c.slug}`} class:list={['tile', { 'tile-big': i === 0 }]} style={`--c: ${c.colour}; --on: ${c.on}`}>
+            <li id={`uc-${c.slug}`} class:list={['tile lit', { 'tile-big': i === 0 }]} style={`--c: ${c.colour}; --on: ${c.on}`}>
               <div class="tile-copy">
                 <span class="tile-ico" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="tile-title">{c.title}</h3>
@@ -45,7 +45,7 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
 <style>
 
   .wall { display: grid; gap: 1rem; margin-inline: 0; padding: 0; list-style: none; }
-  @media (min-width: 640px) { .wall { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 768px) { .wall { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .wall { grid-template-columns: repeat(3, 1fr); } }
 
   .tile {
@@ -61,7 +61,7 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
   }
   .tile:hover { translate: 0 -5px; box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--c) 70%, transparent); }
   .tile:target { box-shadow: 0 0 0 3px var(--c), var(--shadow-lg); }
-  @media (min-width: 640px) { .tile-big { grid-column: span 2; } }
+  @media (min-width: 768px) { .tile-big { grid-column: span 2; } }
   @media (min-width: 1024px) { .tile-big { grid-row: span 2; } }
 
   .tile-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0.65rem; padding: 1.6rem; flex: 1; }
@@ -76,7 +76,7 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
   .tile:hover .tile-cta svg { translate: 4px 0; }
 
   .tile-cam { display: none; }
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     .tile-cam { display: block; flex: 0 0 44%; padding: 1rem 1rem 1rem 0; }
     .tile-cam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 1.1rem; }
   }
