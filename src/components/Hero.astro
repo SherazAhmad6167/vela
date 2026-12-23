@@ -1,7 +1,8 @@
 ---
+import { url } from '../lib/url';
 // Cinematic hero: one presenter fills the right-hand side (the whole width on phones) and melts into the
 // dark page. The video crops to whatever space there is, so the hero always fits the screen.
-import { presenters } from '../data/avatars';
+import { presenters, clipOf } from '../data/avatars';
 const first = presenters[0];
 ---
 
@@ -39,11 +40,12 @@ const first = presenters[0];
           muted
           playsinline
           preload={i === 0 ? 'auto' : 'none'}
-          poster={`/avatars/hero/${a.id}.webp`}
-          src={`/avatars/hero/${a.id}.mp4`}
+          poster={url(`avatars/hero/${clipOf(a)}.webp`)}
+          src={url(`avatars/hero/${clipOf(a)}.mp4`)}
           width="720"
           height="960"
           data-clip
+          data-id={clipOf(a)}
         />
       ))
     }
@@ -86,7 +88,7 @@ const first = presenters[0];
         presenters.map((a, i) => (
           <li>
             <button type="button" class="reel-btn" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${a.topic}: ${a.title}`} data-lesson data-title={a.title} data-line={a.line}>
-              <img src={`/avatars/${a.id}.webp`} alt="" width="48" height="48" decoding="async" />
+              <img src={url(`avatars/${clipOf(a)}.webp`)} alt="" width="48" height="48" decoding="async" />
               <span class="reel-text">{a.topic}</span>
               <span class="reel-bar" aria-hidden="true"><i></i></span>
             </button>
@@ -129,7 +131,10 @@ const first = presenters[0];
 
   /* ---------- Presenter ---------- */
   .scene { position: absolute; inset: 0 0 auto; z-index: -10; height: min(66%, 44rem); overflow: hidden; pointer-events: none; }
-  .scene-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; opacity: 0; transition: opacity 0.8s ease; }
+  /* The clip starts below the floating header, so no presenter's head sits behind it */
+  .scene-clip { position: absolute; inset: 3.5rem 0 0; width: 100%; height: calc(100% - 3.5rem); object-fit: cover; object-position: 50% 12%; opacity: 0; transition: opacity 0.8s ease; }
+  /* The onboarding presenter sits low in her shot: show the bottom of her clip so her face clears the headline */
+  .scene-clip[data-id='onboarding'] { object-position: 50% 100%; }
   .scene-clip.is-on { opacity: 1; }
   /* Painted gradients instead of a mask: cheap, even while the video plays */
   .scene-light {
@@ -171,8 +176,9 @@ const first = presenters[0];
 
     .scene { inset: 0 max(0px, 50% - 64rem) 0 auto; width: min(51%, 66rem); height: auto; }
     .scene-clip { top: 2.5rem; height: calc(100% - 2.5rem); object-position: 50% 6%; }
-    /* This presenter sits closer to the camera */
-    .scene-clip:nth-of-type(5) { object-position: 50% 32%; }
+    /* The onboarding presenter sits lower in her shot: frame her lower so her chin clears the lesson card */
+    .scene-clip[data-id='onboarding'] { object-position: 50% 45%; }
+    .scene-clip[data-id='customers'] { object-position: 50% 15%; }
     .scene-light {
       background:
         linear-gradient(90deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0.9) 14%, rgb(var(--ink) / 0.45) 32%, rgb(var(--ink) / 0) 56%),

@@ -1,8 +1,9 @@
 ---
-import { presenters } from '../../data/avatars';
+import { url } from '../../lib/url';
+import { presenters, clipOf } from '../../data/avatars';
 import { channels, channelFor, sources } from '../../data/channels';
 
-const lessons = presenters.map((p) => ({ ...p, ch: channelFor(p.id), src: sources[p.id] }));
+const lessons = presenters.map((p) => ({ ...p, clip: clipOf(p), ch: channelFor(p.id), src: sources[p.id] }));
 const first = lessons[0];
 ---
 
@@ -51,7 +52,7 @@ const first = lessons[0];
             </ol>
           </div>
           <div class="cam">
-            <video class="cam-video" data-video muted playsinline preload="auto" poster={`/avatars/${first.id}.webp`} src={`/avatars/${first.id}.mp4`}></video>
+            <video class="cam-video" data-video muted playsinline preload="auto" poster={url(`avatars/${first.clip}.webp`)} src={url(`avatars/${first.clip}.mp4`)}></video>
             <span class="live"><i aria-hidden="true"></i>Live lesson</span>
             <span class="from"><span class="sr-only">Made from </span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z M9 1.8V5.2h3.4" /></svg><span data-doc>{first.src.doc}</span></span>
             <p class="lower">
@@ -86,7 +87,7 @@ const first = lessons[0];
             lessons.map((l, i) => (
               <li>
                 <button type="button" class="ro-row" aria-pressed={i === 0 ? 'true' : 'false'} data-cue={i} style={`--sw: ${l.ch.colour}`}>
-                  <img class="ro-thumb" src={`/avatars/${l.id}.webp`} alt="" width="600" height="800" loading="lazy" />
+                  <img class="ro-thumb" src={url(`avatars/${l.clip}.webp`)} alt="" width="600" height="800" loading="lazy" />
                   <span class="ro-text">
                     <span class="ro-title">{l.title}</span>
                     <span class="ro-topic">{l.topic}</span>
@@ -302,7 +303,9 @@ const first = lessons[0];
 </style>
 
 <script>
-  type Lesson = { id: string; title: string; topic: string; ch: { colour: string; on: string }; src: { doc: string; where: string; points: string[] } };
+  import { url } from '../../lib/url';
+
+  type Lesson = { id: string; clip: string; title: string; topic: string; ch: { colour: string; on: string }; src: { doc: string; where: string; points: string[] } };
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const lessons = (window as unknown as { __velaLessons: Lesson[] }).__velaLessons;
   if (hero && lessons) {
@@ -331,8 +334,8 @@ const first = lessons[0];
       hero!.querySelectorAll('[data-doc]').forEach((d) => { d.textContent = l.src.doc; });
       $('[data-where]').textContent = l.src.where;
       $('[data-points]').innerHTML = l.src.points.map((p) => `<li>${p}</li>`).join('');
-      video.poster = `/avatars/${l.id}.webp`;
-      video.src = `/avatars/${l.id}.mp4`;
+      video.poster = url(`avatars/${l.clip}.webp`);
+      video.src = url(`avatars/${l.clip}.mp4`);
       rows.forEach((r, k) => {
         const st = k === on ? 0 : k === (on + 1) % lessons.length ? 1 : 2;
         r.setAttribute('aria-pressed', String(k === on));

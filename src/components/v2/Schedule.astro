@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 // "From documents to dynamic learning": a bento grid, each tile with a small live preview.
 // Names and numbers in the previews are examples.
 const path = [
@@ -8,9 +9,9 @@ const path = [
   { label: 'Safety', state: 'next' },
 ];
 const board = [
-  { name: 'Jordan M.', team: 'Operations', pts: '1,240' },
-  { name: 'Sana K.', team: 'Customer care', pts: '1,180' },
-  { name: 'Tom O.', team: 'Sales', pts: '1,105' },
+  { name: 'Ciarán M.', team: 'Operations', pts: '1,240' },
+  { name: 'Aoife K.', team: 'Customer care', pts: '1,180' },
+  { name: 'Seán O.', team: 'Sales', pts: '1,105' },
 ];
 // The quiz and the assistant can be tried. Both use the example handbook shown in the section above.
 const answers = [
@@ -39,7 +40,7 @@ const asks = [
           <p class="b-text">Bring content to life with engaging, presenter-style lessons, delivered by AI avatars in your brand.</p>
         </div>
         <div class="pv-avatar" aria-hidden="true">
-          <img src="/avatars/compliance.webp" alt="" width="600" height="800" loading="lazy" />
+          <img src={url('avatars/compliance.webp')} alt="" width="600" height="800" loading="lazy" />
           <span class="pv-cap"><b>Module 2</b>Data protection basics</span>
           <span class="pv-wave"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
