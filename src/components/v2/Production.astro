@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 // "How it works": one lesson at each of the five steps, developing from grey to full colour.
 const steps = [
   { title: 'Bring your knowledge', text: 'Upload the Word documents, policies, procedures and presentations you already have.' },
@@ -46,8 +47,8 @@ const steps = [
               )}
               {i === 3 && (
                 <div class="f f-devices">
-                  <span class="laptop"><img src="/avatars/onboarding.webp" alt="" loading="lazy" /></span>
-                  <span class="phone"><img src="/avatars/onboarding.webp" alt="" loading="lazy" /></span>
+                  <span class="laptop"><img src={url('avatars/onboarding.webp')} alt="" loading="lazy" /></span>
+                  <span class="phone"><img src={url('avatars/onboarding.webp')} alt="" loading="lazy" /></span>
                 </div>
               )}
               {i === 4 && (

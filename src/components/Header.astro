@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Logo from './Logo.astro';
 
 const links = [
@@ -11,7 +12,7 @@ const links = [
 
 <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4" data-header>
   <div class="nav-shell relative mx-auto flex animate-fade-in items-center justify-between gap-4 rounded-[20px] py-2 pr-2 pl-4 sm:py-2.5 sm:pr-2.5 sm:pl-5" data-shell>
-    <a href="/" class="brand-link shrink-0" aria-label="Vela, home">
+    <a href={url()} class="brand-link shrink-0" aria-label="Vela, home">
       <Logo class="h-8 w-auto sm:h-9" />
     </a>
 

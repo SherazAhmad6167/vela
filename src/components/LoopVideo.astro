@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /** A muted presenter clip from public/avatars that plays only while on screen (see the script in pages/index.astro). */
 interface Props {
   id: string;
@@ -11,8 +12,8 @@ const { id, class: className, style } = Astro.props;
 <video
   class={className}
   style={style}
-  src={`/avatars/${id}.mp4`}
-  poster={`/avatars/${id}.webp`}
+  src={url(`avatars/${id}.mp4`)}
+  poster={url(`avatars/${id}.webp`)}
   muted
   loop
   playsinline

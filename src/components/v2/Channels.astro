@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { channels } from '../../data/channels';
 import { presenters } from '../../data/avatars';
 
@@ -30,7 +31,7 @@ const lessonOf = (id?: string) => presenters.find((p) => p.id === id);
               </div>
               {i === 0 && lesson && (
                 <div class="tile-cam" aria-hidden="true">
-                  <img src={`/avatars/${lesson.id}.webp`} alt="" width="600" height="800" loading="lazy" />
+                  <img src={url(`avatars/${lesson.id}.webp`)} alt="" width="600" height="800" loading="lazy" />
                 </div>
               )}
               <a href="#contact" class="tile-link" aria-label={`Book a demo for ${c.title.toLowerCase()}`} />

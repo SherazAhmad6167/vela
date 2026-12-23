@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import '../styles/v2.css';
@@ -22,7 +23,7 @@ const {
     <meta name="theme-color" content="#f7f6fc" />
     <!-- Design option under review: keep it out of search results until it is chosen -->
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />

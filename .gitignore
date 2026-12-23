@@ -35,3 +35,5 @@ firebase-debug.log
 .impeccable/hook.cache.json
 .impeccable/live/
 dist-v2/
+# builds for hosting inside another site (npm run build:demo)
+demo-build/
