@@ -35,3 +35,8 @@ const {
     <slot />
   </body>
 </html>
+
+<style is:global>
+  /* Each section leaves room for the floating bar itself, so a menu link lands the whole section on screen */
+  html { scroll-padding-top: 0; }
+</style>

@@ -9,7 +9,7 @@ const rows = [
 ];
 ---
 
-<section class="relative overflow-hidden bg-mist-50 pt-36 pb-24 text-ink-900 sm:pt-52 sm:pb-32 lg:pt-[18.75rem]" data-wordmark-section>
+<section class="relative overflow-hidden bg-mist-50 pt-36 pb-24 text-ink-900 sm:pt-52 sm:pb-32 lg:pt-[13rem] lg:pb-12" data-wordmark-section>
   <div aria-hidden="true" class="wash-light absolute inset-0"></div>
   <!-- Giant wordmark: soft gradient letters with a fine outline, lit by a light that follows the pointer -->
   <div aria-hidden="true" class="wordmark-wrap">
@@ -32,11 +32,11 @@ const rows = [
       </p>
 
       <!-- Stacked cards, after the template's highlight panel -->
-      <div class="relative mt-12 h-[230px] max-w-[calc(420*var(--px))]">
+      <div class="relative mt-12 h-[230px] max-w-[calc(420*var(--px))] lg:mt-9 lg:h-[9.5rem] lg:max-w-[calc(480*var(--px))]">
         <div class="absolute inset-x-6 top-4 bottom-0 rotate-[-4deg] rounded-[28px] bg-ink-950"></div>
-        <div class="absolute inset-0 rotate-[2deg] rounded-[28px] bg-linear-to-br from-[#7259f6] to-sail-indigo p-7 text-white shadow-[0_30px_60px_-20px_rgb(91_63_224/0.7)]">
-          <p class="title text-[length:calc(28*var(--px))] leading-tight sm:text-[length:calc(32*var(--px))]">Less time creating training.</p>
-          <p class="title mt-1 text-[length:calc(28*var(--px))] leading-tight text-white/80 sm:text-[length:calc(32*var(--px))]">More time developing people.</p>
+        <div class="absolute inset-0 rotate-[2deg] rounded-[28px] bg-linear-to-br from-[#7259f6] to-sail-indigo p-7 lg:flex lg:flex-col lg:justify-center lg:px-7 lg:py-0 text-white shadow-[0_30px_60px_-20px_rgb(91_63_224/0.7)]">
+          <p class="title text-[length:calc(28*var(--px))] leading-tight sm:text-[length:calc(32*var(--px))] lg:text-[length:calc(27*var(--px))]">Less time creating training.</p>
+          <p class="title mt-1 text-[length:calc(28*var(--px))] leading-tight text-white/80 sm:text-[length:calc(32*var(--px))] lg:text-[length:calc(27*var(--px))]">More time developing people.</p>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@ const rows = [
     user-select: none;
   }
   @media (min-width: 640px) { .wordmark-wrap { top: 1.75rem; } }
-  @media (min-width: 1024px) { .wordmark-wrap { top: 2.5rem; } }
+  @media (min-width: 1024px) { .wordmark-wrap { top: 1.75rem; } }
 
   .wordmark {
     display: grid;

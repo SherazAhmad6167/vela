@@ -1,117 +1,281 @@
 ---
 import Logo from './Logo.astro';
-import LoopVideo from './LoopVideo.astro';
 
-const files = [
-  { name: 'Health & Safety Policy', ext: 'DOCX', tone: 'bg-sky-100 text-sky-700' },
-  { name: 'Onboarding Handbook', ext: 'PDF', tone: 'bg-rose-100 text-rose-700' },
-  { name: 'Returns Procedure', ext: 'PPTX', tone: 'bg-amber-100 text-amber-700' },
-  { name: 'Product Guide 2026', ext: 'PDF', tone: 'bg-rose-100 text-rose-700' },
+// One document, and what Vela makes from it. A highlighted sentence lights up, travels
+// through Vela AI and arrives as a lesson, a quiz or an assistant answer.
+const outputs = [
+  { mark: '#5b3fe0', kind: 'Lesson', title: 'Module 1 · Welcome to the team', meta: 'Presenter-led · 12 min', icon: 'M6 4.5v11l9-5.5z' },
+  { mark: '#3d7bf5', kind: 'Quiz', title: 'Quiz · 5 questions', meta: 'Who should you tell first about a data breach?', icon: 'M7.5 7.2a2.6 2.6 0 1 1 3.4 2.5c-.6.3-.9.8-.9 1.4v.6M10 14.6h.01' },
+  { mark: '#0e93b4', kind: 'Assistant', title: 'How long do I have to submit expenses?', meta: 'Within 30 days of purchase, with receipts attached.', icon: 'M4 5.5h12v7.5H9l-3.5 2.8V13H4z' },
 ];
-const steps = ['Reading your documents', 'Structuring modules', 'Writing quiz questions'];
+const doc = [
+  { h: '2. Your first week', line: 'On day one, collect your ID and laptop from reception and meet your buddy.', rest: "Your manager will walk you through the team's tools and the way we work." },
+  { h: '4. Personal data', line: 'Report any suspected data breach to the data protection officer first.', rest: 'Keep personal data only for as long as you need it.' },
+  { h: '7. Expenses', line: 'Submit expenses within 30 days of purchase, with receipts attached.' },
+];
+const steps = [
+  { title: 'Knowledge, locked away', text: 'Buried in manuals and folders, held by a few experienced people, hard to keep up to date.' },
+  { title: 'Transformed with AI', text: 'Vela turns your source content into modules, quizzes, assessments and avatar-led lessons.' },
+  { title: 'Brought to life', text: 'Engaging training your people can access on desktop, tablet and mobile.' },
+];
 ---
 
-<section id="platform" class="relative isolate overflow-hidden bg-mist-50 py-24 text-ink-900 sm:py-32">
+<section id="platform" class="kn relative isolate overflow-hidden bg-mist-50 text-ink-900">
   <div aria-hidden="true" class="wash-light pointer-events-none absolute -z-10 inset-x-0 top-0 h-[720px]"></div>
   <div class="mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
-    <div class="mx-auto max-w-[calc(820*var(--px))] text-center" data-reveal>
-      <h2 class="title text-[2.2rem] sm:text-5xl lg:text-[3.6rem]">
+    <div class="mx-auto max-w-[calc(940*var(--px))] text-center" data-reveal>
+      <h2 class="title text-[2.2rem] sm:text-5xl lg:text-[3.15rem]">
         <span class="text-sail-deep">Your business has the knowledge.</span><br />
         Vela brings it to life.
       </h2>
-      <p class="mx-auto mt-6 max-w-[calc(640*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink sm:text-[length:calc(17*var(--px))]">
+      <p class="mx-auto mt-5 max-w-[calc(920*var(--px))] text-[length:calc(16*var(--px))] leading-relaxed text-slate-ink sm:text-[length:calc(17*var(--px))]">
         Your processes, policies and years of expertise are too often locked away in documents, presentations and shared
         folders. Vela uses AI to turn the content you already have into structured, engaging training your people can use
         whenever and wherever they need it.
       </p>
     </div>
 
-    <div class="relative mt-16 grid gap-5 lg:mt-20 lg:grid-cols-[1fr_1.08fr_1fr] lg:items-stretch">
-      <!-- 1. Locked away -->
-      <article class="card-light flex flex-col rounded-[28px] p-6" data-reveal>
-        <div class="flex items-center justify-between">
-          <span class="text-[length:max(11px,13*var(--px))] font-medium text-slate-ink">Before</span>
-          <span class="rounded-full bg-mist-100 px-2.5 py-1 text-[length:max(11px,11*var(--px))] text-slate-ink">Shared drive</span>
-        </div>
-        <div class="mt-6 space-y-2.5">
+    <div class="flow mt-8 lg:mt-9" data-reveal data-flow style={`--m: ${outputs[0].mark}; --d: 80ms`}>
+      <svg class="beams" aria-hidden="true" data-beams>
+        <path class="beam-base" data-in /><path class="beam-base" data-out />
+        <path class="beam" data-in /><path class="beam beam-late" data-out />
+      </svg>
+
+      <article class="doc card-light" aria-label="Example source document">
+        <p class="doc-tab">
+          <span class="doc-ico" aria-hidden="true">W</span>
+          <span class="doc-name">Employee handbook.docx</span>
+          <span class="doc-example">Example</span>
+        </p>
+        <div class="doc-body">
           {
-            files.map((f, i) => (
-              <div class="flex items-center gap-3 rounded-2xl border border-mist-200 bg-mist-50 px-3 py-2.5" style={`transform: rotate(${[-1.2, 0.8, -0.5, 1][i]}deg)`}>
-                <span class={`grid h-8 w-10 place-items-center rounded-lg text-[length:max(11px,11*var(--px))] font-semibold ${f.tone}`}>{f.ext}</span>
-                <span class="truncate text-[length:calc(14*var(--px))]">{f.name}</span>
-                <svg class="ml-auto size-4 shrink-0 text-slate-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            doc.map((d, i) => (
+              <div>
+                <p class="doc-h">{d.h}</p>
+                <p class="doc-line"><mark class:list={[{ 'is-on': i === 0 }]} style={`--m: ${outputs[i].mark}`} data-mark={i}>{d.line}</mark></p>
+                {d.rest && <p class="doc-line muted">{d.rest}</p>}
               </div>
             ))
           }
         </div>
-        <h3 class="title mt-auto pt-8 text-[length:calc(20*var(--px))]">Knowledge, locked away</h3>
-        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">
-          Buried in manuals and folders, held by a few experienced people, hard to keep up to date.
-        </p>
       </article>
 
-      <!-- 2. Vela -->
-      <article class="relative flex flex-col overflow-hidden rounded-[28px] bg-ink-950 p-6 text-white shadow-[0_30px_80px_-30px_rgb(91_63_224/0.6)]" data-reveal style="--d:120ms">
-        <div aria-hidden="true" class="absolute -top-24 left-1/2 size-[360px] -translate-x-1/2 rounded-full bg-sail-indigo/40 blur-[90px]"></div>
-        <div class="relative flex items-center justify-between">
-          <span class="text-[length:max(11px,13*var(--px))] font-medium text-white/60">Vela AI</span>
-          <span class="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[length:max(11px,11*var(--px))] text-white/80">
-            <span class="size-1.5 animate-pulse rounded-full bg-sail-cyan"></span> Working
-          </span>
-        </div>
-        <div class="relative mt-8 grid place-items-center">
-          <Logo wordmark={false} class="w-24 drop-shadow-[0_0_30px_rgb(140_123_255/0.7)]" title="" />
-        </div>
-        <ul class="relative mt-8 space-y-2.5">
+      <div class="lane" aria-hidden="true">
+        <span class="orb" data-orb>
+          <Logo wordmark={false} class="orb-logo" title="" />
+        </span>
+        <span class="orb-label">Vela AI</span>
+      </div>
+
+      <div class="made" data-perch="platform" data-perch-at="0.86 0 0 4">
+        <div class="tabs" role="group" aria-label="What Vela makes from the document">
           {
-            steps.map((s, i) => (
-              <li class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-[length:calc(14*var(--px))]">
-                {i < 2 ? (
-                  <span class="grid size-5 place-items-center rounded-full bg-sail-violet text-white">
-                    <svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7" /></svg>
-                  </span>
-                ) : (
-                  <span class="size-5 animate-spin rounded-full border-2 border-white/20 border-t-sail-cyan" />
-                )}
-                <span class={i < 2 ? 'text-white/85' : 'text-white'}>{s}</span>
+            outputs.map((o, i) => (
+              <button type="button" class="tab" aria-pressed={i === 0 ? 'true' : 'false'} style={`--m: ${o.mark}`} data-pick={i}>{o.kind}</button>
+            ))
+          }
+        </div>
+        <ol class="outs">
+          {
+            outputs.map((o, i) => (
+              <li class:list={['out card-light', { 'is-on': i === 0 }]} style={`--m: ${o.mark}`} data-made={i}>
+                <span class="out-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill={i === 0 ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={o.icon} /></svg>
+                </span>
+                <span class="out-text">
+                  <span class="out-kind">{o.kind}</span>
+                  <span class="out-title">{o.title}</span>
+                  <span class="out-meta">{o.meta}</span>
+                </span>
               </li>
             ))
           }
-        </ul>
-        <h3 class="title relative mt-auto pt-8 text-[length:calc(20*var(--px))]">Transformed with AI</h3>
-        <p class="relative mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-white/60">
-          Vela turns your source content into modules, quizzes, assessments and avatar-led lessons.
-        </p>
-      </article>
-
-      <!-- 3. Brought to life -->
-      <article class="card-light flex flex-col rounded-[28px] p-6" data-reveal style="--d:240ms" data-perch="platform" data-perch-at="0.8 0 0 4">
-        <div class="flex items-center justify-between">
-          <span class="text-[length:max(11px,13*var(--px))] font-medium text-slate-ink">After</span>
-          <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[length:max(11px,11*var(--px))] text-emerald-700">Ready for learners</span>
-        </div>
-        <div class="mt-6 overflow-hidden rounded-2xl border border-mist-200">
-          <div class="relative aspect-[16/9] overflow-hidden bg-ink-900">
-            <LoopVideo id="onboarding" class="absolute inset-0 size-full object-cover object-[50%_37%]" />
-            <span class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-0.5 text-[length:max(11px,11*var(--px))] text-white backdrop-blur">
-              <span class="size-1.5 rounded-full bg-rose-400"></span> Playing
-            </span>
-          </div>
-          <div class="p-3.5">
-            <p class="text-[length:max(11px,12*var(--px))] text-slate-ink">Module 1</p>
-            <p class="text-[length:calc(14.5*var(--px))] font-medium">Welcome to the team</p>
-            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-mist-100"><div class="h-full w-3/5 rounded-full bg-linear-to-r from-sail-violet to-sail-blue"></div></div>
-            <div class="mt-3 flex gap-2 text-[length:max(11px,12.5*var(--px))]">
-              <span class="rounded-full bg-mist-100 px-2.5 py-1 text-slate-ink">Quiz · 5 questions</span>
-              <span class="rounded-full bg-mist-100 px-2.5 py-1 text-slate-ink">12 min</span>
-            </div>
-          </div>
-        </div>
-        <h3 class="title mt-auto pt-8 text-[length:calc(20*var(--px))]">Brought to life</h3>
-        <p class="mt-2 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">
-          Engaging training your people can access on desktop, tablet and mobile.
-        </p>
-      </article>
+        </ol>
+      </div>
     </div>
+
+    <ol class="kn-steps mt-7 lg:mt-6" data-reveal style="--d: 140ms">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="kn-n text-sail-deep" aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3 class="title text-[length:calc(19*var(--px))]">{s.title}</h3>
+              <p class="mt-1.5 text-[length:calc(14.5*var(--px))] leading-relaxed text-slate-ink">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
+
+<style>
+  .kn { padding-block: 5.5rem 6rem; }
+  @media (min-width: 640px) { .kn { padding-block: 7rem 7.5rem; } }
+  @media (min-width: 1024px) { .kn { padding-block: 6.25rem 2.75rem; } }
+
+  .flow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) { .flow { grid-template-columns: minmax(0, 1.22fr) 11.5rem minmax(0, 1fr); align-items: center; } }
+
+  /* Beams: a quiet track, and a pulse of light that runs along it */
+  .beams { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+  .beam-base { stroke: color-mix(in srgb, var(--m) 28%, transparent); stroke-width: 2; }
+  .beam { stroke: var(--m); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.28 2; stroke-dashoffset: 0.28; opacity: 0; }
+  .flow.is-run .beam { animation: beam 0.95s cubic-bezier(0.5, 0, 0.3, 1) 0.15s both; }
+  .flow.is-run .beam-late { animation-delay: 0.95s; }
+  @keyframes beam { 0% { opacity: 1; stroke-dashoffset: 0.28; } 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+
+  .doc { position: relative; z-index: 1; border-radius: 24px; }
+  .doc-tab { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--color-mist-200); font-weight: 600; font-size: calc(14 * var(--px)); }
+  .doc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-ico { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 0.5rem; background: #2b6be8; color: #fff; font-size: max(11px, 12 * var(--px)); font-weight: 700; }
+  .doc-example { margin-left: auto; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--color-mist-100); color: var(--color-slate-ink); font-size: max(11px, 11 * var(--px)); font-weight: 500; }
+  .doc-body { display: grid; gap: 0.85rem; padding: 1rem 1.1rem 1.2rem; }
+  @media (min-width: 1024px) { .doc-body { gap: 0.7rem; padding: 1rem 1.35rem 1.15rem; } .doc-line { line-height: 1.5; } }
+  .doc-h { font-weight: 600; font-size: calc(14.5 * var(--px)); }
+  .doc-line { margin-top: 0.25rem; font-size: calc(14.5 * var(--px)); line-height: 1.6; }
+  .doc-line.muted { color: var(--color-slate-ink); }
+  @media (max-width: 639px) { .doc-line.muted { display: none; } }
+  .doc-line mark {
+    padding: 0.08em 0.28em;
+    border-radius: 0.35rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: color-mix(in srgb, var(--m) 9%, #fff);
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.4s, color 0.4s;
+  }
+  .doc-line mark.is-on { background: var(--m); color: #fff; }
+
+  /* Vela AI: the sails, glowing in a dark disc, with a slow dashed ring */
+  .lane { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.7rem; padding: 1.4rem 0; }
+  @media (min-width: 1024px) { .lane { padding: 0; } }
+  .orb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #1b1736 0%, var(--color-ink-950) 70%);
+    box-shadow: 0 22px 50px -16px rgb(91 63 224 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  @media (min-width: 1024px) { .orb { width: 7rem; height: 7rem; } }
+  .orb :global(.orb-logo) { width: 52%; height: auto; filter: drop-shadow(0 0 14px rgb(140 123 255 / 0.75)); }
+  .orb::before { content: ""; position: absolute; inset: -0.55rem; border-radius: 50%; border: 1.5px dashed rgb(91 63 224 / 0.35); animation: spin 18s linear infinite; }
+  .orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--m); opacity: 0; }
+  .orb-label { font-family: var(--font-display); font-weight: 600; font-size: calc(14 * var(--px)); color: var(--color-ink-900); }
+  .flow.is-run .orb { animation: orb 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.8s; }
+  .flow.is-run .orb::after { animation: ripple 1s ease-out 0.85s; }
+  @keyframes spin { to { rotate: 1turn; } }
+  @keyframes orb { 35% { scale: 1.08; } }
+  @keyframes ripple { from { opacity: 0.8; scale: 1; } to { opacity: 0; scale: 1.75; } }
+
+  .made { position: relative; z-index: 1; min-width: 0; }
+  .outs { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+  .out { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.95rem 1.1rem; border-radius: 20px; transition: opacity 0.4s, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s, border-color 0.4s; }
+  .out-ico { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: var(--m); color: #fff; box-shadow: 0 8px 18px -8px var(--m); }
+  .out-ico svg { width: 46%; height: 46%; }
+  .out-text { display: grid; gap: 0.15rem; min-width: 0; }
+  .out-kind { font-size: max(11px, 12 * var(--px)); font-weight: 600; color: var(--m); }
+  .out-title { font-family: var(--font-display); font-weight: 600; font-size: calc(16 * var(--px)); letter-spacing: -0.01em; line-height: 1.3; }
+  .out-meta { font-size: calc(14 * var(--px)); color: var(--color-slate-ink); }
+
+  @media (min-width: 1024px) {
+    .tabs { display: none; }
+    .out { cursor: pointer; }
+    .out.is-on { translate: -0.6rem 0; border-color: var(--m); box-shadow: 0 26px 50px -26px var(--m); transition-delay: 1s; }
+  }
+  /* Small screens: pick an output; the cards share one spot so the page never jumps */
+  @media (max-width: 1023px) {
+    .tabs { display: flex; gap: 0.4rem; margin-bottom: 0.7rem; padding: 0.3rem; border-radius: 999px; background: #fff; border: 1px solid var(--color-mist-200); }
+    .tab { flex: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: calc(14 * var(--px)); color: var(--color-slate-ink); transition: background-color 0.3s, color 0.3s; }
+    .tab[aria-pressed="true"] { background: var(--m); color: #fff; }
+    .outs { grid-template-areas: "o"; }
+    .out { grid-area: o; }
+    .out:not(.is-on) { opacity: 0; visibility: hidden; translate: 0 0.8rem; }
+    .out.is-on { border-color: var(--m); }
+  }
+
+  /* Before, during, after: three short lines under the flow */
+  .kn-steps { display: grid; gap: 1.1rem; padding: 0; list-style: none; }
+  .kn-steps li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; }
+  @media (min-width: 768px) { .kn-steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  @media (min-width: 1024px) { .kn-steps { gap: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-mist-200); } }
+  .kn-n { font-family: var(--font-display); font-weight: 600; font-size: calc(24 * var(--px)); line-height: 1.1; letter-spacing: -0.03em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb::before, .flow.is-run .orb, .flow.is-run .orb::after, .flow.is-run .beam { animation: none; }
+    .out, .out.is-on { transition: none; }
+  }
+</style>
+
+<script>
+  const flow = document.querySelector<HTMLElement>('[data-flow]');
+  if (flow) {
+    const marks = Array.from(flow.querySelectorAll<HTMLElement>('[data-mark]'));
+    const made = Array.from(flow.querySelectorAll<HTMLElement>('[data-made]'));
+    const tabs = Array.from(flow.querySelectorAll<HTMLButtonElement>('[data-pick]'));
+    const orb = flow.querySelector<HTMLElement>('[data-orb]')!;
+    const docEl = flow.querySelector<HTMLElement>('.doc')!;
+    const svg = flow.querySelector<SVGSVGElement>('[data-beams]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wide = matchMedia('(min-width: 1024px)');
+    let on = 0;
+
+    // Two curves: sentence to Vela AI, and Vela AI to the finished item.
+    // Offsets are used rather than screen boxes, so the entrance and hover movement never skews them.
+    const spot = (el: HTMLElement) => {
+      let x = 0, y = 0;
+      for (let e: HTMLElement | null = el; e && e !== flow; e = e.offsetParent as HTMLElement | null) { x += e.offsetLeft; y += e.offsetTop; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    function draw() {
+      const m = spot(marks[on]), o = spot(orb), d = spot(docEl), c = spot(made[on]);
+      const ox = o.x + o.w / 2, oy = o.y + o.h / 2;
+      let a: string, b: string;
+      if (wide.matches) {
+        const x0 = d.x + d.w, y0 = m.y + m.h / 2, y1 = c.y + c.h / 2;
+        a = `M${x0} ${y0} C${(x0 + ox) / 2} ${y0} ${(x0 + ox) / 2} ${oy} ${ox} ${oy}`;
+        b = `M${ox} ${oy} C${(ox + c.x) / 2} ${oy} ${(ox + c.x) / 2} ${y1} ${c.x} ${y1}`;
+      } else {
+        a = `M${ox} ${d.y + d.h} L${ox} ${oy}`;
+        b = `M${ox} ${oy} L${ox} ${spot(tabs[0].parentElement!).y}`;
+      }
+      svg.querySelectorAll('[data-in]').forEach((p) => p.setAttribute('d', a));
+      svg.querySelectorAll('[data-out]').forEach((p) => p.setAttribute('d', b));
+      svg.querySelectorAll('path').forEach((p) => p.setAttribute('pathLength', '1'));
+    }
+    function pick(i: number) {
+      on = i;
+      flow!.style.setProperty('--m', marks[i].style.getPropertyValue('--m'));
+      marks.forEach((m, k) => m.classList.toggle('is-on', k === i));
+      made.forEach((m, k) => m.classList.toggle('is-on', k === i));
+      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      draw();
+      flow!.classList.remove('is-run');
+      void flow!.offsetWidth;
+      flow!.classList.add('is-run');
+    }
+
+    // Plays through twice on its own while in view; your first tap takes over
+    let timer = 0;
+    let left = reduce ? 0 : 6;
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const choose = (i: number) => { left = 0; stop(); pick(i); };
+    marks.forEach((m, i) => m.addEventListener('click', () => choose(i)));
+    made.forEach((m, i) => m.addEventListener('click', () => choose(i)));
+    tabs.forEach((t, i) => t.addEventListener('click', () => choose(i)));
+    new IntersectionObserver(([e]) => {
+      stop();
+      if (!e.isIntersecting || left <= 0) return;
+      pick(on);
+      timer = window.setInterval(() => { if (--left <= 0) stop(); pick((on + 1) % marks.length); }, 3600);
+    }, { threshold: 0.3 }).observe(flow);
+    new ResizeObserver(draw).observe(flow);
+    document.fonts?.ready.then(draw);
+    draw();
+  }
+</script>

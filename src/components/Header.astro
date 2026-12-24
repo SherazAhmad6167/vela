@@ -67,6 +67,12 @@ const links = [
   </div>
 </header>
 
+<style>
+  /* Steps out of the way while you scroll down, and returns when you scroll up */
+  header { transition: translate 0.45s var(--ease-out-expo); }
+  header.is-hidden { translate: 0 calc(-100% - 1rem); }
+</style>
+
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const shell = header.querySelector<HTMLElement>('[data-shell]')!;
@@ -83,10 +89,23 @@ const links = [
       shell.classList.toggle('is-scrolled', y > 24);
       progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       progress.style.opacity = y > 24 ? '1' : '0';
+      tuck(y);
       spy();
       ticking = false;
     });
   };
+  // Out of the way while you read: the bar slides up as you scroll down and comes back as soon as you
+  // scroll up, so it never sits over a section heading. It stays while the menu is open or has focus.
+  let lastY = window.scrollY;
+  function tuck(y: number) {
+    const d = y - lastY;
+    const open = header.querySelector('[data-menu-toggle]')?.getAttribute('aria-expanded') === 'true';
+    if (open || y < 120 || header.contains(document.activeElement)) header.classList.remove('is-hidden');
+    else if (d > 6) header.classList.add('is-hidden');
+    else if (d < -6) header.classList.remove('is-hidden');
+    if (Math.abs(d) > 6) lastY = y;
+  }
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();

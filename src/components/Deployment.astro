@@ -19,10 +19,9 @@ const options = [
 ];
 ---
 
-<section id="deployment" class="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32">
+<section id="deployment" class="dep relative overflow-hidden bg-ink-950 text-white">
   <div aria-hidden="true" class="aurora-top absolute inset-x-0 top-0 h-[380px]"></div>
   <div aria-hidden="true" class="absolute inset-x-0 top-0 mx-auto h-px max-w-[calc(900*var(--px))] bg-linear-to-r from-transparent via-[#cfc7ff] to-transparent opacity-70"></div>
-  <div aria-hidden="true" class="absolute -bottom-40 left-1/2 h-[420px] w-[1000px] -translate-x-1/2 rounded-full bg-sail-indigo/15 blur-[130px]"></div>
   <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
     <div class="mx-auto max-w-[calc(760*var(--px))] text-center" data-reveal>
       <h2 class="title text-[2.1rem] sm:text-5xl lg:text-[3.4rem]">
@@ -34,7 +33,7 @@ const options = [
       </p>
     </div>
 
-    <div class="mx-auto mt-16 grid max-w-[calc(980*var(--px))] gap-5 md:grid-cols-2">
+    <div class="mx-auto mt-12 grid max-w-[calc(980*var(--px))] gap-5 md:grid-cols-2 lg:mt-10">
       {
         options.map((o, i) => (
           <article
@@ -67,12 +66,17 @@ const options = [
         ))
       }
     </div>
-    <p class="mt-8 text-center text-[length:max(11px,13.5*var(--px))] text-white/55" data-reveal>
+    <p class="mt-8 text-center text-[length:max(11px,13.5*var(--px))] text-white/55 lg:mt-7" data-reveal>
       Deployment options, integrations and technical requirements are confirmed during discovery.
     </p>
+  </div>
+</section>
 
-    <!-- Why Vela -->
-    <div data-perch="why" data-perch-at="0.9 0 0 4" class="glass mx-auto mt-24 grid max-w-[calc(1100*var(--px))] gap-10 rounded-[32px] p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center" data-reveal>
+<!-- Why Vela: its own screen, straight after the deployment options -->
+<section class="why relative overflow-hidden bg-ink-950 text-white">
+  <div aria-hidden="true" class="absolute -bottom-40 left-1/2 h-[420px] w-[1000px] -translate-x-1/2 rounded-full bg-sail-indigo/15 blur-[130px]"></div>
+  <div class="relative mx-auto max-w-[calc(1280*var(--px))] px-5 sm:px-8">
+    <div data-perch="why" data-perch-at="0.9 0 0 4" class="glass mx-auto grid max-w-[calc(1100*var(--px))] gap-10 rounded-[32px] p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center" data-reveal>
       <div>
         <h3 class="title text-[length:calc(28*var(--px))] sm:text-[length:calc(34*var(--px))]">Technology should make things simpler, not more complicated.</h3>
       </div>
@@ -89,3 +93,12 @@ const options = [
     </div>
   </div>
 </section>
+
+<style>
+  .dep { padding-block: 5.5rem 4rem; }
+  @media (min-width: 640px) { .dep { padding-block: 7rem 5rem; } }
+  @media (min-width: 1024px) { .dep { padding-block: 6.25rem 3.5rem; } }
+  .why { padding-block: 2rem 6rem; }
+  @media (min-width: 640px) { .why { padding-block: 3rem 8rem; } }
+  @media (min-width: 1024px) { .why { padding-block: 4rem 6.5rem; } }
+</style>
