@@ -42,7 +42,7 @@ const first = presenters[0];
           preload={i === 0 ? 'auto' : 'none'}
           poster={url(`avatars/hero/${clipOf(a)}.webp`)}
           src={url(`avatars/hero/${clipOf(a)}.mp4`)}
-          width="720"
+          width="960"
           height="960"
           data-clip
           data-id={clipOf(a)}
@@ -131,10 +131,10 @@ const first = presenters[0];
 
   /* ---------- Presenter ---------- */
   .scene { position: absolute; inset: 0 0 auto; z-index: -10; height: min(66%, 44rem); overflow: hidden; pointer-events: none; }
-  /* The clip starts below the floating header, so no presenter's head sits behind it */
-  .scene-clip { position: absolute; inset: 3.5rem 0 0; width: 100%; height: calc(100% - 3.5rem); object-fit: cover; object-position: 50% 12%; opacity: 0; transition: opacity 0.8s ease; }
-  /* The onboarding presenter sits low in her shot: show the bottom of her clip so her face clears the headline */
-  .scene-clip[data-id='onboarding'] { object-position: 50% 100%; }
+  /* The clip starts below the floating header, so no presenter's head sits behind it.
+     The clips are square: on a phone each is only as tall as the screen is wide, so faces stay clear of the headline
+     (the dark fade at the bottom of the scene hides where the clip ends). */
+  .scene-clip { position: absolute; inset: 3.5rem 0 auto; width: 100%; height: min(calc(100% - 3.5rem), 100vw); object-fit: cover; object-position: 50% 12%; opacity: 0; transition: opacity 0.8s ease; }
   .scene-clip.is-on { opacity: 1; }
   /* Painted gradients instead of a mask: cheap, even while the video plays */
   .scene-light {
@@ -176,9 +176,6 @@ const first = presenters[0];
 
     .scene { inset: 0 max(0px, 50% - 64rem) 0 auto; width: min(51%, 66rem); height: auto; }
     .scene-clip { top: 2.5rem; height: calc(100% - 2.5rem); object-position: 50% 6%; }
-    /* The onboarding presenter sits lower in her shot: frame her lower so her chin clears the lesson card */
-    .scene-clip[data-id='onboarding'] { object-position: 50% 45%; }
-    .scene-clip[data-id='customers'] { object-position: 50% 15%; }
     .scene-light {
       background:
         linear-gradient(90deg, rgb(var(--ink)) 0%, rgb(var(--ink) / 0.9) 14%, rgb(var(--ink) / 0.45) 32%, rgb(var(--ink) / 0) 56%),
